@@ -9,8 +9,8 @@
 <dc:language>tr</dc:language>
 <dc:creator>KENZ</dc:creator>
 <dc:publisher>KENZ</dc:publisher>
-<dc:description>Muhasebeyi hiç bilmeden başlayan okur, bir bisiklet dükkânının defterini tutarak ilerler. Bu sürümde Bölüm 1–17 var; sonraki bölümler yazıldıkça eklenir.</dc:description>
-<meta property="dcterms:modified">2026-12-19T19:41:10Z</meta>
+<dc:description>Muhasebeyi hiç bilmeden başlayan okur, bir bisiklet dükkânının defterini tutarak ilerler. Bu sürümde Bölüm 1–17 ve Bölüm 18’in ilk parçası var; sonraki parçalar yazıldıkça eklenir.</dc:description>
+<meta property="dcterms:modified">2026-12-19T22:53:51Z</meta>
 <meta name="cover" content="kapak-img"/>
 </metadata>
 <manifest>
@@ -166,6 +166,9 @@
 <item id="b17p3" href="text/b17p3.xhtml" media-type="application/xhtml+xml"/>
 <item id="b17p3-sekil1" href="images/b17p3-sekil1.png" media-type="image/png"/>
 <item id="b17p3-sekil2" href="images/b17p3-sekil2.png" media-type="image/png"/>
+<item id="b18p1" href="text/b18p1.xhtml" media-type="application/xhtml+xml"/>
+<item id="b18p1-sekil1" href="images/b18p1-sekil1.png" media-type="image/png"/>
+<item id="b18p1-sekil2" href="images/b18p1-sekil2.png" media-type="image/png"/>
 </manifest>
 <spine toc="ncx">
 <itemref idref="kapak" linear="no"/>
@@ -218,5 +221,6 @@
 <itemref idref="b17p1"/>
 <itemref idref="b17p2"/>
 <itemref idref="b17p3"/>
+<itemref idref="b18p1"/>
 </spine>
 </package>
