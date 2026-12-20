@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="tr" lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<title>Parça 1 / 2 · 3.1 Çok hesaplı yöntem: satılan malın maliyeti (s. 41–54)</title>
+<link rel="stylesheet" type="text/css" href="../styles/kitap.css"/>
+</head>
+<body epub:type="bodymatter">
+<section epub:type="chapter" class="parca-metni">
+<header class="bolum" id="bolum"><p class="kicker"><span class="sb" id="s35-95" epub:type="pagebreak" role="doc-pagebreak" aria-label="35"></span>Sınav hazırlığı · Ders kitabı s. 39–54</p><h1>Bölüm 3 · Ticari mal kayıt yöntemleri</h1></header>
+<div class="kutu"><p><strong>Ders kitabından oku.</strong> Bu konu Muhasebe kitabında yok:</p><ul class="liste"><li>3.0 Tek hesaplı yöntem (s. 39–40)</li></ul><p>Ders kitabının 2. bölümündeki uygulamalar satışı 153 Ticari Mallar hesabına yazar: bu, 3.0’daki tek hesaplı yöntemdir. Muhasebe kitabı satışı 600 Yurt İçi Satışlar’a yazar: bu da 3.1’deki çok hesaplı yöntem.</p></div>
+<div class="kutu"><p><strong>Önce şunlara bak.</strong> Bu bölümün iki parçası hesap numaralarını ve KDV’yi bildiğini varsayar: hesap numaraları kitapçığın 7. bölümünün ilk iki parçasında, KDV 8. bölümde. 1.6.2 Satışların maliyeti tablosu de bu bölümün ilk parçasında.</p></div>
+<p class="kicker ust">Muhasebe · Bölüm 9 · Parça 2 · Sayım neyi göremez?</p>
+<h2 class="parca" id="parca">Parça 1 / 2 · 3.1 Çok hesaplı yöntem: satılan malın maliyeti (s. 41–54)</h2>
+<h3 id="k1"><span class="sb" id="s36-71" epub:type="pagebreak" role="doc-pagebreak" aria-label="36"></span>Kartı olmayan malın maliyeti nasıl bulunur?</h3>
+<p>Sepete dönelim. Kartı yok; kasa satışı yazıyor, ama sepetten çıkan parçanın maliyet maddesi yazılmıyor. Defterde sepetin kendi alt hesabı var, 153.04 Küçük parçalar; ay boyunca yalnız büyüdü: 31 Mart sayımının 1.300 lirası, nisanda gelen iki koli, 2.400 ve 1.800 lira.</p>
+<p>Satılan parçaların maliyetini Parça 1’in pompa sorusundaki gibi bulursun: Girenden sayılanı çıkar.</p>
+<p><strong>Kartsız malda satılanların maliyeti = dönem başında olan + gelenler − sayılan.</strong></p>
+<p>Sepette: 1.300 + 4.200 − 1.100 = 4.400. Ayın son günü tek madde yazılır: 621 Satılan Ticari Mallar Maliyeti (−) 4.400 borçlu, 153.04 Küçük parçalar 4.400 alacaklı. 153.04 böylece sayılana iner: 1.100 lira.</p>
+<p>Her satışta kartı yürüten yol sürekli envanter <span class="gloss">(elde ne olduğunun listesi)</span>; Bölüm 4’ten tanıyorsun. Maliyeti ay sonunda sayımdan bulan yolun adı aralıklı envanter: Malın listesi her gün değil, sayım günlerinde, aralıklarla çıkarılır. Yöntem hangi maliyetin önce çıktığını söyler, envanter yolu maliyetin ne zaman yazıldığını; sepet de ilk giren ilk çıkarla değerlendi.</p>
+<span class="sb" id="s37-75" epub:type="pagebreak" role="doc-pagebreak" aria-label="37"></span><figure class="sekil genis"><img src="../images/b09p2-sekil1.png" width="860" height="612" alt="Şekil 1: Kartsız malda satılanların maliyeti giren eksi sayılandır, altında Sepet, nisan · 153.04 Küçük parçalar · tutarlar lira. Üstte Rafa giren, sağda 5.500: yatay bir çubuk, iki parça: açık çivit 1.300, altında ay başında olan; koyu çivit 4.200, altında nisanda gelen iki koli: 2.400 + 1.800. Altta Ay sonunda, sağda 5.500: aynı uzunlukta bir çubuk: koyu gri düz kısım satılanların maliyeti 4.400, altında köşeli bir çizgiyle hesapla bulunur; sağda çivit çizgili kısım 1.100, altında sayımla bulunur. En altta kalın: 1.300 + 4.200 − 1.100 = 4.400."/></figure>
+<h3 id="k2">Özü</h3>
+<p>Kart olması gerekeni, sayım olanı söyler. Eksik önce 197’de, fazla 397’de bekler; nedeni bulununca yerine yazılır: Çalınan mal olağandışı gider olur ve düşülen KDV’si geri eklenir. Kartsız malda satılanların maliyeti ay sonunda bulunur: dönem başında olan + gelenler − sayılan. Bu formül rafta olmayan her malı satılmış sayar; kayıp satılanların içinde saklanır, izini kâr oranı verir.</p>
+</section>
+</body>
+</html>

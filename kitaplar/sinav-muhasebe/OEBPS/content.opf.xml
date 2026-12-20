@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pub-id" xml:lang="tr">
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+<dc:identifier id="pub-id">urn:uuid:c6945e78-31db-52e9-9e16-e462a0f6f22f</dc:identifier>
+<dc:title id="t-ana">Sınav hazırlığı: Muhasebe kitapçığı</dc:title>
+<meta refines="#t-ana" property="title-type">main</meta>
+<dc:title id="t-alt">Finansal Muhasebe ders kitabı, s. 1–153</dc:title>
+<meta refines="#t-alt" property="title-type">subtitle</meta>
+<dc:language>tr</dc:language>
+<dc:creator>KENZ</dc:creator>
+<dc:publisher>KENZ</dc:publisher>
+<dc:description>Finansal Muhasebe ders kitabının 1–153. sayfaları için Muhasebe kitabından seçilen yerler, ders kitabının bölüm sırasıyla: 8 bölüm, 23 parça, 103 sayfa.</dc:description>
+<meta property="dcterms:modified">2026-12-20T20:15:52Z</meta>
+<meta name="cover" content="kapak-img"/>
+</metadata>
+<manifest>
+<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
+<item id="css" href="styles/kitap.css" media-type="text/css"/>
+<item id="kapak-img" href="images/kapak.jpg" media-type="image/jpeg" properties="cover-image"/>
+<item id="kapak" href="text/kapak.xhtml" media-type="application/xhtml+xml"/>
+<item id="k01" href="text/k01.xhtml" media-type="application/xhtml+xml"/>
+<item id="b01p2-sekil2" href="images/b01p2-sekil2.png" media-type="image/png"/>
+<item id="k02" href="text/k02.xhtml" media-type="application/xhtml+xml"/>
+<item id="b02p1-sekil2" href="images/b02p1-sekil2.png" media-type="image/png"/>
+<item id="k03" href="text/k03.xhtml" media-type="application/xhtml+xml"/>
+<item id="k04" href="text/k04.xhtml" media-type="application/xhtml+xml"/>
+<item id="b03p1-sekil2" href="images/b03p1-sekil2.png" media-type="image/png"/>
+<item id="k05" href="text/k05.xhtml" media-type="application/xhtml+xml"/>
+<item id="b03p2-sekil1" href="images/b03p2-sekil1.png" media-type="image/png"/>
+<item id="k06" href="text/k06.xhtml" media-type="application/xhtml+xml"/>
+<item id="k07" href="text/k07.xhtml" media-type="application/xhtml+xml"/>
+<item id="b04p1-sekil1" href="images/b04p1-sekil1.png" media-type="image/png"/>
+<item id="b04p1-sekil2" href="images/b04p1-sekil2.png" media-type="image/png"/>
+<item id="k08" href="text/k08.xhtml" media-type="application/xhtml+xml"/>
+<item id="k09" href="text/k09.xhtml" media-type="application/xhtml+xml"/>
+<item id="b04p3-sekil1" href="images/b04p3-sekil1.png" media-type="image/png"/>
+<item id="b04p3-sekil2" href="images/b04p3-sekil2.png" media-type="image/png"/>
+<item id="k10" href="text/k10.xhtml" media-type="application/xhtml+xml"/>
+<item id="k11" href="text/k11.xhtml" media-type="application/xhtml+xml"/>
+<item id="b09p2-sekil1" href="images/b09p2-sekil1.png" media-type="image/png"/>
+<item id="k12" href="text/k12.xhtml" media-type="application/xhtml+xml"/>
+<item id="b09p3-sekil1" href="images/b09p3-sekil1.png" media-type="image/png"/>
+<item id="k13" href="text/k13.xhtml" media-type="application/xhtml+xml"/>
+<item id="b10p1-sekil1" href="images/b10p1-sekil1.png" media-type="image/png"/>
+<item id="b10p1-sekil2" href="images/b10p1-sekil2.png" media-type="image/png"/>
+<item id="k14" href="text/k14.xhtml" media-type="application/xhtml+xml"/>
+<item id="b10p2-sekil1" href="images/b10p2-sekil1.png" media-type="image/png"/>
+<item id="k15" href="text/k15.xhtml" media-type="application/xhtml+xml"/>
+<item id="k16" href="text/k16.xhtml" media-type="application/xhtml+xml"/>
+<item id="k17" href="text/k17.xhtml" media-type="application/xhtml+xml"/>
+<item id="b18p1-sekil1" href="images/b18p1-sekil1.png" media-type="image/png"/>
+<item id="k18" href="text/k18.xhtml" media-type="application/xhtml+xml"/>
+<item id="b06p1-sekil2" href="images/b06p1-sekil2.png" media-type="image/png"/>
+<item id="k19" href="text/k19.xhtml" media-type="application/xhtml+xml"/>
+<item id="b06p2-sekil2" href="images/b06p2-sekil2.png" media-type="image/png"/>
+<item id="k20" href="text/k20.xhtml" media-type="application/xhtml+xml"/>
+<item id="b12p2-sekil2" href="images/b12p2-sekil2.png" media-type="image/png"/>
+<item id="k21" href="text/k21.xhtml" media-type="application/xhtml+xml"/>
+<item id="b08p1-sekil1" href="images/b08p1-sekil1.png" media-type="image/png"/>
+<item id="k22" href="text/k22.xhtml" media-type="application/xhtml+xml"/>
+<item id="b08p2-sekil2" href="images/b08p2-sekil2.png" media-type="image/png"/>
+<item id="k23" href="text/k23.xhtml" media-type="application/xhtml+xml"/>
+</manifest>
+<spine toc="ncx">
+<itemref idref="kapak" linear="no"/>
+<itemref idref="k01"/>
+<itemref idref="k02"/>
+<itemref idref="k03"/>
+<itemref idref="k04"/>
+<itemref idref="k05"/>
+<itemref idref="k06"/>
+<itemref idref="k07"/>
+<itemref idref="k08"/>
+<itemref idref="k09"/>
+<itemref idref="k10"/>
+<itemref idref="k11"/>
+<itemref idref="k12"/>
+<itemref idref="k13"/>
+<itemref idref="k14"/>
+<itemref idref="k15"/>
+<itemref idref="k16"/>
+<itemref idref="k17"/>
+<itemref idref="k18"/>
+<itemref idref="k19"/>
+<itemref idref="k20"/>
+<itemref idref="k21"/>
+<itemref idref="k22"/>
+<itemref idref="k23"/>
+</spine>
+</package>

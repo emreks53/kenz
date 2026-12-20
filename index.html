@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KENZ web uygulaması</title>
-<meta name="claude:search" content="KENZ eğitim uygulamasının web sürümü. Emre'nin hesabı sıfırdan başlıyor; kitaplıkta Muhasebe kitabının yazılan bölümleri var. Kitap EPUB biçiminde, sayfa sayfa çevrilen bir okuyucuda açılır: kaldığın yer kaydedilir, sayfalar işaretlenir, cümleler renklendirilir ve kesitten paylaşılabilir görsel hazırlanır; yazı boyutu, yazı tipi, satır aralığı, kenar ve zemin ayarlanır. Parşömen zemin, lacivert mürekkep, yaldız çerçeveli kapaklar. E-kitap okuyucusu, dijital kütüphane ve e-öğrenme uygulamasına benzer.">
+<meta name="claude:search" content="KENZ eğitim uygulamasının web sürümü. Emre'nin hesabı sıfırdan başlıyor; kitaplıkta Muhasebe kitabının yazılan bölümleri ve sınav hazırlığı için seçme sayfalardan bir Muhasebe kitapçığı var. Kitaplar EPUB biçiminde, sayfa sayfa çevrilen bir okuyucuda açılır: kaldığın yer kaydedilir, sayfalar işaretlenir, cümleler renklendirilir ve kesitten paylaşılabilir görsel hazırlanır; yazı boyutu, yazı tipi, satır aralığı, kenar ve zemin ayarlanır. Parşömen zemin, lacivert mürekkep, yaldız çerçeveli kapaklar. E-kitap okuyucusu, dijital kütüphane ve e-öğrenme uygulamasına benzer.">
 <meta name="description" content="Bilgi hazinesine sahip insan, en büyük hazinedir. KENZ: kitapla öğren, puan kazan, rank atla.">
 <meta name="theme-color" content="#ECE5D9">
 <meta name="mobile-web-app-capable" content="yes">
@@ -88,6 +88,10 @@ h1,h2,h3,p{margin:0}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--tabh);background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px 8px}
 .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:500;color:var(--mut);border-radius:12px}
 .tabs a[aria-current="page"]{color:var(--ink);font-weight:600}
+/* Asistan'da okunmamış mesaj (sınav kitapçığı geldi) */
+.tabs a{position:relative}
+.nv-dot{position:absolute;top:7px;left:calc(50% + 7px);width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--paper)}
+.snav a .nv-dot{position:static;margin-left:auto;box-shadow:none}
 .app.full .tabs{display:none}
 .app.full .main{padding-bottom:0}
 .app.r-asistan .main{padding-bottom:var(--tabh)}
@@ -173,6 +177,7 @@ h1,h2,h3,p{margin:0}
 .asst:hover{background:var(--ink2);color:var(--paper)}
 .asst .cap{color:var(--gold)}
 .asst-t{font-size:23px;line-height:1.2;font-weight:500;margin-top:8px}
+.asst-p{font-size:14px;line-height:1.45;color:rgba(246,241,232,.8);margin-top:8px}
 .asst-go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:600;color:var(--goldl)}
 .parts{margin-top:12px;padding:6px 0}
 .pt-h{display:flex;align-items:center;gap:12px;padding:10px 16px 8px}
@@ -232,6 +237,7 @@ a.pt-r:hover .pt-t{color:var(--ink)}
 .owned{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;margin-top:16px}
 .own{color:var(--text);min-width:0}
 .om{font-size:11px;color:var(--mut);margin-top:5px}
+.om .on{display:block;font-size:12px;line-height:1.3;font-weight:600;color:var(--text);margin-bottom:2px}
 .quotes{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
 .qc{padding:16px 16px 8px}
 .qt{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;font-size:17px;line-height:1.5;color:var(--text)}
@@ -519,6 +525,13 @@ button.dr-i:hover{background:var(--rhov)}
 .bub.me{align-self:auto;max-width:100%;border-radius:16px 4px 16px 16px;background:var(--ink);color:var(--paper);border:0}
 .att{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:var(--track);font-size:12px;font-weight:500;color:var(--mut2);overflow-wrap:anywhere}
 .att svg{flex:none}
+/* Asistanın gönderdiği kitapçık: mesajın içinde kapaklı kart */
+.pk{display:flex;gap:12px;align-items:center;margin-top:12px;padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--text)}
+.pk:hover{border-color:var(--ink);color:var(--text)}
+.pk .mini{width:44px;height:63px}
+.pk-b{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pk-b b{font-size:14px;line-height:1.3;color:var(--ink)}
+.pk-b small{font-size:12px;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:40px;padding:8px 14px;border-radius:20px;border:1px solid #B9AE9C;background:var(--paper);font-size:13px;font-weight:500;color:var(--ink);text-align:left}
 .chips button:hover{border-color:var(--ink)}
@@ -885,9 +898,15 @@ body.in-reader #toast{bottom:92px}
   const numHex = (t) => `<svg width="40" height="46" viewBox="0 0 46 52" aria-hidden="true" focusable="false"><polygon points="${HEXP}" fill="none" stroke="#C9A45C" stroke-width="1.6"/><text x="23" y="31.5" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="15" font-weight="700" fill="#7A5714">${t}</text></svg>`;
   const DOT = '<svg width="12" height="14" viewBox="0 0 46 52" aria-hidden="true" focusable="false"><polygon points="' + HEXP + '" fill="none" stroke="#C9A45C" stroke-width="5"/></svg>';
 
-  /* ---------- Kitap ve okur ---------- */
-  const BOOK = {
-    src: 'kitaplar/muhasebe.epub', dir: 'kitaplar/muhasebe/', title: 'Muhasebe', cover: 'assets/kapak-muhasebe.jpg', tag: 'KISIM 1', kisim: 'Kısım 1', sub: 'Muhasebenin dili', set: 'Muhasebe seti · Kısım 1',
+  /* ---------- Kitap ve okur ----------
+     Kitaplıkta iki kitap var: Muhasebe ve sınav kitapçığı (İbrahim, 2026-12-20: "Sınav hazırlığı: Muhasebe kitapçığı").
+     Sayfa bir seferde tek kitabı açar. Kitapçığın yolları #kitapcik (kitabın sayfası) ve #kitapcik-oku (okuyucu); öteki
+     bütün yollar Muhasebe'nindir. Öteki kitabın yoluna geçince sayfa yeniden yüklenir (onRoute): kitap, okuma kaydı
+     (localStorage anahtarı) ve hesaptaki kayıt (Sync) açılan kitaba göre kurulur. Kitapçık puan getirmez: sayfaları
+     Muhasebe kitabından alındı (aynı sayfayı yeniden okumak puanı artırmaz); okunan sayfaları ilerleme olarak sayılır. */
+  const BOOK_M = {
+    id: 'muhasebe', key: 'kenz-okur-v1', list: '',
+    src: 'kitaplar/muhasebe.epub', dir: 'kitaplar/muhasebe/', title: 'Muhasebe', name: 'Muhasebe', cover: 'assets/kapak-muhasebe.jpg', coverAlt: 'Muhasebe kitabının kapağı', tag: 'KISIM 1', kisim: 'Kısım 1', sub: 'Muhasebenin dili', set: 'Muhasebe seti · Kısım 1',
     chapShort: 'Bölüm 1', chapName: 'Muhasebe neden var?',
     /* kitap yüklenene kadar; yüklenince bölümler ve parçalar EPUB'ın içindekilerinden okunur (m: bölümün parça sayısı) */
     /* KITAP-LISTESI-BASI */
@@ -898,11 +917,32 @@ body.in-reader #toast{bottom:92px}
     /* KITAP-LISTESI-SONU */
     /* bu satırları scripts/build_epub.py kitaptaki parçalardan yazar */
   };
+  /* Sınav kitapçığı: ders kitabının (Finansal Muhasebe, s. 1–153) bölüm sırasıyla, Muhasebe kitabından seçilen yerler.
+     Bölümü ders kitabının bölümü, parçası ders kitabındaki başlığıdır; k: parçanın Muhasebe'deki yeri ("bölüm.parça"). */
+  const BOOK_S = {
+    id: 'sinav-muhasebe', key: 'kenz-okur-sinav-muhasebe-v1', list: 'sinav-muhasebe', noPts: true, fixed: true,
+    src: 'kitaplar/sinav-muhasebe.epub', dir: 'kitaplar/sinav-muhasebe/', title: 'Muhasebe kitapçığı', name: 'Sınav hazırlığı: Muhasebe kitapçığı',
+    cover: 'assets/kapak-sinav-muhasebe.jpg', coverAlt: 'Sınav hazırlığı: Muhasebe kitapçığının kapağı', cap: 'Sınav hazırlığı', tag: 'SINAV HAZIRLIĞI', kisim: 'Sınav hazırlığı',
+    sub: 'Finansal Muhasebe ders kitabı, s. 1–153', set: 'Sınav hazırlığı · Muhasebe', kline: 'Finansal Muhasebe ders kitabı, s. 1–153',
+    ulines: ['Finansal Muhasebe ders kitabı', '1–153. sayfalar için seçme sayfalar'], kisims: [],
+    chapShort: 'Bölüm 1', chapName: '1.3 Muhasebe (s. 3)',
+    /* SINAV-LISTESI-BASI */
+    pages:103,
+    chaps:[{n:1,name:'İşletme ve muhasebe',m:5},{n:2,name:'Muhasebe hesabı',m:5},{n:3,name:'Ticari mal kayıt yöntemleri',m:2},{n:4,name:'Senet hesapları',m:2},{n:5,name:'Menkul kıymetler',m:2},{n:6,name:'Duran varlıklar ve amortisman',m:1},{n:7,name:'Temel finansal tablolar',m:3},{n:8,name:'KDV',m:3}],
+    parts:[{c:1,n:1,name:'1.3 Muhasebe (s. 3)',g:2,k:'1.2'},{c:1,n:2,name:'1.6.0 Bilanço (s. 9)',g:1,k:'2.1'},{c:1,n:3,name:'1.6.0 Bilançoda satırların sırası (s. 9)',g:2,k:'2.3'},{c:1,n:4,name:'1.6.1 Gelir tablosu, 1.7 Muhasebe dönemi (s. 10–12)',g:2,k:'3.1'},{c:1,n:5,name:'1.6.4 Nakit akım tablosu (s. 11)',g:2,k:'3.2'},{c:2,n:1,name:'Uygulama 1–4: İşlemler varlıkları ve kaynakları nasıl değiştirir (s. 17–35)',g:3,k:'2.2'},{c:2,n:2,name:'2.0–2.3 Hesabın şekli, çift taraflı kayıt, aktif ve pasif hesapların işleyişi (s. 13–16)',g:9,k:'4.1'},{c:2,n:3,name:'2.3.2–2.3.3 Gelir ve gider hesaplarının işleyişi, kaydı kurmak (s. 16)',g:4,k:'4.2'},{c:2,n:4,name:'2.4 Mizan ve bilanço ilişkisi (s. 35–38)',g:6,k:'4.3'},{c:2,n:5,name:'2.4 Dört sütunlu mizan; 9.0 Kanunun istediği defterler (s. 35, 153)',g:3,k:'5.1'},{c:3,n:1,name:'3.1 Çok hesaplı yöntem: satılan malın maliyeti (s. 41–54)',g:3,k:'9.2'},{c:3,n:2,name:'3.1 Çok hesaplı yöntem: iade, iskonto, malın maliyeti, brüt satış kârı (s. 41–54)',g:9,k:'9.3'},{c:4,n:1,name:'4.0–4.1 Bono, ciro, tahsil, iskonto (s. 55–62)',g:9,k:'10.1'},{c:4,n:2,name:'4.2 Çek: verilen çek 103, alınan çek 101 (s. 62–64)',g:5,k:'10.2'},{c:5,n:1,name:'5.1 Tahvil ve bono (s. 81–84)',g:3,k:'14.2'},{c:5,n:2,name:'5.0 Hisse senedi (s. 77–81)',g:6,k:'14.3'},{c:6,n:1,name:'6.1–6.2.1.0 Maddi duran varlıklar, normal amortisman (s. 86–97)',g:7,k:'18.1'},{c:7,n:1,name:'7.2.1 Bilançonun yapısı: hesap planının sınıf ve grupları (s. 114–119)',g:5,k:'6.1'},{c:7,n:2,name:'7.2 Faaliyet giderleri, dönem kârının yeri (s. 114–124)',g:5,k:'6.2'},{c:7,n:3,name:'7.2.1 ve 7.2.3 Mizandan tam biçimli gelir tablosu ve bilanço (s. 114–134)',g:5,k:'12.2'},{c:8,n:1,name:'8.0–8.1.1 KDV, Hesaplanan KDV, İndirilecek KDV (s. 135–137)',g:7,k:'8.1'},{c:8,n:2,name:'8.1.2–8.1.3 Ödenecek vergiler, Devreden KDV (s. 138)',g:3,k:'8.2'},{c:8,n:3,name:'Uygulama 23–25: Ay sonu KDV kaydı (s. 138–152)',g:2,k:'8.3'}],
+    /* SINAV-LISTESI-SONU */
+    /* bu satırları scripts/build_sinav.py yazar */
+  };
+  const KITAPCIK_YOL = { kitapcik: 'kitap', 'kitapcik-oku': 'okuyucu' };
+  const bookOf = (h) => (Object.prototype.hasOwnProperty.call(KITAPCIK_YOL, h) ? BOOK_S : BOOK_M);
+  const BOOK = bookOf(location.hash.replace(/^#/, ''));
+  /* Açık kitabın yolu: Muhasebe'de "okuyucu", kitapçıkta "kitapcik-oku" */
+  const RH = (r) => (BOOK === BOOK_S ? ({ kitap: 'kitapcik', okuyucu: 'kitapcik-oku' }[r] || r) : r);
   /* Kısım yazıları kitaptaki kısımlardan: tek kısımsa "Kısım 1 · Muhasebenin dili", birden çoksa "Kısım 1–2" */
   {
-    const K = BOOK.kisims && BOOK.kisims.length ? BOOK.kisims : [{ n: 1, a: 1, z: 12, name: 'Muhasebenin dili' }];
+    const K = BOOK_M.kisims && BOOK_M.kisims.length ? BOOK_M.kisims : [{ n: 1, a: 1, z: 12, name: 'Muhasebenin dili' }];
     const r = K.length > 1 ? K[0].n + '–' + K[K.length - 1].n : String(K[0].n);
-    Object.assign(BOOK, { kisims: K, kisim: 'Kısım ' + r, tag: 'KISIM ' + r, set: 'Muhasebe seti · Kısım ' + r,
+    Object.assign(BOOK_M, { kisims: K, kisim: 'Kısım ' + r, tag: 'KISIM ' + r, set: 'Muhasebe seti · Kısım ' + r,
       sub: K.length === 1 ? K[0].name : K.length === 2 ? K[0].name + ' · ' + K[1].name : K[0].name + ' … ' + K[K.length - 1].name,
       kline: K.length === 1 ? 'Kısım ' + r + ' · ' + K[0].name : 'Kısım ' + r,
       covsub: K.length <= 3 ? K.map((k) => k.name).join('<br>') : K[0].name + ' …<br>' + K[K.length - 1].name });
@@ -970,7 +1010,7 @@ body.in-reader #toast{bottom:92px}
   const LH = [1.45, 1.62, 1.8];
   const AL = ['left', 'justify'];
   const PREF_KEY = 'kenz-okuma-ayar-v1';
-  const P_KEY = 'kenz-okur-v1';
+  const P_KEY = BOOK.key;
 
   function loadPrefs() {
     const x = parseJSON(store.get(PREF_KEY)) || {};
@@ -1057,6 +1097,15 @@ body.in-reader #toast{bottom:92px}
     return p;
   }
   let P = cleanP(parseJSON(store.get(P_KEY)));
+  /* Kitapçıkta puan yok: toplam puan (rank, kenar çubuğu) Muhasebe'nin okuma kaydından gelir */
+  const MAIN_PTS = BOOK.noPts ? cleanOkur(parseJSON(store.get(BOOK_M.key))).pts : 0;
+  if (BOOK.noPts) { P.bo = []; P.pts = MAIN_PTS; }
+  /* Öteki kitabın bu cihazdaki okuma kaydı (Kitaplık'taki ilerlemesi için) */
+  function otherState(B) {
+    const x = cleanOkur(parseJSON(store.get(B.key))), tp = B.pages || 0;
+    const pct = !tp || !x.np ? 0 : x.np >= tp ? 100 : clamp(Math.floor(100 * x.np / tp), 1, 99);
+    return { pct, started: x.np > 0 || x.pos >= 0, done: pct >= 100, at: x.at || (B.parts[0] || {}).name || '', pt: x.pt, np: x.np };
+  }
   const sortItems = () => { P.hl.sort((a, b) => a.s - b.s); P.bm.sort((a, b) => a.o - b.o); };
   sortItems();
   const saveLocal = () => store.set(P_KEY, JSON.stringify(P));
@@ -1075,7 +1124,8 @@ body.in-reader #toast{bottom:92px}
       let id = '';
       try { id = await user.id(); } catch (e) { id = ''; }
       if (!id || typeof id !== 'string') return this.done('local');
-      this.base = 'data/users/' + id;
+      /* kitapçığın kaydı ayrı bir özel listede: data/users/<id>/lists/<kitap> */
+      this.base = 'data/users/' + id + (BOOK.list ? '/lists/' + BOOK.list : '');
       let settled = false;
       const timer = setTimeout(() => { if (!settled) { settled = true; this.done('off'); } }, 10000);
       try {
@@ -1086,7 +1136,7 @@ body.in-reader #toast{bottom:92px}
         const remote = { okur: null, items: new Map() };
         for (const d of (qs && qs.docs) || []) {
           const x = d && typeof d.data === 'function' ? d.data() : null;
-          if (!x || typeof x !== 'object') continue;
+          if (!x || typeof x !== 'object' || (x.b || '') !== BOOK.list) continue;
           if (x.k === 'okur') remote.okur = x;
           else { const it = cleanItem(x); if (it) { it.w = 0; remote.items.set(it.k + '-' + it.id, it); } }
         }
@@ -1149,6 +1199,7 @@ body.in-reader #toast{bottom:92px}
         const cur = (it.k === 'hl' ? P.hl : P.bm).find((x) => x.id === it.id);
         if (!cur) return;
         const data = Object.assign({}, cur); delete data.w;
+        if (BOOK.list) data.b = BOOK.list;
         await this.db.doc(this.base + '/' + key).set(data);
         if (cur.u === u || cur.u === data.u) { cur.w = 0; saveLocal(); }
       });
@@ -1166,6 +1217,7 @@ body.in-reader #toast{bottom:92px}
       clearTimeout(this.posTimer);
       this.posTimer = setTimeout(() => this.run('okur', async () => {
         const data = { k: 'okur', v: 2, pos: P.pos, pt: P.pt, sp: P.sp.map((r) => r.slice()), bo: P.bo.map((b) => b.slice()), np: P.np, pts: P.pts, pct: P.pct, at: P.at, z: P.z };
+        if (BOOK.list) data.b = BOOK.list;
         await this.db.doc(this.base + '/okur').set(data);
         if (P.pt === data.pt && P.np === data.np && P.bo.length === data.bo.length && P.z === data.z) { P.pw = 0; saveLocal(); }
       }), now ? 0 : 1500);
@@ -1194,6 +1246,8 @@ body.in-reader #toast{bottom:92px}
     const z = Date.now();
     P = Object.assign(P0(), { t: z, z, pw: 1, gone: Array.from(new Set(P.gone.concat(keys))).slice(-400) });
     saveLocal();
+    /* kitapçığın kaydı da sıfırlanır: bu cihazda hemen, hesapta kitapçık açılınca (sıfırlama anı daha yeni) */
+    if (BOOK === BOOK_M) store.set(BOOK_S.key, JSON.stringify(Object.assign(P0(), { t: z, z, pw: 1 })));
     for (const k of P.gone.slice()) Sync.del(k);
     Sync.putPos(true);
   }
@@ -1393,12 +1447,12 @@ body.in-reader #toast{bottom:92px}
       const frag = document.createDocumentFragment();
       if (cover) {
         const kp = mk('div', 'kapak-s'); kp.dataset.ui = '';
-        const ci = document.createElement('img'); ci.src = cover.url; ci.alt = BOOK.title + ' kitabının kapağı'; if (cover.w) { ci.width = cover.w; ci.height = cover.h; } ci.draggable = false;
+        const ci = document.createElement('img'); ci.src = cover.url; ci.alt = BOOK.coverAlt; if (cover.w) { ci.width = cover.w; ci.height = cover.h; } ci.draggable = false;
         kp.appendChild(ci); frag.appendChild(kp);
         Book.cover = cover.url;
       }
       const un = mk('div', 'unvan'); un.dataset.ui = '';
-      un.append(mk('p', 'u-cap', 'Muhasebe seti'), mk('p', 'u-t', BOOK.title), mk('span', 'u-r'), ...BOOK.kisims.map((k) => mk('p', 'u-s', 'Kısım ' + k.n + ' · ' + k.name)), mk('p', 'u-n', ''));
+      un.append(mk('p', 'u-cap', BOOK.cap || 'Muhasebe seti'), mk('p', 'u-t', BOOK.title), mk('span', 'u-r'), ...(BOOK.ulines || BOOK.kisims.map((k) => 'Kısım ' + k.n + ' · ' + k.name)).map((t) => mk('p', 'u-s', t)), mk('p', 'u-n', ''));
       const uk = mk('p', 'u-k'); uk.setAttribute('aria-label', 'KENZ'); uk.appendChild(logoPair('lockup', 64, 64)); un.appendChild(uk);
       frag.appendChild(un);
       const hrefs = new Map();
@@ -1499,12 +1553,18 @@ body.in-reader #toast{bottom:92px}
       /* Bir bölüm, bütün parçaları kitaba girdiyse tamamdır ("Parça N / M") */
       for (const c of Book.chaps) { const mine = ps.filter((p) => p.c === c.n); c.k = mine.length; c.m = Math.max(0, ...mine.map((p) => p.m)); c.complete = !c.m || c.k >= c.m; }
       /* Unvan sayfası ve kitabın son sayfası: kitapta ne var, sırada ne var */
-      { const u = frag.querySelector('.unvan .u-n'); if (u) u.textContent = 'Bu sürümde ' + readyPhrase() + ' var. Sonraki ' + (lastChap().complete ? 'bölümler' : 'parçalar') + ' yazıldıkça kitaba eklenir.'; }
+      { const u = frag.querySelector('.unvan .u-n'); if (u) u.textContent = BOOK.fixed ? 'Ders kitabının ' + Book.chaps.length + ' bölümü, ' + Book.parts.length + ' parça. Kitapçıkta olmayan konular her bölümün başında yazar.' : 'Bu sürümde ' + readyPhrase() + ' var. Sonraki ' + (lastChap().complete ? 'bölümler' : 'parçalar') + ' yazıldıkça kitaba eklenir.'; }
       {
         const lc = lastChap(), set = (c, t) => { const el = frag.querySelector('.son .' + c); if (el) el.textContent = t; };
-        set('son-cap', lc.complete ? 'Bölüm sonu' : 'Bölüm ' + lc.n + ' · Parça sonu');
-        set('son-t', lc.complete ? 'Bölüm ' + lc.n + ' bitti' : 'Parça ' + lc.k + ' bitti');
-        set('son-n', (lc.complete ? 'Bölüm ' + (lc.n + 1) : 'Parça ' + (lc.k + 1)) + ' yazılıyor. Hazır olduğunda kitabın devamı burada açılacak.');
+        if (BOOK.fixed) {
+          set('son-cap', 'Kitapçığın sonu');
+          set('son-t', 'Kitapçık bitti');
+          set('son-n', 'Ders kitabından okuyacağın konular her bölümün başında yazıyor.');
+        } else {
+          set('son-cap', lc.complete ? 'Bölüm sonu' : 'Bölüm ' + lc.n + ' · Parça sonu');
+          set('son-t', lc.complete ? 'Bölüm ' + lc.n + ' bitti' : 'Parça ' + lc.k + ' bitti');
+          set('son-n', (lc.complete ? 'Bölüm ' + (lc.n + 1) : 'Parça ' + (lc.k + 1)) + ' yazılıyor. Hazır olduğunda kitabın devamı burada açılacak.');
+        }
       }
       /* Okuyucu kitabı bölüm bölüm dizer: her bölüm bir pencere. İlk pencerede kapak ve unvan, sonuncusunda kitabın son sayfası */
       {
@@ -1562,6 +1622,7 @@ body.in-reader #toast{bottom:92px}
   const pageAt = (o) => { const i = pageIdx(o); return i < 0 ? null : Book.pages[i]; };
   /* Bitirilen parça, bölüm ve kitap (bütün sayfaları kazanılmışsa) */
   function bonusDue() {
+    if (BOOK.noPts) return [];
     const out = [], full = (x) => x.pa > 0 && x.pz >= x.pa && earnedIn(x.pa, x.pz) >= x.pz - x.pa + 1;
     for (const p of Book.parts || []) if (full(p)) out.push('p' + p.c + '.' + p.n);
     for (const c of Book.chaps || []) if (c.complete && full(c)) out.push('c' + c.n);
@@ -1576,7 +1637,7 @@ body.in-reader #toast{bottom:92px}
       const has = new Set(P.bo.map((b) => b[0])), v = pageVal(P.np);
       for (const id of bonusDue()) if (!has.has(id)) P.bo.push([id, BONUS_X[id[0]] * v]);
     }
-    P.pts = pagePts(P.np) + boSum(P.bo);
+    P.pts = BOOK.noPts ? MAIN_PTS : pagePts(P.np) + boSum(P.bo);
     const tp = totalPages();
     P.pct = !tp || !P.np ? 0 : P.np >= tp ? 100 : clamp(Math.floor(100 * P.np / tp), 1, 99);
   }
@@ -1584,7 +1645,7 @@ body.in-reader #toast{bottom:92px}
   const chapList = () => (Book.chaps && Book.chaps.length ? Book.chaps : BOOK.chaps.map((c) => { const k = BOOK.parts.filter((p) => p.c === c.n).length; return { ...c, k, complete: k >= c.m }; }));
   const lastChap = () => { const cs = chapList(); return cs[cs.length - 1]; };
   /* Kitabın sonu: son bölüm tamamsa bölüm sonu, değilse parça sonu */
-  const endLabel = () => (lastChap().complete ? 'Bölüm sonu' : 'Parça sonu');
+  const endLabel = () => (BOOK.fixed ? 'Kitapçığın sonu' : lastChap().complete ? 'Bölüm sonu' : 'Parça sonu');
   function nextUp() { const c = lastChap(); return c.complete ? { kind: 'bolum', n: c.n + 1 } : { kind: 'parca', c: c.n, n: c.k + 1, m: c.m }; }
   /* Sayıdan sonra kesmeyle gelen ilgi eki: 1’in, 2’nin, 3’ün, 6’nın, 10’un */
   function genEk(n) {
@@ -2256,11 +2317,15 @@ body.in-reader #toast{bottom:92px}
       posTimer = setTimeout(flushPos, 400);
     }
     function flushPos() { clearTimeout(posTimer); P.pw = 1; saveLocal(); Sync.putPos(); }
-    function showPts() { const el = q('#rr-pts'); if (el) el.textContent = '+' + fmtN(Math.max(0, P.pts - sessionStart)) + ' puan'; }
+    function showPts() { const el = q('#rr-pts'); if (el) el.textContent = BOOK.noPts ? '' : '+' + fmtN(Math.max(0, P.pts - sessionStart)) + ' puan'; }
     function endText() {
       const sp = flow && flow.querySelector('.son-p');
       if (!sp) return;
       const NP = totalPages(), bo = boSum(P.bo);
+      if (BOOK.noPts) {
+        sp.textContent = P.np >= NP ? 'Kitapçığın ' + fmtN(NP) + ' sayfasının hepsini okudun.' : 'Okuduğun sayfa: ' + fmtN(P.np) + ' / ' + fmtN(NP) + '. Bir sayfa ekranda en az 40 saniye kalınca okundu sayılır.';
+        return;
+      }
       sp.textContent = P.np >= NP ? 'Şimdiye kadar yazılan ' + fmtN(NP) + ' sayfanın hepsini okudun: ' + fmtN(P.pts) + ' puan kazandın.' + (bo ? ' Bunun ' + fmtN(bo) + ' puanı bitirme bonusu.' : '')
         : 'Şimdiye kadar ' + fmtN(P.np) + ' sayfa okudun, ' + fmtN(P.pts) + ' puan kazandın. Sıradaki sayfan ' + fmtN(pageVal(P.np + 1)) + ' puan. Hızla geçtiğin sayfalarda en az 40 saniye kaldıkça puanın tamamlanır.';
     }
@@ -2289,8 +2354,8 @@ body.in-reader #toast{bottom:92px}
       const msg = nb.length ? nb.map((b) => name(b[0])).join(' ve ') + ' bitti · +' + fmtN(bs) + ' bonus puan' : '';
       if (msg) setTimeout(() => { if (active && !RankUp.isOpen()) toast(msg); }, 1400);
       /* yeni rank: bonus yazısı rank ekranına girer */
-      RankUp.check(900, msg);
-      q('#rr-live').textContent = 'Sayfa ' + p.n + ' okundu: +' + fmtN(P.pts - before) + ' puan';
+      if (!BOOK.noPts) RankUp.check(900, msg);
+      q('#rr-live').textContent = 'Sayfa ' + p.n + ' okundu' + (BOOK.noPts ? '' : ': +' + fmtN(P.pts - before) + ' puan');
       showPts();
       if (view === L.views - 1 && lastWin()) endText();
       flushPos();
@@ -2310,7 +2375,8 @@ body.in-reader #toast{bottom:92px}
       const a = att.get(p.n) || 0;
       if (a > 2 && a < p.t) {
         hinted = true;
-        toast('Puan için bir sayfada en az ' + Math.round(p.t) + ' saniye kalmalısın; bu sayfada ' + Math.floor(a) + ' saniye kaldın.');
+        toast(BOOK.noPts ? 'Bir sayfa ekranda en az ' + Math.round(p.t) + ' saniye kalınca okundu sayılır; bu sayfada ' + Math.floor(a) + ' saniye kaldın.'
+          : 'Puan için bir sayfada en az ' + Math.round(p.t) + ' saniye kalmalısın; bu sayfada ' + Math.floor(a) + ' saniye kaldın.');
       }
     }
     function plus(n) {
@@ -2597,7 +2663,7 @@ body.in-reader #toast{bottom:92px}
       if (SCR[view]) fitPage(SCR[view].el, true);
       botAt = atBottom() ? Date.now() : 0;
     }
-    function exit() { location.hash = S.from && S.from !== 'okuyucu' ? S.from : 'kitaplik'; }
+    function exit() { location.hash = S.from && S.from !== 'okuyucu' ? RH(S.from) : 'kitaplik'; }
 
     function act(n, el) {
       switch (n) {
@@ -2827,13 +2893,22 @@ body.in-reader #toast{bottom:92px}
   })();
 
   /* ---------- Durum ve yönlendirme ---------- */
+  /* Kitapçığa geçerken bırakılan ekran (sayfa yeniden yüklenmeden önce yazılır): kitapçıktan çıkınca oraya dönülür */
+  const FROM0 = (() => {
+    try { const f = sessionStorage.getItem('kenz-from'); sessionStorage.removeItem('kenz-from'); return f && /^(hazine|kitaplik|asistan|siralama|profil|rank|davet)$/.test(f) ? f : ''; } catch (e) { return ''; }
+  })();
+  /* Asistanın gönderdiği kitapçık: Asistan sekmesinde okunmamış mesaj noktası, Asistan açılınca kalkar */
+  const ASST_KEY = 'kenz-asistan-kitapcik-v1';
+  const asstNew = () => store.get(ASST_KEY) !== '1';
+  /* Kitapçığın parçalarının Muhasebe'deki sayfaları toplamı */
+  const kaynakSayfa = () => BOOK_S.parts.reduce((n, p) => { const q = BOOK_M.parts.find((x) => x.c + '.' + x.n === p.k); return n + (q ? q.g : 0); }, 0);
   const S = { openCh: {}, from: 'kitaplik', goto: null, gotoOff: null, scope: 'tr', notif: false, copied: false, locked: true, liked: false, kept: false, chat: [], draft: '', resetArm: false };
   const ROUTES = {
     giris: { t: 'KENZ', full: true, nav: '' },
     hazine: { t: 'Hazine', nav: 'hazine' },
     kitaplik: { t: 'Kitaplık', nav: 'kitaplik' },
-    kitap: { t: 'Muhasebe', nav: 'kitaplik' },
-    okuyucu: { t: 'Muhasebe · Okuyucu', full: true, nav: 'kitaplik' },
+    kitap: { t: BOOK.name, nav: 'kitaplik' },
+    okuyucu: { t: BOOK.name + ' · Okuyucu', full: true, nav: 'kitaplik' },
     asistan: { t: 'Asistan', nav: 'asistan' },
     siralama: { t: 'Sıralama', nav: 'siralama' },
     profil: { t: 'Profil', nav: 'profil' },
@@ -2893,8 +2968,8 @@ body.in-reader #toast{bottom:92px}
       if (loaded && p.pa > 0) [stt, cls] = pgStat(p);
       const act = loaded && p.id ? `data-act="readAt" data-id="${esc(p.id)}"` : 'data-act="read"';
       const ss = secs.filter((s) => s.o >= p.a && s.o < p.e);
-      return `<a class="pt-r" href="#okuyucu" ${act}><span class="pt-k">Parça ${p.n}</span><span class="pt-t">${esc(p.name)}</span><span class="pt-s ${cls}">${stt}</span></a>`
-        + (ss.length ? `<div class="pt-secs">${ss.map((s) => `<a class="pt-sec" href="#okuyucu" data-act="readAt" data-id="${esc(s.id)}">${esc(s.title)}</a>`).join('')}</div>` : '');
+      return `<a class="pt-r" href="#${RH('okuyucu')}" ${act}><span class="pt-k">Parça ${p.n}</span><span class="pt-t">${esc(p.name)}</span><span class="pt-s ${cls}">${stt}</span></a>`
+        + (ss.length ? `<div class="pt-secs">${ss.map((s) => `<a class="pt-sec" href="#${RH('okuyucu')}" data-act="readAt" data-id="${esc(s.id)}">${esc(s.title)}</a>`).join('')}</div>` : '');
     };
     const off = (k) => `<div class="pt-r off"><span class="pt-k">${k}</span><span class="pt-t">Yazılıyor</span><span class="pt-s">Yakında</span></div>`;
     const nx = nextUp();
@@ -2904,7 +2979,7 @@ body.in-reader #toast{bottom:92px}
       return (k && k.a === c.n ? `<div class="pt-kh">Kısım ${k.n} · ${esc(k.name)}</div>` : '') + `<details class="pt-c" data-ch="${c.n}"${open ? ' open' : ''}><summary class="pt-h"><span class="pt-n">${c.n}</span><span class="pt-hb"><b>Bölüm ${c.n}</b><small>${esc(c.name)}</small></span><span class="pt-s ${cls}">${stt}</span><span class="pt-chev">${ic('down', 18, { sw: 1.8 })}</span></summary>`
         + partList().filter((p) => (p.c || 1) === c.n).map(row).join('') + (c.complete ? '' : off('Parça ' + (c.k + 1))) + '</details>';
     }).join('');
-    return `<div class="card parts">${blocks}${nx.kind === 'bolum' ? `<div class="pt-h off"><span class="pt-n">${nx.n}</span><span class="pt-hb"><b>Bölüm ${nx.n}</b><small>Yazılıyor</small></span><span class="pt-s">Yakında</span></div>` : ''}</div>`;
+    return `<div class="card parts">${blocks}${nx.kind === 'bolum' && !BOOK.fixed ? `<div class="pt-h off"><span class="pt-n">${nx.n}</span><span class="pt-hb"><b>Bölüm ${nx.n}</b><small>Yazılıyor</small></span><span class="pt-s">Yakında</span></div>` : ''}</div>`;
   }
   const bmRow = (b) => `<div class="li"><a class="li-a" href="#okuyucu" data-act="readAt" data-o="${b.o}"><span class="li-ic">${ic('bkm', 18, { fill: true })}</span><span class="li-b"><b>${esc(b.s || partLabel(partAt(b.o)))}</b><small>${esc(b.t)}</small></span></a><span class="note li-d">${esc(when(b.d))}</span><button type="button" class="ib" data-act="delbm" data-v="${b.id}" aria-label="İşareti sil">${ic('trash', 18)}</button></div>`;
   const hlCard = (h) => `<div class="card qc"><a class="r qt" href="#okuyucu" data-act="readAt" data-o="${h.s}"><span class="hl" style="background:${HLC[h.c]}">${esc(h.t)}</span></a><div class="qf"><span class="note">${esc(h.sec || partLabel(partAt(h.s)))} · ${esc(when(h.d))}</span><span><button type="button" class="ib" data-act="share" data-v="${h.id}" aria-label="Kesiti görsel olarak paylaş">${ic('image', 20)}</button><button type="button" class="ib" data-act="delhl" data-v="${h.id}" aria-label="Kesiti sil">${ic('trash', 19)}</button></span></div></div>`;
@@ -2920,7 +2995,7 @@ body.in-reader #toast{bottom:92px}
   const CRIT = ['Anlaşılırlık', 'İlgi çekicilik', 'Akıcılık', 'Açıklık', 'Dinamiklik', 'Sözün canlılığı', 'Öğrenciyle kafa dengi üslup', 'Arınmışlık', 'Öğreticilik', 'Büyük resmi gösterebilmek', 'Lezzet'];
   const STEPS = [['Elçi', '0 XP', 'İlk davetinle başlar.'], ['Rehber', '10.000 XP', 'Bir çevreye eğitimde yol gösteren kişi.'], ['Öncü', '100.000 XP', 'Bir çevreyi eğitime yönelten kişi.'], ['Vesile', '1.000.000 XP', 'Yüzlerce eğitimin başlamasına vesile olan.'], ['Sahip', '10.000.000 XP', 'En yüksek unvan.']];
   const SCOPES = { world: 'Dünya sıralaması', tr: 'Türkiye sıralaması', city: 'İstanbul sıralaması', friends: 'Arkadaşların arasında' };
-  const CHIPS = ['Muhasebe sınavım var', 'Varlık ile gider arasındaki fark ne?'];
+  const CHIPS = ['Kitapçıkta neler var?', 'Varlık ile gider arasındaki fark ne?'];
 
   /* ---------- Ekranlar ---------- */
   const R = {};
@@ -2971,7 +3046,7 @@ body.in-reader #toast{bottom:92px}
   R.hazine = () => {
     const d = new Date(), h = d.getHours();
     const g = h < 5 ? 'İyi geceler' : h < 11 ? 'Günaydın' : h < 17 ? 'İyi günler' : h < 22 ? 'İyi akşamlar' : 'İyi geceler';
-    const st = readState();
+    const st = readState(), ks = otherState(BOOK_S);
     return `
   <header class="hz-top m-only"><a class="logo" href="#giris" aria-label="KENZ tanıtım sayfası">${LOGO}</a><a class="ib" href="#reels" aria-label="Reels modu">${ic('reels')}</a></header>
   <div class="wrap page hz-page">
@@ -2986,20 +3061,22 @@ body.in-reader #toast{bottom:92px}
             <a class="btn feat-go" href="#okuyucu" data-act="read">${st.done ? 'Yeniden oku' : st.started ? 'Okumaya devam et' : 'Okumaya başla'}</a></div></div>
       </section>
       <section class="hz-toc"><div class="sec-h"><h2 class="h2">Kitabın içinden</h2><a class="more" href="#kitap">Kitabın sayfası</a></div>${partsList(false)}</section>
-      <a class="asst hz-asst" href="#asistan"><div class="cap">Sınav hazırlık paketi</div><div class="d asst-t">Sınavın mı var? Konularını yaz, paketin %50 indirimle hazır olsun.</div><span class="asst-go">Asistana yaz ${ic('arrow', 16, { sw: 2 })}</span></a>
+      <a class="asst hz-asst" href="#kitapcik"><div class="cap">Sınav hazırlık paketi</div><div class="d asst-t">${esc(BOOK_S.name)}</div><p class="asst-p">Asistan gönderdi: ders kitabının 1–153. sayfaları için ${BOOK_S.parts.length} parça, ${fmtN(BOOK_S.pages)} sayfa.</p><span class="asst-go">${ks.started ? 'Kitapçığa devam et · %' + ks.pct : 'Kitapçığı aç'} ${ic('arrow', 16, { sw: 2 })}</span></a>
     </div>
   </div>`;
   };
 
   R.kitaplik = () => {
-    const st = readState();
+    const st = readState(), ks = otherState(BOOK_S);
+    const kFirst = ks.started && ks.pt > (st.started ? P.pt : 0);
+    const kCont = `<a class="card cc" href="#kitapcik-oku" data-act="read"><div class="mini img"><img src="${BOOK_S.cover}" alt="" width="560" height="801" decoding="async"></div><div class="cc-b"><div class="cap sm">${esc(BOOK_S.name)}</div><div class="d cc-t">${esc(ks.at)}</div><div class="track thin" style="margin-top:10px;background:var(--track)"><i style="width:${ks.pct}%"></i></div><div class="note" style="margin-top:6px">%${ks.pct} okundu</div></div></a>`;
     return `<div class="wrap page">
     <header><h1 class="h1">Kitaplık</h1><p class="sub">Kitapların, kaldığın yerden.</p></header>
-    <section class="blk"><div class="cap">${st.started ? 'Devam et' : 'Başla'}</div><div class="cont">
-      <a class="card cc" href="#okuyucu" data-act="read"><div class="mini img"><img src="${BOOK.cover}" alt="" width="560" height="801" decoding="async"></div><div class="cc-b"><div class="cap sm">${st.started ? partLabel(partAt(Math.max(0, P.pos))) : BOOK.chapShort}</div><div class="d cc-t">${esc(st.started ? st.at : BOOK.chapName)}</div>${st.started ? `<div class="track thin" style="margin-top:10px;background:var(--track)"><i style="width:${st.pct}%"></i></div><div class="note" style="margin-top:6px">%${st.pct} okundu · ${st.left}</div>` : `<div class="note" style="margin-top:6px">İlk sayfayı aç · ~${st.mins} dk okuma</div>`}</div></a>
+    <section class="blk"><div class="cap">${st.started || kFirst ? 'Devam et' : 'Başla'}</div><div class="cont">
+      ${kFirst ? kCont : `<a class="card cc" href="#okuyucu" data-act="read"><div class="mini img"><img src="${BOOK.cover}" alt="" width="560" height="801" decoding="async"></div><div class="cc-b"><div class="cap sm">${st.started ? partLabel(partAt(Math.max(0, P.pos))) : BOOK.chapShort}</div><div class="d cc-t">${esc(st.started ? st.at : BOOK.chapName)}</div>${st.started ? `<div class="track thin" style="margin-top:10px;background:var(--track)"><i style="width:${st.pct}%"></i></div><div class="note" style="margin-top:6px">%${st.pct} okundu · ${st.left}</div>` : `<div class="note" style="margin-top:6px">İlk sayfayı aç · ~${st.mins} dk okuma</div>`}</div></a>`}
     </div></section>
     <section class="blk"><h2 class="h2">Kitaplarım</h2>
-      <div class="owned"><a class="own" href="#kitap">${cov(BOOK.tag, BOOK.title, '#16166B', { img: BOOK.cover })}<div class="track thin"><i style="width:${st.pct}%"></i></div><div class="om">${st.done ? 'Hepsini okudun' : st.started ? 'Kitap · %' + st.pct : 'Kitap · yeni'}</div></a></div>
+      <div class="owned"><a class="own" href="#kitap">${cov(BOOK.tag, BOOK.title, '#16166B', { img: BOOK.cover })}<div class="track thin"><i style="width:${st.pct}%"></i></div><div class="om"><b class="on">${esc(BOOK.name)}</b>${st.done ? 'Hepsini okudun' : st.started ? 'Kitap · %' + st.pct : 'Kitap · yeni'}</div></a><a class="own" href="#kitapcik">${cov(BOOK_S.tag, BOOK_S.title, '#16166B', { img: BOOK_S.cover })}<div class="track thin"><i style="width:${ks.pct}%"></i></div><div class="om"><b class="on">${esc(BOOK_S.name)}</b>${ks.done ? 'Hepsini okudun' : ks.started ? 'Kitapçık · %' + ks.pct : 'Kitapçık · yeni'}</div></a></div>
     </section>
     <section class="blk"><h2 class="h2">İşaretlerim</h2><p class="sub" style="font-size:13px">İşaretlediğin sayfalar; dokun, o sayfadan aç.</p>
       ${P.bm.length ? `<div class="card lst">${P.bm.map(bmRow).join('')}</div>` : empty('bkm', 'Henüz işaretin yok. Okurken üstteki kurdele simgesine dokun; o sayfa burada listelenir. Kaldığın yer ise kendiliğinden kaydedilir.')}
@@ -3011,16 +3088,22 @@ body.in-reader #toast{bottom:92px}
   };
 
   R.kitap = () => {
-    const st = readState();
-    return `<div class="bar">${back('hazine')}<span class="cap">Kitap</span><span class="ib-sp"></span></div>
+    const st = readState(), K = BOOK.fixed;
+    const desc = K ? 'Finansal Muhasebe ders kitabının 1–153. sayfaları için Muhasebe kitabından seçilen yerler, ders kitabının bölüm sırasıyla. Her parçanın başlığı, ders kitabında karşılık geldiği başlık ve sayfadır; başlığın üstündeki küçük satır, metnin Muhasebe kitabındaki yeri. Her bölümün başında, Muhasebe kitabında olmayan ve ders kitabından okuman gereken konular yazar.'
+      : 'Muhasebeyi hiç bilmeden başlıyorsun. Eskişehir’de yeni kurulan bir bisiklet dükkânının defterini sen tutuyorsun ve her kavramı o dükkânın parasının izini sürerek keşfediyorsun. Kitabın sonunda bir şirketin muhasebe departmanını yönetecek hâle geleceksin.';
+    const note = K ? 'Muhasebe kitabında bu ' + partList().length + ' parça ' + fmtN(kaynakSayfa()) + ' sayfa; kitapçıkta yalnız sınava yarayan başlıklar kaldı.'
+      : 'Bu sürümde ' + readyPhrase() + ' var. Sonraki ' + (lastChap().complete ? 'bölümler' : 'parçalar') + ' yazıldıkça kitaba eklenir.';
+    const pts = K ? 'Kitapçık puan getirmez: sayfaları Muhasebe kitabından alındı; puanı Muhasebe’de okuyunca kazanırsın. Kitapçıkta bir sayfa ekranda en az 40 saniye kalınca okundu sayılır ve ilerlemene yazılır.'
+      : 'Sayfalar basılı bir kitabın sayfası kadardır. İlk sayfa 10 puan; her iki sayfada bir sayfanın değeri 1 artar (10, 10, 11, 11, 12…). Bir sayfa ekranda en az 40 saniye kalınca sayılır. Parçayı, bölümü ve kitabı bitirince bonus gelir.';
+    return `<div class="bar">${back(K ? FROM0 || 'kitaplik' : 'hazine')}<span class="cap">${K ? 'Kitapçık' : 'Kitap'}</span><span class="ib-sp"></span></div>
   <div class="wrap page st-page"><div class="st">
-    <section class="st-head">${cov(BOOK.tag, BOOK.title, '#16166B', { lg: true, mark: true, sub: BOOK.covsub, img: BOOK.cover })}<div class="cap gold" style="margin-top:22px">${BOOK.set}</div><h1>${BOOK.title}</h1><div class="note" style="font-size:13px;margin-top:6px">${BOOK.sub} · ${fmtN(totalPages())} sayfa · EPUB</div></section>
+    <section class="st-head">${cov(BOOK.tag, BOOK.title, '#16166B', { lg: true, mark: true, sub: BOOK.covsub, img: BOOK.cover })}<div class="cap gold" style="margin-top:22px">${esc(BOOK.set)}</div><h1>${esc(BOOK.name)}</h1><div class="note" style="font-size:13px;margin-top:6px">${esc(BOOK.sub)} · ${fmtN(totalPages())} sayfa · EPUB</div></section>
     <div class="st-body">
-      <section><p class="r ftxt">Muhasebeyi hiç bilmeden başlıyorsun. Eskişehir’de yeni kurulan bir bisiklet dükkânının defterini sen tutuyorsun ve her kavramı o dükkânın parasının izini sürerek keşfediyorsun. Kitabın sonunda bir şirketin muhasebe departmanını yönetecek hâle geleceksin.</p>
-        <div class="ctas"><a class="btn" href="#okuyucu" data-act="read">${st.done ? 'Yeniden oku' : st.started ? 'Okumaya devam et · %' + st.pct : 'Okumaya başla'}</a></div></section>
-      <section><div class="lt"><h2 class="d">İçindekiler</h2><span class="note">${BOOK.kisim}</span></div>${partsList(true)}<p class="note" style="margin:8px 2px 0">Bu sürümde ${readyPhrase()} var. Sonraki ${lastChap().complete ? 'bölümler' : 'parçalar'} yazıldıkça kitaba eklenir.</p></section>
+      <section><p class="r ftxt">${desc}</p>
+        <div class="ctas"><a class="btn" href="#${RH('okuyucu')}" data-act="read">${st.done ? 'Yeniden oku' : st.started ? 'Okumaya devam et · %' + st.pct : 'Okumaya başla'}</a></div></section>
+      <section><div class="lt"><h2 class="d">İçindekiler</h2><span class="note">${K ? 'Ders kitabının bölümleri' : BOOK.kisim}</span></div>${partsList(true)}<p class="note" style="margin:8px 2px 0">${note}</p></section>
       <section><div class="pts"><div class="cap gold">Okuma</div><div class="pts-t">EPUB biçiminde, telefonda rahat okunur. Yazı boyutunu, yazı tipini, satır aralığını, kenarı ve zemini kendine göre ayarlarsın. Kaldığın yer kendiliğinden kaydedilir; sayfaları işaretler, cümleleri renklendirirsin.</div></div></section>
-      <section><div class="pts"><div class="cap gold">Puan</div><div class="pts-t">Sayfalar basılı bir kitabın sayfası kadardır. İlk sayfa 10 puan; her iki sayfada bir sayfanın değeri 1 artar (10, 10, 11, 11, 12…). Bir sayfa ekranda en az 40 saniye kalınca sayılır. Parçayı, bölümü ve kitabı bitirince bonus gelir.</div></div></section>
+      <section><div class="pts"><div class="cap gold">Puan</div><div class="pts-t">${pts}</div></div></section>
       <section><div class="prot" style="margin-top:0">${ic('shield', 16, { sw: 1.8 })}<span>Kitap indirilemez, PDF olarak paylaşılamaz; en rahat okunduğu yer uygulamanın kendisidir.</span></div></section>
     </div>
   </div></div>`;
@@ -3029,13 +3112,21 @@ body.in-reader #toast{bottom:92px}
   R.okuyucu = () => Reader.shell();
 
   R.asistan = () => {
+    const link = (l) => (l === 'kitapcik' ? `<br><a class="bub-link" href="#kitapcik-oku" data-act="read">Kitapçığı aç ${ic('arrow', 15, { sw: 2 })}</a>` : `<br><a class="bub-link" href="#okuyucu" data-act="read">Kitabı aç ${ic('arrow', 15, { sw: 2 })}</a>`);
     const extra = S.chat.map((m) => m.me
       ? `<div class="me-w">${m.text ? `<div class="bub me">${esc(m.text)}</div>` : ''}${m.file ? `<div class="att">${ic('file', 16)}${esc(m.file)}</div>` : ''}</div>`
-      : `<div class="bub">${esc(m.text)}${m.link ? `<br><a class="bub-link" href="#okuyucu" data-act="read">Kitabı aç ${ic('arrow', 15, { sw: 2 })}</a>` : ''}</div>`).join('');
+      : `<div class="bub">${esc(m.text)}${m.link ? link(m.link) : ''}</div>`).join('');
+    const K = BOOK_S;
+    /* Sınav paketi (2026-12-20): ders kitabının fotoğrafları geldi, asistan kitapçığı gönderdi */
+    const paket = `<div class="me-w"><div class="bub me">Bu sayfalara çalışmam lazım. Bizim kitaptan nereleri okumam lazım? Nokta atışı olsun, çok vaktim yok.</div><div class="att">${ic('file', 16)}M sınav çalışma · 81 fotoğraf</div></div>
+        <div class="bub">Paketin hazır: <b>${esc(K.name)}</b>. Ders kitabının 1–153. sayfaları için Muhasebe kitabından yalnız gereken yerleri seçtim. Muhasebe’de bu konular ${fmtN(kaynakSayfa())} sayfa; kitapçıkta ${fmtN(K.pages)} sayfa kaldı, ders kitabının bölüm sırasıyla. Her bölümün başında, ders kitabından okuman gereken konular yazıyor. Kitapçığı Kitaplık’ına da ekledim.
+          <a class="pk" href="#kitapcik"><span class="mini img"><img src="${K.cover}" alt="" width="560" height="801" decoding="async"></span><span class="pk-b"><b>${esc(K.name)}</b><small>${K.chaps.length} bölüm · ${K.parts.length} parça · ${fmtN(K.pages)} sayfa</small></span></a>
+          <a class="bub-link" href="#kitapcik-oku" data-act="read">Kitapçığı aç ${ic('arrow', 15, { sw: 2 })}</a></div>`;
     return `<div class="as-page"><div class="wrap narrow as-w">
       <header class="as-h"><h1 class="h1">Asistan</h1><p class="sub">Sınavına göre paket hazırlar.</p></header>
       <section class="chat" aria-label="Sohbet">
         <div class="bub">Merhaba Emre. Sınavın hangi dersten, hangi konulardan? Notların varsa ekle; sana uygun paketi hazırlayayım.</div>
+        ${paket}
         ${S.chat.length ? '' : `<div class="chips">${CHIPS.map((c, i) => `<button type="button" data-act="ask" data-v="${i}">${c}</button>`).join('')}</div>`}
         ${extra}
       </section>
@@ -3151,9 +3242,10 @@ body.in-reader #toast{bottom:92px}
 
   /* ---------- Menüler ---------- */
   const NAV = [['hazine', 'Hazine', 'hex'], ['kitaplik', 'Kitaplık', 'book'], ['asistan', 'Asistan', 'chat'], ['siralama', 'Sıralama', 'bars'], ['profil', 'Profil', 'user']];
-  $('#tabs').innerHTML = NAV.map((n) => `<a href="#${n[0]}" data-nav="${n[0]}">${ic(n[2], 24)}<span>${n[1]}</span></a>`).join('');
+  const navDot = (n) => (n[0] === 'asistan' && asstNew() ? '<i class="nv-dot" aria-hidden="true"></i><span class="sr nv-sr">, yeni mesaj</span>' : '');
+  $('#tabs').innerHTML = NAV.map((n) => `<a href="#${n[0]}" data-nav="${n[0]}">${ic(n[2], 24)}<span>${n[1]}</span>${navDot(n)}</a>`).join('');
   $('#side').innerHTML = `<a class="logo brand" href="#giris" aria-label="KENZ tanıtım sayfası">${LOGO}</a>
-    <nav class="snav" aria-label="Ana menü">${NAV.map((n) => `<a href="#${n[0]}" data-nav="${n[0]}">${ic(n[2], 20)}<span>${n[1]}</span></a>`).join('')}</nav>
+    <nav class="snav" aria-label="Ana menü">${NAV.map((n) => `<a href="#${n[0]}" data-nav="${n[0]}">${ic(n[2], 20)}<span>${n[1]}</span>${navDot(n)}</a>`).join('')}</nav>
     <div class="sdiv"></div>
     <nav class="snav" aria-label="Diğer"><a href="#davet" data-nav="davet">${ic('invite', 20)}<span>Davet ve XP</span></a><a href="#reels" data-nav="reels">${ic('reels', 20)}<span>Reels modu</span></a></nav>
     <div style="flex:1;min-height:24px"></div>
@@ -3186,17 +3278,26 @@ body.in-reader #toast{bottom:92px}
     setTheme();
     const mp = $('#me-pts'); if (mp) mp.textContent = RANKS[rankAt(P.pts)].ad + ' · ' + fmtN(P.pts) + ' puan';
     /* başka cihazda kazanılan puan da rank atlatabilir; tanıtım sayfasında beklenir */
-    if (route !== 'giris') RankUp.check(500);
+    if (route !== 'giris' && !BOOK.noPts) RankUp.check(500);
   }
   const typing = () => { const a = document.activeElement; return !!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') && view.contains(a)); };
   function softRender() { if (route !== 'okuyucu' && route !== 'giris' && !typing() && !Share.isOpen() && !RankUp.isOpen()) render(); }
   function onSynced() { if (route === 'okuyucu') Reader.refreshData(); else softRender(); }
   function onRoute(first) {
     let h = location.hash.replace(/^#/, '');
+    if (bookOf(h) !== BOOK) {
+      /* öteki kitabın yolu: okuma kaydı yazılır, sayfa o kitapla yeniden açılır (kitabı yolun kendisi seçer) */
+      if (route === 'okuyucu') Reader.unmount();
+      if (bookOf(h) === BOOK_S) { try { sessionStorage.setItem('kenz-from', route); } catch (e) { /* dönüş yeri yalnız kolaylık */ } }
+      location.reload();
+      return;
+    }
+    if (KITAPCIK_YOL[h]) h = KITAPCIK_YOL[h];
     if (ALIAS[h]) h = ALIAS[h];
     const next = Object.prototype.hasOwnProperty.call(ROUTES, h) ? h : 'giris';
     if (route === 'okuyucu' && next !== 'okuyucu') Reader.unmount();
-    if (next === 'okuyucu' && route !== 'okuyucu') S.from = route === 'giris' || route === 'okuyucu' ? 'kitaplik' : route;
+    if (next === 'okuyucu' && route !== 'okuyucu') S.from = route === 'giris' || route === 'okuyucu' ? (first && FROM0 ? FROM0 : 'kitaplik') : route;
+    if (next === 'asistan' && asstNew()) { store.set(ASST_KEY, '1'); $$('.nv-dot, .nv-sr').forEach((e) => e.remove()); }
     if (next !== route) { S.copied = false; S.resetArm = false; Share.close(false); RankUp.close(false); }
     const same = next === route && next === 'okuyucu' && Reader.active;
     route = next;
@@ -3227,9 +3328,10 @@ body.in-reader #toast{bottom:92px}
   }
   function botReply(t) {
     const k = t.toLocaleLowerCase('tr');
+    if (/kitapçık|kitapcik|paket|neler var|sınav/.test(k)) return { me: false, text: 'Kitapçıkta ders kitabının ' + BOOK_S.chaps.length + ' bölümü var: ' + BOOK_S.chaps.map((c) => c.name).join(', ') + '. Her parçanın başlığı ders kitabındaki başlık ve sayfadır. Vaktin darsa önce her parçanın Özü bölümünü oku; ders kitabından okuman gereken konular her bölümün başında yazıyor.', link: 'kitapcik' };
     if (/varlık|gider|kılık|harca/.test(k)) return { me: false, text: 'Karşılığında elde bir eşya ya da bir hak kaldıysa harcama varlıktır; hiçbir şey kalmadıysa giderdir. Muhasebe kitabının ilk parçası bunu bir bisiklet dükkânının 380.000 lirasıyla anlatıyor.', link: true };
-    if (/muhasebe/.test(k)) return { me: false, text: 'Kitaplığında Muhasebe var; şimdilik ' + readyPhrase() + ' hazır. Tanıtım sürümünde paket hazırlamıyorum; gerçek sürümde sınavına ve konularına göre paket önereceğim.', link: true };
-    return { me: false, text: 'Not aldım. Tanıtım sürümünde asistan henüz paket hazırlamıyor; kitaplıkta şimdilik yalnız Muhasebe var. Gerçek sürümde sınavına ve notlarına göre paket hazırlar.' };
+    if (/muhasebe/.test(k)) return { me: false, text: 'Kitaplığında Muhasebe var; şimdilik ' + readyPhrase() + ' hazır. Sınavın için gönderdiğim kitapçık da orada: ' + BOOK_S.name + '.', link: 'kitapcik' };
+    return { me: false, text: 'Not aldım. Tanıtım sürümünde asistan sohbetten yeni paket hazırlamıyor; gerçek sürümde sınavına ve notlarına göre paket hazırlar. Muhasebe sınavın için gönderdiğim kitapçık Kitaplık’ında.', link: 'kitapcik' };
   }
   function send(v) {
     S.chat.push({ me: true, text: v }, botReply(v));

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="tr" lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<title>Parça 1 / 3 · 8.0–8.1.1 KDV, Hesaplanan KDV, İndirilecek KDV (s. 135–137)</title>
+<link rel="stylesheet" type="text/css" href="../styles/kitap.css"/>
+</head>
+<body epub:type="bodymatter">
+<section epub:type="chapter" class="parca-metni">
+<header class="bolum" id="bolum"><p class="kicker"><span class="sb" id="s92-98" epub:type="pagebreak" role="doc-pagebreak" aria-label="92"></span>Sınav hazırlığı · Ders kitabı s. 135–152</p><h1>Bölüm 8 · KDV</h1></header>
+<div class="kutu"><p><strong>Ders kitabının bu bölümündeki konuların hepsi kitapçıkta.</strong></p></div>
+<p class="kicker ust">Muhasebe · Bölüm 8 · Parça 1 · 820 lira gitti mi?</p>
+<h2 class="parca" id="parca">Parça 1 / 3 · 8.0–8.1.1 KDV, Hesaplanan KDV, İndirilecek KDV (s. 135–137)</h2>
+<h3 id="k1">Gri satırda ne yazıyor?</h3>
+<p>Faturanın en altındaki satırlar:</p>
+<table class="tablo"><thead><tr><th>Toptancının faturası, 12 Şubat</th><th class="sag">Tutar</th></tr></thead><tbody><tr><td>Mal hizmet toplam tutarı</td><td class="sag">4.100 TL</td></tr><tr><td>Hesaplanan KDV (%20)</td><td class="sag">820 TL</td></tr><tr><td>Vergiler dahil toplam tutar</td><td class="sag">4.920 TL</td></tr><tr><td>Ödenecek tutar</td><td class="sag">4.920 TL</td></tr></tbody></table>
+<p>KDV, Katma Değer Vergisi’nin kısaltması: satılan bir malın ya da yapılan bir işin fiyatına eklenen vergi. Satan onu fiyata ekler, alıcıdan fiyatla birlikte ister ve devlete borçlu olur. Sen de her gün ödüyorsun: Marketin fişinde <span class="sb" id="s93-100" epub:type="pagebreak" role="doc-pagebreak" aria-label="93"></span>aynı satır var, aldığın her şeyin fiyatının içinde. Türkiye’de 1985’ten beri var; adındaki “katma değer”in ne demek olduğunu Parça 2’de bulacaksın.</p>
+<p>Dükkânın sattıklarında ve aldıklarının çoğunda oran yüzde 20: 4.100’ün yüzde 20’si 820. Oranı kanunun verdiği yetkiyle Cumhurbaşkanı belirler; Temmuz 2023’ten beri yüzde 20, önce 18’di.</p>
+<p>Faturanın ilk satırındaki 4.100, KDV’si <span class="gloss">(fiyata eklenen vergi)</span> eklenmeden önceki fiyat; buna “KDV hariç” tutar denir. 4.920 ise “KDV dahil” tutar: vergi içinde.</p>
+<p>Satırın adı “hesaplanan”, çünkü KDV’yi satan kendi satışı üzerinden hesaplar; bu faturada toptancı. Toptancı bu 820’yi kendine saklamaz: Onun defterinde 820 bir gelir değil, devlete borçtur. Toptancının geliri malların tutarı, 4.100.</p>
+<p>Bu satır kitabın ilk faturasından beri vardı; Bölüm 1’de onu bilerek kenara koyduk ki önce kaydın düzenini öğren. Madde 37’yi sana cumartesi bu yüzden 4.100’le gösterdik. Bugün kenara koymuyoruz.</p>
+<h3 id="k2">Selim’in yolu nereye çıkar?</h3>
+<p>Selim’in önerisi maddeye bir satır daha eklemek: borçlu tarafta mal 4.100 ve vergi gideri 820, alacaklı tarafta Toptancı 4.920. Gider kârı küçültür: Bölüm 7’nin sonunda dönemin sonucu 43.100 lira kârdı, Selim’in yolunda 42.280 olur. Selim omuz silkiyor: “Vergi bu. Gitti, bitti.”</p>
+<p>Ama dükkân yalnız almıyor, satıyor da. Kerem’in faturasını hatırla: bakım 1.500 lira; Bölüm 7’de yalnız yerini gördüğün gri satırda 300 lira KDV yazıyor. Kerem’in cuma ödemesini o gün 1.500 diye yazdın, çünkü gri satırı kenara <span class="sb" id="s94-100" epub:type="pagebreak" role="doc-pagebreak" aria-label="94"></span>koymuştuk; Kerem’in getirdiği 1.800’dü. Bu farkı parçanın sonunda toparlayacağız.</p>
+<p>Arda dükkânın fiyat defterine bakıyor: iç lastik 400, pompa 500 lira, ikisi de KDV hariç. Raftaki etikette ise KDV dahil fiyat durur, çünkü etiket bütün vergiler dahil fiyatı göstermek zorunda: 480 ve 600. 9 Şubat’ta gelen on iç lastik ve dört pompa satılınca KDV hariç kaç lira eder, müşteriler üstüne kaç lira KDV öder? Kalemi al.</p>
+<p>10 × 400 + 4 × 500 = 6.000 lira; yüzde 20’si 1.200. Müşteriler etiketteki fiyatlarla 7.200 öder; dükkân 1.200’ü devlete borçlu olur.</p>
+<p>Şimdi Selim’in yolunu sonuna kadar yürü: Devlet bu on dört maldan kaç lira KDV alır? Toptancının faturasından 820, dükkândan 1.200: 2.020 lira. Müşterilerin ödediği KDV 1.200; kalan 820’yi dükkân kendi kârından vermiş olur. Selim’e göre bu vergiyi iki kişi ödüyor: müşteri ve dükkân.</p>
+<h3 id="k3">Bu para gitti mi?</h3>
+<p>Bölüm 1’deki usta muhasebecinin sorusunu hatırla: Bu paranın karşılığını birinden isteyebilir miyim? Toptancıya peşin ödenen 60.000’in karşılığı toptancıdaydı, Selim’in telefonuna giden 1.400’ünkü Selim’de. 820’nin karşılığı toptancıda değil: Malı verdi; 820’yi de kendisi devlete borçlu.</p>
+<p>Masada üç parça var: toptancının devlete borçlu olduğu 820, dükkânın sattığı mallar için devlete borçlu olacağı 1.200 ve Bölüm 7’deki takas, yani iki tarafın borçlarının birbirinden düşülmesi. Üçünü yan yana koy ve bir dakika düşün.</p>
+<p><strong><span class="sb" id="s95-86" epub:type="pagebreak" role="doc-pagebreak" aria-label="95"></span>Bu 820 liranın karşılığını kimden isteyebilir?</strong></p>
+<div class="doruk"><p>Devletten.</p></div>
+<div class="nefes" role="presentation"></div>
+<p>Demek 820 gitmedi, kılık değiştirdi. Rafta 820 liralık bir şey yok, ama devlette 820 liralık bir hak var: dükkânın devlete olan KDV borcundan düşülecek bir hak. Yalnız KDV borcundan; başka bir vergiden düşülmez.</p>
+<p>Kanun bunu açıkça yazar. KDV Kanunu’nun 29. maddesine göre dükkân, satışları üzerinden hesaplanan KDV’den, işi için yaptığı alışların faturasında gösterilen KDV’yi indirir, yani düşer. Faturanın ödenmiş olması gerekmez: Toptancıya bu faturanın bir lirası henüz gitmedi, hak yine de doğdu.</p>
+<p>On dört mal satılınca dükkân 1.200’den 820’yi düşer: Bu mallardan devlete borcu 380 kalır; devletin payı 820 ile 380, yine müşterilerin ödediği 1.200. Selim’in yolunda devlet 2.020 alırdı; aradaki 820’yi ya dükkân kârından öderdi ya da fiyatı 820 artırıp müşteriye ödetirdi, o zaman yüzde 20 bu 820’nin de üstüne binerdi: vergiye vergi.</p>
+<p>Hesap planında hakkın adı 191 İndirilecek KDV. 1 ile başladığı için bir varlık; ama müşteriden ya da ortaktan alacak gibi ticari bir alacak değil, devlete karşı bir vergi hakkı. Bu yüzden 12’de değil, 19 Diğer Dönen Varlıklar grubunda durur.</p>
+<span class="sb" id="s96-98" epub:type="pagebreak" role="doc-pagebreak" aria-label="96"></span><figure class="sekil dar"><img src="../images/b08p1-sekil1.png" width="1080" height="930" alt="Şekil 1: 820 gitmedi: devlette bir hak. On dört malın KDV’si, alıştan satışa. 1 · Alış: toptancının faturası. Üç kutu yan yana: çivit Dükkân, kiremit Toptancı, yeşil Devlet. Dükkândan toptancıya çivit bir ok, üstünde 4.920, altında 4.100 + 820; toptancıdan devlete kiremit bir ok, üstünde 820, altında KDV. Dükkânın altında yeşil etiket: 191 · 820: devletten hak. 2 · Satış: on dört mal. Gri Müşteriler, çivit Dükkân (altında 820’yi düşer), yeşil Devlet. Müşterilerden dükkâna bir ok, üstünde 7.200, altında 6.000 + 1.200; dükkândan devlete çivit bir ok, üstünde altın zeminli 380, altında 1.200 − 820. Yeşil etiketten ikinci adımdaki dükkâna kesik yeşil bir ok iner. Altta altın kutu: Devletin payı: 820 + 380 = 1.200. Müşterilerin ödediği KDV kadar; ne bir lira fazla, ne bir lira eksik. En altta eğik yazıyla: Selim’in yolunda devlet 820 + 1.200 = 2.020 alırdı."/></figure>
+<p>Madde 37’nin gerçek hâli üç satır:</p>
+<table class="tablo"><thead><tr><th>Madde 37 · 12 Şubat</th><th class="sag">Borç</th><th class="sag">Alacak</th></tr></thead><tbody><tr><td>153.02 “Kask, lastik, pompa”</td><td class="sag">4.100</td><td class="sag"></td></tr><tr><td>191 İndirilecek KDV</td><td class="sag">820</td><td class="sag"></td></tr><tr><td>· 320.01 Toptancı</td><td class="sag"></td><td class="sag">4.920</td></tr><tr class="acik"><td colspan="3">Açıklama: 10 iç lastik, 4 pompa; toptancının faturası TPT2026000000356, 12 Şubat; irsaliye 9 Şubat</td></tr></tbody></table>
+<p>Mal rafa 4.100’le girer: Bir iç lastiğin dükkâna maliyeti yine 250 lira. 820 malın içine karışmaz, kendi hesabında düşüleceği günü bekler. Toptancıya borç ise faturanın toplamı, 4.920; ödenecek olan o.</p>
+<p>Devlet bu hakkı elden ödemez: Dükkân onu her ay, o ayın KDV borcundan düşer; para bankadan bankaya gitmez.</p>
+<div class="kutu peki"><p><strong><span class="sb" id="s97-83" epub:type="pagebreak" role="doc-pagebreak" aria-label="97"></span>Peki ama…</strong> Toptancı 820’yi devlete ödemezse dükkânın hakkı yanar mı?</p><p>Olay gerçekse yanmaz. Hak faturaya ve olaya dayanır: Mal geldiyse, fatura dükkânın adına kesildiyse, KDV ayrıca yazılıysa ve fatura deftere geçtiyse 820’yi düşmek dükkânın hakkıdır; toptancının borcunu devlet toptancıdan ister.</p><p>Toptancı ortadan kaybolursa vergi dairesi alışın gerçekliğini sorabilir; dükkânın cevabı olayın izleridir: irsaliye, sayılan koli, bankadan giden ödeme. Olmayan bir olayın, yani Bölüm 7’deki sahte faturanın KDV’si ise hiç indirilmez.</p></div>
+<h3 id="k4">Kerem’in 300 lirası hangi hesaba yazılır?</h3>
+<p>Aynı soruyu şimdi ters yönden sor. Kerem 1.800 getirdi; bu paranın ne kadarı dükkânın? Maddeyi kurmadan önce sen söyle: 300 lira dükkânın neyi, geliri mi, hakkı mı, borcu mu?</p>
+<p>Kerem’in borcu faturanın toplamı, 1.800. Tamir geliri ise 1.500: dükkânın işinin fiyatı. 300 lira dükkânın değil, devletin payı, yani devlete bir borç. Hesabı 391 Hesaplanan KDV: 3 ile başlar, 39 Diğer Kısa Vadeli Yabancı Kaynaklar <span class="gloss">(bir yıl içinde ödenecek borçlar)</span> grubunda durur.</p>
+<table class="tablo"><thead><tr><th><span class="sb" id="s98-89" epub:type="pagebreak" role="doc-pagebreak" aria-label="98"></span>Madde 27 · 10 Şubat</th><th class="sag">Borç</th><th class="sag">Alacak</th></tr></thead><tbody><tr><td>120.02 Kerem</td><td class="sag">1.800</td><td class="sag"></td></tr><tr><td>· 600.02 Tamir gelirleri</td><td class="sag"></td><td class="sag">1.500</td></tr><tr><td>· 391 Hesaplanan KDV</td><td class="sag"></td><td class="sag">300</td></tr><tr class="acik"><td colspan="3">Açıklama: 9 Şubat’taki bakım; fatura SBS2026000000006</td></tr></tbody></table>
+<p>Borç para gelince doğmaz; iş yapılınca doğar. Kerem parayı cuma getirdi, ama 300’ün borcu bakım biter bitmez doğmuştu. Küçük satışlarda verilen yazar kasa fişinde de KDV kendi satırında durur, çoğu fişte adı TOPKDV; müşteri fişin toplamını öder, fiyatı ve vergisi birlikte.</p>
+<p>Toptancının faturasında da “Hesaplanan KDV” yazıyordu, ama sen onu 191’e yazdın. Ad, faturayı yazana göredir: Aynı KDV yazanın defterinde 391 Hesaplanan KDV, alanınkinde 191 İndirilecek KDV olur. Ay sonunda dükkânın iki hesabı karşılaşacak: 391’deki borçtan 191’deki hak düşülecek.</p>
+<h3 id="k5">Özü</h3>
+<p>KDV, satılan malın ya da yapılan işin fiyatına eklenen vergidir: Satan onu hesaplar ve devlete borcu olur (391 Hesaplanan KDV). Alışın faturasındaki KDV ise devlete karşı bir haktır (191 İndirilecek KDV); satışların KDV’sinden düşülür, bu yüzden aynı malın vergisi devlete iki kez gitmez. Düşülebilen KDV ne gelir ne gider olur; kârı değiştirmez, alacakları, borçları ve para hareketlerini büyütür.</p>
+</section>
+</body>
+</html>

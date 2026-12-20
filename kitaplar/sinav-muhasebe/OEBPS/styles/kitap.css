@@ -1,0 +1,40 @@
+@charset "UTF-8";
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1D1B2C; margin: 0 4%; }
+.kicker { font-family: sans-serif; font-size: .7em; letter-spacing: .12em; text-transform: uppercase; color: #8A6420; margin: 0 0 .3em; font-weight: bold; }
+p.kicker.ust { margin: 0 0 1em; }
+h1 { font-size: 1.6em; line-height: 1.15; color: #16166B; margin: 0 0 .8em; }
+h2.parca { font-size: 1.3em; line-height: 1.2; color: #16166B; margin: 0 0 1em; }
+h3 { font-size: 1.12em; color: #16166B; margin: 1.6em 0 .5em; }
+p { margin: 0 0 .8em; }
+p.sik { margin-bottom: .1em; }
+s { text-decoration: line-through; color: #6B6880; }
+.gloss { font-size: .78em; color: #8A6420; }
+strong .gloss { font-weight: normal; }
+ul.liste { margin: .2em 0 .8em; padding-left: 1.3em; }
+ul.liste li { margin: 0 0 .3em; }
+.kutu { background: #F4EFE6; border-left: 4px solid #16166B; padding: .6em .9em; margin: 1em 0; }
+.kutu p { margin: 0 0 .3em; }
+.kutu.resim { border-left-color: #C9A45C; }
+.kutu.derin { background: #EEF0F6; border-left-color: #6B6880; }
+.doruk { text-align: center; margin: 1.2em 0; }
+.doruk p { font-weight: bold; color: #16166B; font-size: 1.12em; margin: 0 0 .2em; }
+.nefes { height: 1.2em; }
+.tablo { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: .92em; }
+.tablo.genis { font-size: .8em; }
+.tablo th, .tablo td { border-bottom: 1px solid #D9CFBF; padding: .35em .3em; text-align: left; vertical-align: top; }
+.tablo th { background: #F4EFE6; }
+.tablo .sag { text-align: right; white-space: nowrap; }
+.tablo .sag.yz { white-space: normal; }
+.tablo tr.toplam td { font-weight: bold; }
+.tablo tr.acik td { font-style: italic; color: #6B6880; }
+.soru { margin-top: 1em; }
+.soru .no { font-weight: bold; color: #16166B; }
+.cevap { border-left: 3px solid #C9A45C; background: #FBF8F2; padding: .5em .8em; margin: 0 0 .8em; }
+.cevap p { margin: 0; }
+.cevap p + p { margin-top: .5em; }
+.cevap .etiket { color: #16166B; }
+figure.sekil { margin: 1em 0; text-align: center; }
+figure.sekil img { max-width: 100%; height: auto; }
+figure.sekil.dar img { max-width: 86%; }
+.kapak { margin: 0; padding: 0; text-align: center; }
+.kapak img { max-width: 100%; max-height: 100%; }

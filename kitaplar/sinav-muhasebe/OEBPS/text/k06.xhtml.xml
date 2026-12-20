@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="tr" lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<title>Parça 1 / 5 · Uygulama 1–4: İşlemler varlıkları ve kaynakları nasıl değiştirir (s. 17–35)</title>
+<link rel="stylesheet" type="text/css" href="../styles/kitap.css"/>
+</head>
+<body epub:type="bodymatter">
+<section epub:type="chapter" class="parca-metni">
+<header class="bolum" id="bolum"><p class="kicker"><span class="sb" id="s10-96" epub:type="pagebreak" role="doc-pagebreak" aria-label="10"></span>Sınav hazırlığı · Ders kitabı s. 13–38</p><h1>Bölüm 2 · Muhasebe hesabı</h1></header>
+<div class="kutu"><p><strong>Ders kitabının bu bölümündeki konuların hepsi kitapçıkta.</strong></p><p>Ders kitabının 2. bölümündeki uygulamalar satışı 153 Ticari Mallar hesabına yazar: bu, 3.0’daki tek hesaplı yöntemdir. Muhasebe kitabı satışı 600 Yurt İçi Satışlar’a yazar: bu da 3.1’deki çok hesaplı yöntem.</p></div>
+<p class="kicker ust">Muhasebe · Bölüm 2 · Parça 2 · İlk bisiklet ne kazandırdı?</p>
+<h2 class="parca" id="parca">Parça 1 / 5 · Uygulama 1–4: İşlemler varlıkları ve kaynakları nasıl değiştirir (s. 17–35)</h2>
+<h3 id="k1">Bir olay kaç yere dokunur?</h3>
+<p>İlk satış üç yere dokundu: bankaya, raflara ve ortakların payına. Tek yere dokunan olay olamaz, çünkü pay kalandır: Bir varlık ya da borç tek başına değişse, kalan da onunla değişir. Deftere giren her olay en az iki yere dokunur; bu yüzden Varlık = Borç + Özkaynak hiçbir olayda bozulmaz.</p>
+<p><span class="sb" id="s11-97" epub:type="pagebreak" role="doc-pagebreak" aria-label="11"></span>Hiçbir yere dokunmayan bir söz ise deftere hiç girmez: Bölüm 1’deki bahar siparişinin ödenmemiş yarısı gibi.</p>
+<p>Bu hafta iki sütunun dört türlü oynadığını gördün:</p>
+<ul class="liste"><li>İki sütun birlikte uzar: Kasklar geldi; tamirin ve satışın geliri yazıldı.</li><li>İki sütun birlikte kısalır: Arda’ya ödeme yapıldı; satılan bisikletin maliyeti gider oldu.</li><li>Sol sütunun içinde kılık değişir: Selim’den alacak paraya döndü.</li><li>Sağ sütunun içinde el değişir: Radyonun faturasıyla payın bir kısmı borca döndü.</li></ul>
+<p>Her olayı en az iki yere yazan defteri Kuzey İtalya’nın tüccarları yedi yüz yıl önce kullanıyordu. Matematikçi Luca Pacioli onu 1494’te Venedik’te basılan Summa de arithmetica’da anlattı; yöntem ilk kez basılı bir kitaba girdi. Bugün şirketler defterlerini dünyanın her yerinde bu yöntemle, <strong>çift taraflı kayıtla</strong> tutar; dördüncü bölümde onu öğreneceksin.</p>
+<h3 id="k2">Payı hangi olaylar değiştirir?</h3>
+<p>Bu hafta payı yalnız gelir ve gider değiştirdi. Bir yol daha var: ortakların, ortak olarak yaptıkları işlemler. Selim ile Arda şirket sözleşmesini değiştirip 25.000’er lira daha sermaye koysa pay 50.000 büyür. Kâr olduğunda ortaklar genel kurulda <span class="gloss">(ortakların toplantısı)</span> karar verip kârın bir kısmını kendilerine dağıtsa pay o kadar küçülür.</p>
+<p>İkisi de gelir ya da gider sayılmaz: Dükkân bu parayı ne işini yaparak hak etti ne işini yaparken harcadı; para yalnız dükkânla sahipleri arasında yer değiştirdi. Ortağın <span class="sb" id="s12-58" epub:type="pagebreak" role="doc-pagebreak" aria-label="12"></span>her işlemi de böyle değildir: Selim karar olmadan dükkânın hesabından kendine 5.000 lira aktarsa, bu bir dağıtım değil, ondan bir alacak olur; tıpkı Bölüm 1’deki faturası gibi.</p>
+<p>Muhasebe standartları <span class="gloss">(muhasebecilerin uyduğu ortak kurallar)</span> da geliri ve gideri böyle tanımlar: Gelir, ortakların koyduğu dışında payı büyüten her artıştır; gider, ortaklara dağıtılan dışında payı küçülten her azalıştır. Bu yüzden usta bir muhasebeci her olaya önce şunu sorar: Gelir mi, gider mi, yoksa ortaklarla ortak oldukları için yapılan bir işlem mi? Üçü de değilse pay yerinde kalır; olay yalnız varlıkları ve borçları oynatır.</p>
+<p>Perşembe akşamı ortakların payı ne kadar? Salı akşamki 470.500 liradan başla: 470.500 − 2.000 + 1.500 + 18.000 − 12.000 = 476.000 lira. Sayı tanıdık geldiyse haklısın: Cumartesi akşamı da pay 476.000’di. Pazartesi balon ile elektrikçi 5.500 lira götürmüştü; bu hafta radyo, tamir ve satış birlikte 5.500 getirdi.</p>
+</section>
+</body>
+</html>

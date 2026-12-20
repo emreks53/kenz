@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="tr" lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<title>Parça 3 / 5 · 1.6.0 Bilançoda satırların sırası (s. 9)</title>
+<link rel="stylesheet" type="text/css" href="../styles/kitap.css"/>
+</head>
+<body epub:type="bodymatter">
+<section epub:type="chapter" class="parca-metni">
+<p class="kicker ust"><span class="sb" id="s4-98" epub:type="pagebreak" role="doc-pagebreak" aria-label="4"></span>Muhasebe · Bölüm 2 · Parça 3 · Dükkân kaç para eder?</p>
+<h2 class="parca" id="parca">Parça 3 / 5 · 1.6.0 Bilançoda satırların sırası (s. 9)</h2>
+<h3 id="k1">Satırlar hangi sırayla dizilir?</h3>
+<p>Bir bankacının bilançoya sorduğu ilk sorulardan biri şu: Bu dükkân bir yıl içinde kime ne ödeyecek, bir yıl içinde eline ne kadar para geçecek? Satırlar bu soruya göre dizilir. Bir yıl içinde paraya dönmesi ya da kullanılıp bitmesi beklenen varlıklara <strong>dönen varlık</strong>, daha uzun süre kalacak olanlara <strong>duran varlık</strong> denir. Bir yıl, bilançonun tarihinden sayılır: Bu bilançoda 22 Ocak 2027’ye kadar.</p>
+<p>Bankadaki para zaten para. Bisikletler ve kasklar satılmak için alındı; bir yıl içinde paraya dönmeleri beklenir. Raflar, tezgâh ve aletler ise satılmayacak, yıllarca kullanılacak: duran varlık <span class="gloss">(uzun süre kalan varlık)</span>.</p>
+<p>Peki toptancıdaki 60.000 liralık hak? Toptancı para değil, bisiklet gönderecek. Dönen mi, duran mı? Bir karar ver.</p>
+<p>Dönen. Mart başında hak bisiklete, bisiklet baharda paraya döner: iki kılık değişimi, ikisi de bir yıl içinde. Peşin ödemeyle doğan hak, döneceği şeyin grubunda durur: Yeni bir tezgâh için ustaya verilen peşin para duran varlık <span class="gloss">(uzun süre kalan varlık)</span> olurdu. Fuardaki hak dönen; nisanda kullanılıp bitecek.</p>
+<p>Dönen varlık adı gibi döner: Para bir şeye, o şey yine paraya. Çoğu işletmede bu tur bir yıldan kısa sürer; bir tersanede ise gemi iki yılda yapılıp satılır. Orada sınır <span class="sb" id="s5-92" epub:type="pagebreak" role="doc-pagebreak" aria-label="5"></span>paranın bir tam turudur: Yapımdaki gemi de dönen varlık sayılır.</p>
+<p>Sağ sütun da aynı sınırla ayrılır. Bir yıl içinde ödenecek borçlar <strong>kısa vadeli</strong>, daha sonra ödenecekler <strong>uzun vadeli</strong> borçtur; ikisine birden yabancı kaynak <span class="gloss">(alacaklıların payı)</span> denir. Toptancının 8.000’i de radyonun 2.000’i de 20 Şubat’ta ödenecek: kısa vadeli. Dükkânın uzun vadeli borcu yok.</p>
+<p>Taksitli bir borç iki satıra bölünür: Bir yıl içinde ödenecek taksitler kısa vadeli, sonrakiler uzun vadeli borçtur.</p>
+<p>Sıra da bu sınırdan çıkar. Sol sütun paraya en yakın olandan başlar: önce banka, en sonda raflar. Sağ sütun ödeme gününe göre dizilir: önce kısa vadeli borçlar, sonra uzun vadeliler. Ortakların payı en altta durur, çünkü özkaynağın ödeme günü yoktur.</p>
+<p>Bu en alt grup, özkaynak, iki satırla yazılır: sermaye 500.000 ve dönem zararı <span class="gloss">(yılbaşından bugüne zarar)</span> −24.000. Zararı sen de bul: Bölüm 1’in sonunda 29.500 liraydı; bu hafta radyo onu 2.000 büyüttü, tamir 1.500 ve ilk satış 6.000 küçülttü. 29.500 + 2.000 − 1.500 − 6.000 = 24.000.</p>
+<p>Neden tek satırda 476.000 değil? Sermaye, şirket sözleşmesinde yazılı sayıdır ve ancak sözleşme değişince değişir. Zarar onu küçültmez; düşülen tutar saklanmaz, altına kendi eksi satırıyla yazılır. Bankacı iki satırı birlikte okur: Ortaklar ne koydu, o paranın başına ne geldi.</p>
+</section>
+</body>
+</html>

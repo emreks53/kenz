@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="tr" lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<title>Parça 5 / 5 · 2.4 Dört sütunlu mizan; 9.0 Kanunun istediği defterler (s. 35, 153)</title>
+<link rel="stylesheet" type="text/css" href="../styles/kitap.css"/>
+</head>
+<body epub:type="bodymatter">
+<section epub:type="chapter" class="parca-metni">
+<p class="kicker ust"><span class="sb" id="s32-96" epub:type="pagebreak" role="doc-pagebreak" aria-label="32"></span>Muhasebe · Bölüm 5 · Parça 1 · 198.900 lira yevmiyenin neresinde?</p>
+<h2 class="parca" id="parca">Parça 5 / 5 · 2.4 Dört sütunlu mizan; 9.0 Kanunun istediği defterler (s. 35, 153)</h2>
+<h3 id="k1">Muhasebecinin mizanı neden dört sütun?</h3>
+<p>Bölüm 4’teki mizan yalnız bakiyeleri sıralıyordu. Muhasebecinin mizanında her hesabın iki toplamı ve bakiyesi yan yana durur: İlk iki sütuna borç ve alacak toplamları, son iki sütuna borç ve alacak bakiyeleri yazılır. Bu biçimin adı toplamlar ve bakiyeler mizanıdır; bürolarda görülen mizan çoğu zaman budur. Üç satırı şöyle:</p>
+<table class="tablo genis"><thead><tr><th>Hesap</th><th class="sag">Borç toplamı</th><th class="sag">Alacak toplamı</th><th class="sag">Borç bakiyesi</th><th class="sag">Alacak bakiyesi</th></tr></thead><tbody><tr><td>Banka</td><td class="sag">265.600</td><td class="sag">120.400</td><td class="sag">145.200</td><td class="sag">—</td></tr><tr><td>Bisikletler</td><td class="sag">348.000</td><td class="sag">132.000</td><td class="sag">216.000</td><td class="sag">—</td></tr><tr><td>Satışlar</td><td class="sag">—</td><td class="sag">198.900</td><td class="sag">—</td><td class="sag">198.900</td></tr></tbody></table>
+<p>Toplamlar sütunlarını yevmiyenin toplamıyla karşılaştırırsın: İkisi de 961.500 olmalı. Bir madde büyük deftere <span class="gloss">(hesapların defterine)</span> hiç geçmezse toplamlar yevmiyeden kısa, iki kez geçerse fazla çıkar; bir satır yanlış tutarla geçerse de toplamlar yevmiyeden ayrılır. Bakiyeler sütunları ise 707.400’e 707.400; gelir tablosu ile bilanço onlardan çıkar.</p>
+<p><span class="sb" id="s33-98" epub:type="pagebreak" role="doc-pagebreak" aria-label="33"></span>Bir dene: Diyelim ki büyük defteri <span class="gloss">(hesapların defterini)</span> toplayan Selim borç taraflarında 961.500, alacak taraflarında 960.600 buluyor. Hata hangi tarafta, kaç lira? Haftanın madde listesine bak: Hangi satırlar şüpheli? Karar ver, sonra devam et.</p>
+<p>Alacak tarafında 900 lira eksik. Yevmiye iki tarafta da 961.500 olduğuna göre ya 900 liralık bir alacak satırı sayfalara geçmemiş ya da bir satır 900 eksik geçmiş. İlk şüpheliler 900 liralık iki alacak satırı: 2. maddedeki tamir gelirleri ve 5. maddedeki satışlar.</p>
+<p>Bu sınamanın da sınırı var: Yevmiyeye hiç yazılmamış bir olay büyük deftere <span class="gloss">(hesapların defterine)</span> de geçmez; iki defter onu birlikte unutur ve toplamlar yine eşit çıkar. Onu nasıl bulacağımızı bölümün son parçasında göreceğiz.</p>
+<h3 id="k2">Kanun hangi defterleri istiyor?</h3>
+<p>Selim Bisiklet bir limited şirket. Vergi Usul Kanunu’na göre ticaret şirketleri, büyüklükleri ne olursa olsun, bilanço esasına göre defter tutar: Bu, yıl sonunda bilanço çıkaran tam düzendir; küçük esnafa daha basit bir defter yeter. Bu düzende üç defter zorunludur: yevmiye, defteri kebir ve envanter defteri <span class="gloss">(yıl sonunda varlıkların ve borçların tek tek yazıldığı defter)</span>.</p>
+<p>Türk Ticaret Kanunu bunlara ortaklarla ilgili birkaç defter ekler ve işletmenin işlerinin defterlerden izlenebilmesini ister. Kâğıtların atılmaması da bu yüzden: Ticari defterler ve belgeler on yıl saklanır.</p>
+<p>Bugün yevmiye ile defteri kebir çoğu zaman bilgisayarda tutulur. 1 Ocak 2025’ten beri bilanço esasına göre defter tutan her işletme ikisini e-defter olarak, yani imzalı <span class="sb" id="s34-51" epub:type="pagebreak" role="doc-pagebreak" aria-label="34"></span>elektronik dosyalar hâlinde tutuyor; Selim Bisiklet de. Muhasebeci maddeyi programa yazar, nakli program yapar.</p>
+<p>Arda’nın çantasındaki defter ise bu kayıtları belgelerden elle kurduğu bir çalışma kopyası. Biz de defteri elle kuruyoruz, çünkü programın ne yaptığını gören, döktüğü sayfayı okur ve yanlışını yakalar.</p>
+<div class="kutu resim"><p><strong>Büyük resim.</strong> Defter her kaydı iki sırada tutar: yevmiye tarih sırasıyla ve olayı bütün hâlde, büyük defter hesap sırasıyla ve her hesabın hikâyesini. Biri “Ne oldu, ne zaman?” sorusunu, öbürü “Hesap ne durumda?” sorusunu cevaplar. İkisini madde numarası, yevmiyeyi kâğıda belge numarası bağlar; iki defterin toplamı aynı çıkmıyorsa yolda bir satır kaybolmuş, çoğalmış ya da yanlış tutarla geçmiştir.</p></div>
+</section>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="tr" lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<title>Parça 2 / 5 · 1.6.0 Bilanço (s. 9)</title>
+<link rel="stylesheet" type="text/css" href="../styles/kitap.css"/>
+</head>
+<body epub:type="bodymatter">
+<section epub:type="chapter" class="parca-metni">
+<p class="kicker ust"><span class="sb" id="s3-99" epub:type="pagebreak" role="doc-pagebreak" aria-label="3"></span>Muhasebe · Bölüm 2 · Parça 1 · 470.500 lira nerede?</p>
+<h2 class="parca" id="parca">Parça 2 / 5 · 1.6.0 Bilanço (s. 9)</h2>
+<h3 id="k1">Özü</h3>
+<p>Dükkândaki her değer iki kez sayılabilir: bir kez nerede durduğuna, bir kez kimin payı olduğuna göre. Önce alacaklılar alır, ortaklar kalanı alır; ortakların bu kalan payına özkaynak denir. Bu yüzden toplam her zaman tutar: Varlık = Borç + Özkaynak. Zarar ortakların payından düşer, borcu küçültmez; borç almak dükkânı büyütür ama ortakların payını büyütmez.</p>
+<figure class="sekil dar"><img src="../images/b02p1-sekil2.png" width="1080" height="1080" alt="Şekil 2: Önce alacaklılar alır, kalanı ortakların. Varlık = Borç + Özkaynak. Salı akşamı 473.500 = 3.000 + 470.500; bisiklet çalınsaydı 461.500 = 3.000 + 458.500; kredi gelseydi 593.500 = 123.000 + 470.500."/></figure>
+</section>
+</body>
+</html>
