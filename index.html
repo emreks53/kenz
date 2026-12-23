@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="KENZ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,7 +72,7 @@ h1,h2,h3,p{margin:0}
 .track{height:6px;border-radius:3px;background:var(--track);overflow:hidden}
 .track>i{display:block;height:100%;background:var(--ink);border-radius:3px}
 .track.thin{height:3px;background:#DDD3C2;margin-top:8px}
-.logo{display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:7px}
 .logo img{height:auto}
 .av{width:34px;height:34px;flex:none;border-radius:17px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
 .sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -815,7 +816,7 @@ body.in-reader #toast{bottom:92px}
   <aside class="side" id="side" aria-label="Kenar menüsü"></aside>
   <main class="main" id="view" tabindex="-1">
     <section class="hero">
-      <h1><img src="assets/kenz-lockup.png" alt="KENZ" width="172" height="174"></h1>
+      <h1><img src="assets/kenz-lockup.png" alt="KENZ" width="172" height="172"></h1>
       <p class="motto-t">Bilgi hazinesine sahip insan,<br>en büyük hazinedir.</p>
       <div class="hr"></div>
       <p class="lead-t">Oku, öğren.<br>Öğrendikçe rank atla.</p>
@@ -886,7 +887,8 @@ body.in-reader #toast{bottom:92px}
     save: '<path d="M12 4v11M7 10l5 5 5-5M5 19.5h14"/>'
   };
   const ic = (n, s = 22, o = {}) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${o.fill ? 'currentColor' : 'none'}" stroke="${o.solid ? 'none' : 'currentColor'}" stroke-width="${o.sw || 1.7}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${I[n]}</svg>`;
-  const LOGO = '<img src="assets/kenz-mark.png" alt="" width="26" height="30"><img src="assets/kenz-word.png" alt="KENZ" width="66" height="16">';
+  /* Bu boyda (26 × 30) ince çizgiler, piksel oranı 1 olan ekranda solar: orada işaretin küçük boy için sade kesimi gösterilir */
+  const LOGO = '<img src="assets/' + ((window.devicePixelRatio || 1) < 1.5 ? 'kenz-mark-kucuk' : 'kenz-mark') + '.png" alt="" width="26" height="30"><img src="assets/kenz-word.png" alt="KENZ" width="68" height="16">';
   /* Okuyucudaki logo: açık zeminde lacivert, Gece zemininde krem (iki resim, biri CSS ile gizlenir) */
   function logoPair(kind, w, h) {
     const f = document.createDocumentFragment();
@@ -1805,7 +1807,7 @@ body.in-reader #toast{bottom:92px}
     const pl = partLabel(partAt(h.s));
     x.fillStyle = '#5A5568'; x.font = '500 24px Inter, sans-serif'; x.fillText(pl, 130, 1210);
     if (h.sec && h.sec !== pl) x.fillText(fitText(x, h.sec, 560), 130, 1246);
-    if (logo) { const lw = 132, lhh = Math.round(lw * (logo.naturalHeight || 465) / (logo.naturalWidth || 461)); x.drawImage(logo, W - 130 - lw, 1118, lw, lhh); }
+    if (logo) { const lw = 132, lhh = Math.round(lw * (logo.naturalHeight || 480) / (logo.naturalWidth || 480)); x.drawImage(logo, W - 130 - lw, 1118, lw, lhh); }
     else { x.fillStyle = '#16166B'; x.font = '600 46px "Cormorant Garamond", Georgia, serif'; x.textAlign = 'right'; x.fillText('KENZ', W - 130, 1190); x.textAlign = 'left'; }
   }
   async function makeCard(h) {
@@ -1849,7 +1851,7 @@ body.in-reader #toast{bottom:92px}
     x.fillStyle = 'rgba(201,164,92,.4)'; x.fillRect(130, 1088, W - 260, 1.5);
     x.fillStyle = '#E9D3A3'; x.font = 'italic 400 44px "EB Garamond", Georgia, serif'; x.fillText('Sen hangi ranktasın?', 130, 1176);
     x.fillStyle = '#9C96AE'; x.font = '500 24px Inter, sans-serif'; x.fillText('Oku, öğren; öğrendikçe rank atla.', 130, 1222);
-    if (logo) { const lw = 132, lhh = Math.round(lw * (logo.naturalHeight || 482) / (logo.naturalWidth || 480)); x.drawImage(logo, W - 130 - lw, 1118, lw, lhh); }
+    if (logo) { const lw = 132, lhh = Math.round(lw * (logo.naturalHeight || 480) / (logo.naturalWidth || 480)); x.drawImage(logo, W - 130 - lw, 1118, lw, lhh); }
     else { x.fillStyle = '#F3EBDD'; x.font = '600 46px "Cormorant Garamond", Georgia, serif'; x.textAlign = 'right'; x.fillText('KENZ', W - 130, 1190); x.textAlign = 'left'; }
   }
   async function makeRankCard(i) {
@@ -3078,7 +3080,7 @@ body.in-reader #toast{bottom:92px}
     <nav aria-label="Tanıtım"><button type="button" data-act="go" data-v="nedir">KENZ nedir?</button><button type="button" data-act="go" data-v="anlatim">Anlatım</button><button type="button" data-act="go" data-v="rankyolu">Rank</button><button type="button" data-act="go" data-v="fiyat">Fiyat</button></nav>
     <a class="btn" href="#hazine">Hazineye gir</a></header>
   <section class="hero">
-    <h1><img src="assets/kenz-lockup.png" alt="KENZ" width="172" height="173"></h1>
+    <h1><img src="assets/kenz-lockup.png" alt="KENZ" width="172" height="172"></h1>
     <p class="motto-t">Bilgi hazinesine sahip insan,<br>en büyük hazinedir.</p>
     <div class="hr"></div>
     <p class="lead-t">Oku, öğren.<br>Öğrendikçe rank atla.</p>
