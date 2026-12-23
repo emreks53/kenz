@@ -264,6 +264,9 @@ a.pt-r:hover .pt-t{color:var(--ink)}
 .li-b{flex:1;min-width:0}
 .li-b b{display:block;font-size:14px;font-weight:550}
 .li-b small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.raf{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:22px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.raf h3{font:500 16.5px/1.2 var(--fd);color:var(--ink)}
+.raf+.owned{margin-top:14px}
 @container page (min-width:640px){.cont,.quotes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container page (min-width:600px){.owned{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 16px}}
 
@@ -323,8 +326,9 @@ a.pt-r:hover .pt-t{color:var(--ink)}
 .rdr-flow>.bp.fx{padding:0}
 @keyframes bpin{from{opacity:.2;transform:translateX(var(--bpdx,0))}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rdr-flow>.bp.on{animation:none}}
-.rdr-flow .cont{margin-top:0!important;padding-top:0!important}
-.rdr-flow li.cont{list-style:none}
+.rdr-flow .ikinci{margin-top:0!important;padding-top:0!important}
+.rdr-flow .kutu.ikinci{padding-top:.75em!important}
+.rdr-flow li.ikinci{list-style:none}
 .rdr-flow .bp-f{display:flex;flex-direction:column;align-items:center;gap:14px;margin:2.4em 0 0;padding:0 0 28px;text-align:center;-webkit-user-select:none;user-select:none}
 .rdr-flow .bp-no{font:470 12.5px/1 var(--fu);letter-spacing:.12em;color:var(--rmut)}
 .rdr-flow .bp-no::before,.rdr-flow .bp-no::after{content:"";display:inline-block;width:22px;height:1px;margin:0 10px;vertical-align:middle;background:var(--rline)}
@@ -344,8 +348,13 @@ a.pt-r:hover .pt-t{color:var(--ink)}
 .rdr-flow .kutu p:last-child{margin:0}
 .rdr-flow .kutu p:first-child strong:first-child{color:var(--rink)}
 .rdr-flow .kutu.resim{border-left-color:var(--rgold)}
+.rdr-flow .kutu.sinav{background:none;border:1px solid var(--rline);border-radius:10px}
+.rdr-flow .kutu>.cevap:last-child,.rdr-flow .kutu.sinav>:last-child{margin-bottom:0}
 .rdr-flow .doruk{text-align:center;margin:1.3em 0;-webkit-column-break-inside:avoid;break-inside:avoid}
 .rdr-flow .doruk p{margin:0 0 .25em;font-weight:600;color:var(--rink);font-size:1.08em;text-align:center}
+.rdr-flow .doruk.uzun,.rdr-flow .doruk.kisa{margin:1.7em 0 1.5em}
+.rdr-flow .doruk.uzun p{font:500 calc(var(--rz)*1.38)/1.22 var(--fd);text-wrap:balance}
+.rdr-flow .doruk.kisa p{font:500 calc(var(--rz)*1.95)/1.15 var(--fd);text-wrap:balance}
 .rdr-flow .nefes{height:1.8em;display:flex;align-items:center;justify-content:center}
 .rdr-flow .nefes::before{content:"";width:40px;height:1px;background:var(--rgold)}
 .rdr-flow .tablo{width:100%;border-collapse:collapse;margin:.9em 0 1.1em;font:400 calc(var(--rz)*.8)/1.4 var(--fu);text-align:left;-webkit-column-break-inside:avoid;break-inside:avoid;-webkit-hyphens:manual;hyphens:manual}
@@ -374,14 +383,41 @@ a.pt-r:hover .pt-t{color:var(--ink)}
 .rdr-flow .sekil.ar.dar{width:min(88%,calc((var(--ph) - 2.5em)*var(--ar)))}
 .rdr-flow .sekil.ar img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
 
+/* Çizim: telefon eninde çizilmiş şekil (svg), renklerini zeminden alır; yazısı okunur boydadır, büyüt düğmesi yoktur */
+.rdr{--c-parla:#D59A1E;--c-mavi:#2F5FB3;--c-kirmizi:#B3402E;--c-yesil:#2E7D4F;--c-turuncu:#C2701C;--c-mor:#6B4BA3;--c-oksijen:#C8372D;--c-hidrojen:#FFFFFF;--c-karbon:#2B2B33;--c-azot:#2F5FB3}
+.rdr.dark{--c-parla:#FFC94D;--c-mavi:#8FB4FF;--c-kirmizi:#FF9A86;--c-yesil:#7FD6A0;--c-turuncu:#FFB562;--c-mor:#C4A6FF;--c-oksijen:#FF7A6B;--c-hidrojen:#F4F1EA;--c-karbon:#7C7C8C;--c-azot:#7FA6FF}
+.rdr .cz{display:block;width:min(100%,440px,calc((var(--ph) - 2.5em)*var(--ar)));height:auto;margin:0 auto;fill:var(--rfg);font:500 15px var(--fu);-webkit-user-select:none;user-select:none}
+.rdr .cz .yb{font-family:var(--fd);font-weight:500}
+.rdr .f-metin{fill:var(--rfg)}.rdr .s-metin{stroke:var(--rfg)}
+.rdr .f-baslik{fill:var(--rink)}.rdr .s-baslik{stroke:var(--rink)}
+.rdr .f-altin{fill:var(--rgold)}.rdr .s-altin{stroke:var(--rgold)}
+.rdr .f-soluk{fill:var(--rmut)}.rdr .s-soluk{stroke:var(--rmut)}
+.rdr .f-cizgi{fill:var(--rline)}.rdr .s-cizgi{stroke:var(--rline)}
+.rdr .f-panel{fill:var(--rbox)}.rdr .s-panel{stroke:var(--rbox)}
+.rdr .f-zemin{fill:var(--rbg)}.rdr .s-zemin{stroke:var(--rbg)}
+.rdr .f-parla{fill:var(--c-parla)}.rdr .s-parla{stroke:var(--c-parla)}
+.rdr .f-mavi{fill:var(--c-mavi)}.rdr .s-mavi{stroke:var(--c-mavi)}
+.rdr .f-kirmizi{fill:var(--c-kirmizi)}.rdr .s-kirmizi{stroke:var(--c-kirmizi)}
+.rdr .f-yesil{fill:var(--c-yesil)}.rdr .s-yesil{stroke:var(--c-yesil)}
+.rdr .f-turuncu{fill:var(--c-turuncu)}.rdr .s-turuncu{stroke:var(--c-turuncu)}
+.rdr .f-mor{fill:var(--c-mor)}.rdr .s-mor{stroke:var(--c-mor)}
+.rdr .f-oksijen{fill:var(--c-oksijen)}.rdr .f-karbon{fill:var(--c-karbon)}.rdr .f-azot{fill:var(--c-azot)}.rdr .f-hidrojen{fill:var(--c-hidrojen);stroke:var(--rmut);stroke-width:1.2}
+.rdr-flow figcaption{margin:.7em auto 0;max-width:34em;font:400 calc(var(--rz)*.78)/1.45 var(--fu);color:var(--rmut);text-align:center;text-wrap:balance}
+
 /* Şekil: dokununca tam ekran; içindeki küçük yazılar telefonda büyütülerek okunur.
    Büyüt düğmesi şeklin altında durur: köşesindeyken şeklin son sayısını örtüyordu. */
 .rdr-flow .sekil{position:relative;cursor:zoom-in}
 .rdr-flow .sekil::after{content:"Büyüt";position:absolute;right:0;top:calc(100% + 8px);box-sizing:border-box;width:80px;height:28px;padding:0 0 0 31px;border:1px solid var(--rline);border-radius:14px;background:var(--rbox2);color:var(--rink);font:550 12.5px/26px var(--fu);text-align:left;text-indent:0;letter-spacing:0;white-space:nowrap}
 .rdr-flow .sekil::before{content:"";position:absolute;z-index:1;right:54px;top:calc(100% + 15px);width:14px;height:14px;background:var(--rink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='M21 21l-5.4-5.4M10.5 7.6v5.8M7.6 10.5h5.8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='M21 21l-5.4-5.4M10.5 7.6v5.8M7.6 10.5h5.8'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.rdr-flow .sekil.cizim{margin:1.3em 0 1.4em}
+.rdr-flow .sekil.cizim::before,.rdr-flow .sekil.cizim::after{content:none}
+.rdr-flow .cevap .sekil,.rdr-flow .kutu .sekil{margin-top:.6em}
 .rdr-fig{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;background:#0F0F26}
 .rdr-fig .fg-sc{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:14px;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
 .rdr-fig .fg-sc img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;background:#fff;cursor:zoom-in;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rdr-fig .fg-cz{box-sizing:border-box;width:min(100%,calc((100dvh - 110px)*var(--ar)),900px);padding:18px 14px;border-radius:12px;background:var(--rbg);cursor:zoom-in}
+.rdr-fig .fg-cz .cz{width:100%}
+.rdr-fig.zoom .fg-cz{width:var(--fz);max-width:none;margin:0 auto;cursor:zoom-out}
 .rdr-fig.zoom .fg-sc{display:block}
 .rdr-fig.zoom .fg-sc img{max-width:none;max-height:none;width:var(--fz);margin:0 auto;cursor:zoom-out}
 .rdr-fig .fg-bar{display:flex;align-items:center;gap:12px;padding:8px 10px calc(8px + env(safe-area-inset-bottom)) 14px}
@@ -391,14 +427,49 @@ a.pt-r:hover .pt-t{color:var(--ink)}
 .rdr.dark .rdr-flow .sekil img,.rdr.dark .rdr-flow .kapak-s img{opacity:.9}
 .rdr-flow .soru{margin:1.1em 0 .5em}
 .rdr-flow .soru .no{font-weight:600;color:var(--rink)}
-.rdr-flow .cevap{margin:0 0 1em;padding:.6em .85em;border-left:3px solid var(--rgold);background:var(--rbox2);border-radius:0 8px 8px 0;-webkit-column-break-inside:avoid;break-inside:avoid}
-.rdr-flow .cevap p{margin:0}
-.rdr-flow .cevap p+p{margin-top:.55em}
+/* Cevap: dokununca açılıp kapanan kutu. Düğmesi kutunun başlığıdır; kapalıyken yalnız o görünür */
+.rdr-flow .cevap{margin:.3em 0 1.3em;padding:0 15px 14px;border:1px solid var(--rgold);border-radius:10px;background:var(--rbox2)}
+.rdr-flow .cevap-ac{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;width:calc(100% + 30px);min-height:46px;margin:0 -15px 12px;padding:0 15px;border:0;border-bottom:1px solid var(--rline);border-radius:9px 9px 0 0;background:transparent;color:var(--rmut);font:550 14.5px/1.2 var(--fu);text-align:left;cursor:pointer;-webkit-user-select:none;user-select:none}
+.rdr-flow .cevap-ac::after{content:"–";font:400 22px/1 var(--fu);color:var(--rgl)}
+.rdr-flow .cevap-ac:hover{color:var(--rink)}
+.rdr-flow .cevap.kapali{padding:0;background:none}
+.rdr-flow .cevap.kapali>.cevap-ac{width:100%;margin:0;border-bottom:0;border-radius:9px;color:var(--rink)}
+.rdr-flow .cevap.kapali>.cevap-ac::after{content:"+"}
+.rdr-flow .cevap.kapali>.cevap-ac:hover{background:var(--rhov)}
+.rdr-flow .cevap.kapali>:not(.cevap-ac){display:none}
+.rdr-flow .cevap p{margin:0 0 .6em}
+.rdr-flow .cevap>:last-child{margin-bottom:0}
 .rdr-flow .cevap .etiket{color:var(--rink)}
-.rdr-flow .cevap.kapali{padding:0;background:none;border:0}
-.rdr-flow .cevap.kapali>p{display:none}
-.rdr-flow .cevap-ac{display:none}
-.rdr-flow .cevap.kapali .cevap-ac{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--rline);background:var(--rbox2);color:var(--rink);font:550 13.5px/1 var(--fu);-webkit-user-select:none;user-select:none}
+/* Üs, alt yazı, kök, kesir. "gz": gözle görülmeyen harf (√, /); metinde durur ki okunan ve paylaşılan yazı doğru kalsın */
+.rdr-flow sup,.rdr-flow sub{font-size:.68em;line-height:0}
+.rdr-flow sup{vertical-align:.48em}
+.rdr-flow sub{vertical-align:-.22em}
+.rdr-flow .f{white-space:nowrap}
+.rdr-flow .f.kir{white-space:normal}
+.rdr-flow .gz{position:absolute;opacity:0;font-size:1px}
+.rdr-flow .kok{position:relative;display:inline-block;padding-left:.6em;line-height:1.12;white-space:nowrap}
+.rdr-flow .kok>svg{position:absolute;left:0;top:0;width:.62em;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.35px;stroke-linejoin:round;stroke-linecap:round}
+.rdr-flow .kok>span:last-child{display:inline-block;border-top:1.35px solid currentColor;padding:.04em .1em 0 .06em}
+.rdr-flow .kesir{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.2;margin:0 .15em;white-space:nowrap}
+.rdr-flow .kesir>span:first-child{border-bottom:1.3px solid currentColor;padding:0 .2em .06em}
+.rdr-flow .kesir>span:last-child{padding:.06em .2em 0}
+.rdr-flow .bos{display:inline-block;box-sizing:border-box;width:.82em;height:.82em;margin:0 .1em;border:1.4px solid currentColor;border-radius:2px;vertical-align:-.08em}
+.rdr-flow .yk{font-feature-settings:"frac"}
+/* Seçenekler, dizeler, dersin yeri, bağlantı */
+.rdr-flow .secenek{list-style:none;margin:.3em 0 1em;padding:0;display:grid;gap:.05em}
+.rdr-flow .secenek li{display:grid;grid-template-columns:1.7em minmax(0,1fr);align-items:baseline;padding:.22em 0}
+.rdr-flow .secenek b{font:600 .93em/1.3 var(--fu);color:var(--rmut)}
+.rdr-flow .secenek.yan{grid-template-columns:repeat(auto-fit,minmax(5.4em,1fr))}
+.rdr-flow .dize{margin:1.1em 0 1.2em;padding:.1em 0 .1em .95em;border-left:2px solid var(--rgold);text-align:left}
+.rdr-flow .dize p{margin:0 0 .75em}
+.rdr-flow .dize>:last-child{margin-bottom:0}
+.rdr-flow .dize cite{display:block;font:400 calc(var(--rz)*.78)/1.45 var(--fu);color:var(--rmut)}
+.rdr-flow .meb{margin:-.4em 0 1.3em;font:400 calc(var(--rz)*.78)/1.45 var(--fu);color:var(--rmut);text-align:left}
+.rdr-flow a[href]{color:var(--rink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.rdr-flow ol.liste{margin:.15em 0 .8em;padding:0 0 0 1.5em}
+.rdr-flow ol.liste li{margin:0 0 .35em;padding-left:.15em}
+.rdr-flow ol.liste li::marker{color:var(--rgl)}
+.rdr-flow h4{font:550 calc(var(--rz)*1)/1.3 var(--fd);color:var(--rink);margin:1em 0 .35em;text-align:left;-webkit-hyphens:manual;hyphens:manual}
 .rdr-flow mark{color:inherit;border-radius:3px;padding:.06em 0;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:pointer;transition:box-shadow .3s}
 .rdr-flow mark.hl-sari{background:var(--h-sari)}
 .rdr-flow mark.hl-yesil{background:var(--h-yesil)}
@@ -911,16 +982,18 @@ body.in-reader #toast{bottom:92px}
   const DOT = '<svg width="12" height="14" viewBox="0 0 46 52" aria-hidden="true" focusable="false"><polygon points="' + HEXP + '" fill="none" stroke="#C9A45C" stroke-width="5"/></svg>';
 
   /* ---------- Kitap ve okur ----------
-     Kitaplıkta iki kitap var: Muhasebe ve sınav kitapçığı (2026-12-20: "Sınav hazırlığı: Muhasebe kitapçığı").
-     Sayfa bir seferde tek kitabı açar. Kitapçığın yolları #kitapcik (kitabın sayfası) ve #kitapcik-oku (okuyucu); öteki
-     bütün yollar Muhasebe'nindir. Öteki kitabın yoluna geçince sayfa yeniden yüklenir (onRoute): kitap, okuma kaydı
-     (localStorage anahtarı) ve hesaptaki kayıt (Sync) açılan kitaba göre kurulur. İki kitap da aynı kuralla puan getirir
-     (kitapçık 2026-12-23'ten beri); her kitap kendi ilk sayfasından, 10 puandan sayar.
-     Rank, profil ve sıralama iki kitabın toplamına bakar (totalPts). */
+     Kitaplıkta Muhasebe, sınav kitapçığı (2026-12-20: "Sınav hazırlığı: Muhasebe kitapçığı") ve yeni kitaplar (YENI) durur.
+     Sayfa bir seferde tek kitabı açar (BOOK). Her kitabın iki yolu var, kitabın sayfası ve okuyucu: Muhasebe'de #kitap ve
+     #okuyucu, kitapçıkta #kitapcik ve #kitapcik-oku, yeni kitaplarda #kitap-<kimlik> ve #oku-<kimlik>; öteki bütün yollar
+     Muhasebe ile açılır. Başka kitabın yoluna geçince sayfa yeniden yüklenir (onRoute): kitap, okuma kaydı (localStorage
+     anahtarı) ve hesaptaki kayıt (Sync) açılan kitaba göre kurulur. Her kitap aynı kuralla puan getirir (kitapçık
+     2026-12-23'ten beri) ve kendi ilk sayfasından, 10 puandan sayar.
+     Rank, profil ve sıralama bütün kitapların toplamına bakar (totalPts). */
   const BOOK_M = {
     id: 'muhasebe', key: 'kenz-okur-v1', list: '',
     src: 'kitaplar/muhasebe.epub', dir: 'kitaplar/muhasebe/', title: 'Muhasebe', name: 'Muhasebe', cover: 'assets/kapak-muhasebe.jpg', coverAlt: 'Muhasebe kitabının kapağı', tag: 'KISIM 1', kisim: 'Kısım 1', sub: 'Muhasebenin dili', set: 'Muhasebe seti · Kısım 1',
     chapShort: 'Bölüm 1', chapName: 'Muhasebe neden var?',
+    plan: 92,   /* plandaki bölüm sayısı: kitap bonusu ancak bütün bölümler yazılıp okununca */
     /* kitap yüklenene kadar; yüklenince bölümler ve parçalar EPUB'ın içindekilerinden okunur (m: bölümün parça sayısı) */
     /* KITAP-LISTESI-BASI */
     kisims:[{n:1,a:1,z:12,name:'Muhasebenin dili'},{n:2,a:13,z:24,name:'Hesapların işleyişi'}],
@@ -936,7 +1009,7 @@ body.in-reader #toast{bottom:92px}
     id: 'sinav-muhasebe', key: 'kenz-okur-sinav-muhasebe-v1', list: 'sinav-muhasebe', fixed: true,
     src: 'kitaplar/sinav-muhasebe.epub', dir: 'kitaplar/sinav-muhasebe/', title: 'Muhasebe kitapçığı', name: 'Sınav hazırlığı: Muhasebe kitapçığı',
     cover: 'assets/kapak-sinav-muhasebe.jpg', coverAlt: 'Sınav hazırlığı: Muhasebe kitapçığının kapağı', cap: 'Sınav hazırlığı', tag: 'SINAV HAZIRLIĞI', kisim: 'Sınav hazırlığı',
-    sub: 'Finansal Muhasebe ders kitabı, s. 1–153', set: 'Sınav hazırlığı · Muhasebe', kline: 'Finansal Muhasebe ders kitabı, s. 1–153',
+    kisa: 'Sınav kitapçığı', sub: 'Finansal Muhasebe ders kitabı, s. 1–153', set: 'Sınav hazırlığı · Muhasebe', kline: 'Finansal Muhasebe ders kitabı, s. 1–153',
     ulines: ['Finansal Muhasebe ders kitabı', '1–153. sayfalar için seçme sayfalar'], kisims: [],
     chapShort: 'Bölüm 1', chapName: '1.3 Muhasebe (s. 3)',
     /* SINAV-LISTESI-BASI */
@@ -946,12 +1019,36 @@ body.in-reader #toast{bottom:92px}
     /* SINAV-LISTESI-SONU */
     /* bu satırları scripts/build_sinav.py yazar */
   };
-  const KITAPCIK_YOL = { kitapcik: 'kitap', 'kitapcik-oku': 'okuyucu' };
-  const bookOf = (h) => (Object.prototype.hasOwnProperty.call(KITAPCIK_YOL, h) ? BOOK_S : BOOK_M);
+  /* Yeni kitaplar: 9. sınıf dersleri ve Herkese eğitimler. Listeyi src/kitaplar.json'daki kitaplardan scripts/build_kitap.py
+     yazar. raf: Kitaplık'taki raf; plan: kitabın planındaki bölüm sayısı; h: metnin harf sayısı. Bölüm 0 hazırlık bölümüdür;
+     bir bölümün 99. parçası onun sonudur (prova, dönüş haritası). Sayfanın okuma kaydındaki numarası bölüme göredir
+     (bölüm × 1000 + bölümdeki sıra): başa bir bölüm girse, bir bölüm uzasa öteki bölümlerde kazanılan sayfalar yerinde kalır. */
+  const YENI = [
+    /* YENI-KITAPLAR-BASI */
+    /* YENI-KITAPLAR-SONU */
+  ];
+  const SON_N = 99;
+  const bolumAd = (n) => (n ? 'Bölüm ' + n : 'Hazırlık');
+  for (const b of YENI) {
+    const c0 = b.chaps[0], kac = b.chaps.filter((c) => c.n).length;
+    Object.assign(b, {
+      yeni: true, key: 'kenz-okur-' + b.id + '-v1', list: b.id, src: 'kitaplar/' + b.id + '.epub', dir: 'kitaplar/' + b.id + '/',
+      name: b.title, cover: 'assets/kapak-' + b.id + '.jpg', coverAlt: b.title + ' kitabının kapağı',
+      cap: b.raf, tag: b.raf, set: b.raf, kisim: b.raf, kline: b.raf, kisims: [], sub: kac ? kac + (kac < b.plan ? ' bölüm hazır' : ' bölüm') : bolumAd(0),
+      ulines: b.chaps.slice(0, 4).map((c) => bolumAd(c.n) + ' · ' + c.name).concat(b.chaps.length > 4 ? ['…'] : []),
+      chapShort: bolumAd(c0.n), chapName: c0.name
+    });
+  }
+  const BOOKS = [BOOK_M, BOOK_S, ...YENI];
+  /* Adresteki yol → [kitap, ekran] */
+  const YOL = new Map([['kitapcik', [BOOK_S, 'kitap']], ['kitapcik-oku', [BOOK_S, 'okuyucu']]]);
+  for (const b of YENI) { YOL.set('kitap-' + b.id, [b, 'kitap']); YOL.set('oku-' + b.id, [b, 'okuyucu']); }
+  const bookOf = (h) => (YOL.get(h) || [BOOK_M])[0];
   const BOOK = bookOf(location.hash.replace(/^#/, ''));
-  const OTHER = BOOK === BOOK_S ? BOOK_M : BOOK_S;
-  /* Açık kitabın yolu: Muhasebe'de "okuyucu", kitapçıkta "kitapcik-oku" */
-  const RH = (r) => (BOOK === BOOK_S ? ({ kitap: 'kitapcik', okuyucu: 'kitapcik-oku' }[r] || r) : r);
+  const OTHERS = BOOKS.filter((b) => b !== BOOK);
+  /* B kitabının yolu (r: kitap, okuyucu); öteki ekranların yolu kitaba bağlı değildir */
+  const yolOf = (B, r) => (B === BOOK_M || (r !== 'kitap' && r !== 'okuyucu') ? r : B === BOOK_S ? (r === 'kitap' ? 'kitapcik' : 'kitapcik-oku') : (r === 'kitap' ? 'kitap-' : 'oku-') + B.id);
+  const RH = (r) => yolOf(BOOK, r);
   /* Kısım yazıları kitaptaki kısımlardan: tek kısımsa "Kısım 1 · Muhasebenin dili", birden çoksa "Kısım 1–2" */
   {
     const K = BOOK_M.kisims && BOOK_M.kisims.length ? BOOK_M.kisims : [{ n: 1, a: 1, z: 12, name: 'Muhasebenin dili' }];
@@ -968,7 +1065,6 @@ body.in-reader #toast{bottom:92px}
      geçilen sayfa puan getirmez. Parça, bölüm ve kitap bitince o anki sayfa değerinin 5, 15 ve 100 katı bonus. */
   const PG_SEC = 40;
   const BONUS_X = { p: 5, c: 15, k: 100 };
-  const PLAN_CHAPS = 92;          /* plandaki bölüm sayısı: Muhasebe'nin kitap bonusu ancak bütün bölümler yazılıp okununca */
   const pageVal = (k) => 10 + Math.floor((Math.max(1, k) - 1) / 2);
   const pagePts = (K) => 10 * K + (K % 2 ? ((K - 1) / 2) ** 2 : (K / 2) * (K / 2 - 1));
   /* ---------- Rank ----------
@@ -1061,8 +1157,10 @@ body.in-reader #toast{bottom:92px}
   let PR = loadPrefs();
   const savePrefs = () => store.set(PREF_KEY, JSON.stringify({ ...PR, f: undefined, ff: RF[PR.f][3] }));
 
-  /* Okuma kaydı: kaldığın yer, ilerleme, işaretler, kesitler. Hesap sıfırdan başlar. */
-  const P0 = () => ({ v: 2, pv: 1, t: 0, pos: -1, pt: 0, sp: [], bo: [], np: 0, pts: 0, pct: 0, at: '', z: 0, pw: 0, pd: [-1, 10], bm: [], hl: [], gone: [] });
+  /* Okuma kaydı: kaldığın yer, ilerleme, işaretler, kesitler. Hesap sıfırdan başlar.
+     y (işaretlerde ve kesitlerde de var): yerin bölümü ve o bölümün metindeki başı, kaydın yazıldığı günkü hâliyle. Kitabın
+     başına bir bölüm girer ya da bir bölüm uzarsa yer, bölümün yeni başına göre kayar (yerlestir). */
+  const P0 = () => ({ v: 2, pv: 1, t: 0, pos: -1, y: null, pt: 0, sp: [], bo: [], np: 0, pts: 0, pct: 0, at: '', z: 0, pw: 0, pd: [-1, 10], bm: [], hl: [], gone: [] });
   /* Kazanılan sayfalar: sayfa numaralarının [ilk, son + 1) aralıkları. Bonuslar: [kimlik, puan];
      kimlik "p13.2" (Bölüm 13 Parça 2), "c13" (Bölüm 13), "k" (kitap). */
   function addRange(list, s, e) {
@@ -1103,16 +1201,17 @@ body.in-reader #toast{bottom:92px}
   function mergeBo(a, b) { const m = new Map(a); for (const [k, x] of b) m.set(k, Math.max(m.get(k) || 0, x)); return Array.from(m.entries()); }
   const boSum = (bo) => bo.reduce((n, b) => n + b[1], 0);
   const okId = (v) => (typeof v === 'string' && /^[a-z0-9]{4,24}$/.test(v) ? v : '');
+  const cleanY = (v) => (Array.isArray(v) && v.length === 2 && Number.isInteger(v[0]) && Number.isInteger(v[1]) && v[0] >= 0 && v[0] < 1000 && v[1] >= 0 && v[1] <= 1e7 ? [v[0], v[1]] : null);
   function cleanItem(x) {
     if (!x || typeof x !== 'object') return null;
     const id = okId(x.id);
     if (!id) return null;
-    const d = num(x.d, 0, 1e15, 0), u = num(x.u, 0, 1e15, d), w = x.w ? 1 : 0;
-    if (x.k === 'bm') return { k: 'bm', id, o: num(x.o, 0, 1e7, 0), s: str(x.s, 160), t: str(x.t, 240), d, u, w };
+    const d = num(x.d, 0, 1e15, 0), u = num(x.u, 0, 1e15, d), w = x.w ? 1 : 0, y = cleanY(x.y);
+    if (x.k === 'bm') return Object.assign({ k: 'bm', id, o: num(x.o, 0, 1e7, 0), s: str(x.s, 160), t: str(x.t, 240), d, u, w }, y && { y });
     if (x.k === 'hl') {
       const s = num(x.s, 0, 1e7, 0), e = num(x.e, 0, 1e7, 0);
       if (e <= s) return null;
-      return { k: 'hl', id, s, e, c: CK.includes(x.c) ? x.c : 'sari', t: str(x.t, 600), sec: str(x.sec, 160), d, u, w };
+      return Object.assign({ k: 'hl', id, s, e, c: CK.includes(x.c) ? x.c : 'sari', t: str(x.t, 600), sec: str(x.sec, 160), d, u, w }, y && { y });
     }
     return null;
   }
@@ -1127,12 +1226,12 @@ body.in-reader #toast{bottom:92px}
     const last = sp.length ? sp[sp.length - 1][1] - 1 : 0, to = Math.min(S35.length, Math.max(last, S35.filter((o) => o <= pos).length));
     return to ? addRange(sp, 1, to + 1) : sp;
   }
-  /* Parçaların, bölümlerin ve kitabın sayfa aralıkları, kitap yüklenmeden: listedeki sayfa sayılarından (g) */
+  /* Parçaların, bölümlerin ve kitabın sayfa aralıkları (kayıttaki numaralarla), kitap yüklenmeden: listedeki sayfa sayılarından (g) */
   function listSpans(B) {
     const ps = [], cs = new Map();
     let n = 1;
     for (const p of B.parts) {
-      const a = n, z = n + p.g - 1, c = cs.get(p.c);
+      const c = cs.get(p.c), a = !B.yeni ? n : c ? c[2] + 1 : p.c * 1000 + 1, z = a + p.g - 1;
       ps.push(['p' + p.c + '.' + p.n, a, z]);
       if (c) c[2] = z; else cs.set(p.c, ['c' + p.c, a, z]);
       n = z + 1;
@@ -1145,7 +1244,7 @@ body.in-reader #toast{bottom:92px}
     const o = x && typeof x === 'object' ? x : {};
     const v2 = o.v === 2, eski = v2 && B === BOOK_S && o.pv !== 1, pos = num(o.pos, -1, 1e7, -1);
     const sp = !v2 ? [] : eski ? eskiSayfalar(cleanSp(o.sp), pos) : cleanSp(o.sp), bo = !v2 ? [] : eski ? eskiBonus(sp) : cleanBo(o.bo), np = covered(sp);
-    return { v2, eski, pos, pt: num(o.pt, 0, 1e15, 0), sp, bo, np, pts: pagePts(np) + boSum(bo), pct: eski ? pctOf(np, B.pages) : v2 ? num(o.pct, 0, 100, 0) : 0, at: str(o.at, 160), z: num(o.z, 0, 1e15, 0) };
+    return { v2, eski, pos, pt: num(o.pt, 0, 1e15, 0), sp, bo, np, pts: pagePts(np) + boSum(bo), pct: eski ? pctOf(np, B.pages) : v2 ? num(o.pct, 0, 100, 0) : 0, at: str(o.at, 160), z: num(o.z, 0, 1e15, 0), y: cleanY(o.y) };
   }
   function cleanP(x, B) {
     const p = P0();
@@ -1164,19 +1263,28 @@ body.in-reader #toast{bottom:92px}
   /* Açılışta puansız günlerden kalan bir kitapçık kaydı varsa kaç sayfası ve puanı sayıldı (bir kez söylenir: render) */
   const ESKI = (() => { const r = cleanOkur(parseJSON(store.get(BOOK_S.key)), BOOK_S); return r.eski && r.np ? { np: r.np, pts: r.pts } : null; })();
   let P = cleanP(parseJSON(store.get(P_KEY)), BOOK);
-  /* Öteki kitabın bu cihazdaki okuma kaydı: puanı toplama, ilerlemesi Kitaplık'a girer. Kayıt değişmedikçe yeniden çözülmez */
-  let orRaw = null, orRec = null;
-  function otherRec() {
-    const raw = store.get(OTHER.key);
-    if (!orRec || raw !== orRaw) { orRaw = raw; orRec = cleanOkur(parseJSON(raw), OTHER); }
-    return orRec;
+  /* Öteki kitapların bu cihazdaki okuma kayıtları: puanları toplama, ilerlemeleri ve işaretleri Kitaplık'a girer.
+     Kayıt değişmedikçe yeniden çözülmez */
+  const recs = new Map();
+  function otherRec(B) {
+    const raw = store.get(B.key), c = recs.get(B.id);
+    if (c && c.raw === raw) return c.rec;
+    const rec = cleanP(parseJSON(raw), B);
+    recs.set(B.id, { raw, rec });
+    return rec;
   }
-  /* Toplam puan: açık kitap ve öteki kitap */
-  const totalPts = () => P.pts + otherRec().pts;
-  function otherState() {
-    const x = otherRec(), pct = pctOf(x.np, OTHER.pages);
-    return { pct, started: x.np > 0 || x.pos >= 0, done: pct >= 100, at: x.at || (OTHER.parts[0] || {}).name || '', pt: x.pt, np: x.np };
+  const recOf = (B) => (B === BOOK ? P : otherRec(B));
+  /* Toplam puan: bütün kitaplar */
+  const totalPts = () => OTHERS.reduce((n, b) => n + otherRec(b).pts, P.pts);
+  const started = (r) => r.np > 0 || r.pos >= 0;
+  function stateOf(B) {
+    if (B === BOOK) return Object.assign(readState(), { pt: P.pt, np: P.np });
+    const x = otherRec(B), pct = pctOf(x.np, B.pages), mins = Math.max(1, Math.round((B.h || 1450 * B.pages) / CPM));
+    return { pct, started: started(x), done: pct >= 100, at: x.at || (B.parts[0] || {}).name || '', pt: x.pt, np: x.np, mins,
+      left: pct >= 100 ? 'bitti' : '~' + Math.max(1, Math.ceil(mins * (1 - x.np / B.pages))) + ' dk kaldı' };
   }
+  /* En son okunan kitap; hiçbiri açılmadıysa Muhasebe */
+  const sonKitap = () => BOOKS.reduce((a, b) => { const x = recOf(b), y = recOf(a); return started(x) && x.pt > (started(y) ? y.pt : 0) ? b : a; }, BOOK_M);
   const sortItems = () => { P.hl.sort((a, b) => a.s - b.s); P.bm.sort((a, b) => a.o - b.o); };
   sortItems();
   const saveLocal = () => store.set(P_KEY, JSON.stringify(P));
@@ -1186,7 +1294,12 @@ body.in-reader #toast{bottom:92px}
 
   /* ---------- Hesaba kayıt (artifact içinde, kişiye özel) ---------- */
   const Sync = {
-    st: IN_ART ? 'wait' : 'local', db: null, base: '', obase: '', q: new Map(), posTimer: 0,
+    st: IN_ART ? 'wait' : 'local', db: null, uid: '', base: '', q: new Map(), posTimer: 0,
+    /* Muhasebe'nin kaydı data/users/<kimlik> altında, öteki kitapların işaretleri data/users/<kimlik>/lists/<kitap> altında.
+       Kaldığın yer ve puan (okur) işaretlerin yanında durur; yeni kitaplarda hepsi tek listede (lists/kayitlar/<kitap>):
+       toplam puan için yirmi kitabın kaydı tek okumayla gelir. */
+    at(B) { return this.uid + (B.list ? '/lists/' + B.list : ''); },
+    okurAt(B) { return B.yeni ? this.uid + '/lists/kayitlar/' + B.id : this.at(B) + '/okur'; },
     async init() {
       if (!IN_ART) return;
       const caps = await Promise.all([useCap('db'), useCap('user')]);
@@ -1195,54 +1308,56 @@ body.in-reader #toast{bottom:92px}
       let id = '';
       try { id = await user.id(); } catch (e) { id = ''; }
       if (!id || typeof id !== 'string') return this.done('local');
-      /* kitapçığın kaydı ayrı bir özel listede: data/users/<id>/lists/<kitap> */
-      const at = (B) => 'data/users/' + id + (B.list ? '/lists/' + B.list : '');
-      this.base = at(BOOK); this.obase = at(OTHER);
+      this.uid = 'data/users/' + id;
+      this.base = this.at(BOOK);
+      const veri = (d) => { const x = d && typeof d.data === 'function' ? d.data() : null; return x && typeof x === 'object' ? x : null; };
       let settled = false;
       const timer = setTimeout(() => { if (!settled) { settled = true; this.done('off'); } }, 10000);
       try {
-        /* öteki kitabın kaydı da istenir (toplam puan, Kitaplık'taki ilerleme): gecikirse beklenmez, gelince katılır */
-        const od = db.doc(this.obase + '/okur').get().then((d) => (d && typeof d.data === 'function' ? d.data() : null) || null, () => null);
-        const qs = await db.collection(this.base).get();
+        /* öteki kitapların kaydı da istenir (toplam puan, Kitaplık'taki ilerleme): gecikirse beklenmez, gelince katılır */
+        const od = Promise.all(OTHERS.filter((b) => !b.yeni).map((b) => db.doc(this.okurAt(b)).get().then((d) => [[b, veri(d)]], () => []))
+          .concat(YENI.length ? [db.collection(this.uid + '/lists/kayitlar').get().then((q) => ((q && q.docs) || []).map((d) => { const x = veri(d); return [x && OTHERS.find((b) => b.yeni && b.id === x.b), x]; }), () => [])] : []))
+          .then((a) => a.flat().filter((r) => r[0] && r[1]));
+        const [qs, ok] = await Promise.all([db.collection(this.base).get(), BOOK.yeni ? db.doc(this.okurAt(BOOK)).get().then(veri) : null]);
         if (settled) return;
         settled = true;
         clearTimeout(timer);
         const o1 = await Promise.race([od, wait(1500)]);
-        const remote = { okur: null, items: new Map() };
+        const remote = { okur: ok && ok.k === 'okur' && ok.b === BOOK.list ? ok : null, items: new Map() };
         for (const d of (qs && qs.docs) || []) {
-          const x = d && typeof d.data === 'function' ? d.data() : null;
-          if (!x || typeof x !== 'object' || (x.b || '') !== BOOK.list) continue;
+          const x = veri(d);
+          if (!x || (x.b || '') !== BOOK.list) continue;
           if (x.k === 'okur') remote.okur = x;
           else { const it = cleanItem(x); if (it) { it.w = 0; remote.items.set(it.k + '-' + it.id, it); } }
         }
         this.db = db;
         this.st = 'on';
-        this.mergeOther(o1);
+        this.mergeOthers(o1);
         this.merge(remote, !(qs && qs.metadata && qs.metadata.fromCache));
         this.done('on');
-        if (o1 === undefined) od.then((x) => { if (x) { this.mergeOther(x); onSynced(); } });
+        if (o1 === undefined) od.then((x) => { if (x.length) { this.mergeOthers(x); onSynced(); } });
       } catch (e) {
         if (!settled) { settled = true; clearTimeout(timer); }
         this.done('off');
       }
     },
-    /* Öteki kitabın hesaptaki okuma kaydı bu cihazdaki kaydına katılır: başka cihazda okunan sayfalar da toplama girsin */
-    mergeOther(x) {
-      if (!x || typeof x !== 'object' || x.k !== 'okur' || (x.b || '') !== OTHER.list) return;
-      const r = cleanOkur(x, OTHER), o = cleanP(parseJSON(store.get(OTHER.key)), OTHER);
+    /* Öteki kitapların hesaptaki okuma kayıtları bu cihazdaki kayıtlarına katılır: başka cihazda okunan sayfalar da toplama girsin */
+    mergeOthers(list) { for (const [B, x] of list || []) this.mergeOther(B, x); },
+    mergeOther(B, x) {
+      if (x.k !== 'okur' || (x.b || '') !== B.list) return;
+      const r = cleanOkur(x, B), o = cleanP(parseJSON(store.get(B.key)), B);
       if (r.z < o.z) return;
-      if (r.z > o.z) Object.assign(o, { pos: -1, pt: 0, sp: [], bo: [], at: '', z: r.z });
-      if (r.pt > o.pt) { o.pos = r.pos; o.pt = r.pt; o.at = r.at; }
+      if (r.z > o.z) Object.assign(o, { pos: -1, y: null, pt: 0, sp: [], bo: [], at: '', z: r.z });
+      if (r.pt > o.pt) { o.pos = r.pos; o.y = r.y; o.pt = r.pt; o.at = r.at; }
       for (const [a, b] of r.sp) o.sp = addRange(o.sp, a, b);
       o.bo = mergeBo(o.bo, r.bo);
-      o.np = covered(o.sp); o.pts = pagePts(o.np) + boSum(o.bo); o.pct = pctOf(o.np, OTHER.pages);
-      store.set(OTHER.key, JSON.stringify(o));
-      orRaw = store.get(OTHER.key); orRec = cleanOkur(o, OTHER);
+      o.np = covered(o.sp); o.pts = pagePts(o.np) + boSum(o.bo); o.pct = pctOf(o.np, B.pages);
+      store.set(B.key, JSON.stringify(o));
     },
     merge(r, complete) {
       const ro = r.okur ? cleanOkur(r.okur, BOOK) : null;
       const Z = Math.max(P.z, ro ? ro.z : 0);
-      if (ro && ro.z > P.z) { Object.assign(P, { pos: -1, pt: 0, sp: [], bo: [], np: 0, pts: 0, pct: 0, at: '', z: ro.z }); }
+      if (ro && ro.z > P.z) { Object.assign(P, { pos: -1, y: null, pt: 0, sp: [], bo: [], np: 0, pts: 0, pct: 0, at: '', z: ro.z }); }
       const gone = new Set(P.gone);
       for (const [key, it] of r.items) if (it.d <= Z) gone.add(key);
       const pick = (kind, list) => {
@@ -1259,11 +1374,12 @@ body.in-reader #toast{bottom:92px}
       P.hl = pick('hl', P.hl);
       P.gone = Array.from(gone).filter((k) => r.items.has(k)).slice(-400);
       if (ro) {
-        if (ro.pt > P.pt) { P.pos = ro.pos; P.pt = ro.pt; P.at = ro.at; }
+        if (ro.pt > P.pt) { P.pos = ro.pos; P.y = ro.y; P.pt = ro.pt; P.at = ro.at; }
         if (ro.z >= P.z) { for (const [a, b] of ro.sp) P.sp = addRange(P.sp, a, b); P.bo = mergeBo(P.bo, ro.bo); }
         settle();
         P.pw = (!ro.v2 || ro.eski || P.pt > ro.pt || P.np > ro.np || P.bo.length > ro.bo.length || P.z > ro.z) ? 1 : 0;
       } else if (complete) P.pw = (P.t > 0 || P.z > 0) ? 1 : 0;
+      yerlestir();
       sortItems();
       saveLocal();
       for (const k of P.gone.slice()) this.del(k);
@@ -1307,17 +1423,18 @@ body.in-reader #toast{bottom:92px}
       clearTimeout(this.posTimer);
       this.posTimer = setTimeout(() => this.run('okur', async () => {
         const data = { k: 'okur', v: 2, pv: 1, pos: P.pos, pt: P.pt, sp: P.sp.map((r) => r.slice()), bo: P.bo.map((b) => b.slice()), np: P.np, pts: P.pts, pct: P.pct, at: P.at, z: P.z };
+        if (P.y) data.y = P.y.slice();
         if (BOOK.list) data.b = BOOK.list;
-        await this.db.doc(this.base + '/okur').set(data);
+        await this.db.doc(this.okurAt(BOOK)).set(data);
         if (P.pt === data.pt && P.np === data.np && P.bo.length === data.bo.length && P.z === data.z) { P.pw = 0; saveLocal(); }
       }), now ? 0 : 1500);
     },
-    /* Sıfırlama öteki kitabın hesaptaki kaydını da sıfırlar; işaretleri o kitap açılınca silinir (sıfırlama anından eski) */
-    resetOther(z) {
+    /* Sıfırlama öteki kitapların hesaptaki kaydını da sıfırlar; işaretleri o kitap açılınca silinir (sıfırlama anından eski) */
+    resetOther(B, z) {
       if (this.st !== 'on' || !this.db) return;
       const data = { k: 'okur', v: 2, pv: 1, pos: -1, pt: 0, sp: [], bo: [], np: 0, pts: 0, pct: 0, at: '', z };
-      if (OTHER.list) data.b = OTHER.list;
-      this.run('okur-' + OTHER.id, () => this.db.doc(this.obase + '/okur').set(data));
+      if (B.list) data.b = B.list;
+      this.run('okur-' + B.id, () => this.db.doc(this.okurAt(B)).set(data));
     },
     done(st) {
       this.st = st;
@@ -1338,15 +1455,27 @@ body.in-reader #toast{bottom:92px}
     touch(); saveLocal(); Sync.del(key);
     return true;
   }
+  /* Açık olmayan bir kitabın işareti ya da kesiti: bu cihazdaki kaydından silinir, hesaptaki kopyası o kitap açılınca */
+  function removeOther(B, k, id) {
+    const r = cleanP(parseJSON(store.get(B.key)), B), list = k === 'hl' ? r.hl : r.bm, i = list.findIndex((x) => x.id === id);
+    if (i < 0) return false;
+    list.splice(i, 1);
+    r.gone = r.gone.filter((g) => g !== k + '-' + id).concat(k + '-' + id).slice(-400);
+    store.set(B.key, JSON.stringify(r));
+    return true;
+  }
   function resetAll() {
     const keys = P.bm.map((b) => 'bm-' + b.id).concat(P.hl.map((h) => 'hl-' + h.id));
     const z = Date.now();
     P = Object.assign(P0(), { t: z, z, pw: 1, gone: Array.from(new Set(P.gone.concat(keys))).slice(-400) });
     saveLocal();
-    /* öteki kitabın kaydı da sıfırlanır: toplam puan sıfırdan başlar */
-    store.set(OTHER.key, JSON.stringify(Object.assign(P0(), { t: z, z, pw: 1 })));
-    orRec = null;
-    Sync.resetOther(z);
+    /* öteki kitapların kaydı da sıfırlanır: toplam puan sıfırdan başlar */
+    for (const b of OTHERS) {
+      const r = otherRec(b);
+      if (b.yeni && !started(r) && !r.bm.length && !r.hl.length) continue;   /* açılmamış kitabın kaydı yok */
+      store.set(b.key, JSON.stringify(Object.assign(P0(), { t: z, z, pw: 1 })));
+      Sync.resetOther(b, z);
+    }
     for (const k of P.gone.slice()) Sync.del(k);
     Sync.putPos(true);
   }
@@ -1462,9 +1591,66 @@ body.in-reader #toast{bottom:92px}
     return [0, 0];
   }
   const DROP = new Set(['script', 'style', 'link', 'meta', 'iframe', 'object', 'embed', 'form', 'input', 'button', 'textarea', 'select', 'svg', 'math', 'video', 'audio', 'canvas', 'noscript', 'template', 'head', 'title', 'base', 'frame', 'frameset']);
-  const KEEP = new Set(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span', 'strong', 'b', 'em', 'i', 'u', 'small', 'sup', 'sub', 'br', 'figure', 'figcaption', 'img', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'caption', 'header', 'footer', 'section', 'article', 'aside', 'blockquote', 'ul', 'ol', 'li', 'hr', 'mark', 'cite', 'q', 'abbr', 'code', 'pre', 'dl', 'dt', 'dd', 's', 'del']);
+  const KEEP = new Set(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span', 'strong', 'b', 'em', 'i', 'u', 'small', 'sup', 'sub', 'br', 'figure', 'figcaption', 'img', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'caption', 'header', 'footer', 'section', 'article', 'aside', 'blockquote', 'ul', 'ol', 'li', 'hr', 'mark', 'cite', 'q', 'abbr', 'code', 'pre', 'dl', 'dt', 'dd', 's', 'del', 'a']);
   const WSP = new Set(['section', 'article', 'header', 'footer', 'aside', 'div', 'figure', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'ul', 'ol', 'dl', 'blockquote']);
-  const CLS = new Set(['ar', 'bolum', 'kicker', 'ust', 'parca', 'kutu', 'tuzak', 'peki', 'resim', 'doruk', 'nefes', 'tablo', 'sag', 'toplam', 'soru', 'no', 'cevap', 'etiket', 'gloss', 'sekil', 'genis', 'dar', 'sik', 'liste', 'acik', 'derin', 'yz', 'sb']);
+  const CLS = new Set(['ar', 'bolum', 'kicker', 'ust', 'parca', 'kutu', 'tuzak', 'peki', 'resim', 'doruk', 'nefes', 'tablo', 'sag', 'toplam', 'soru', 'no', 'cevap', 'etiket', 'gloss', 'sekil', 'genis', 'dar', 'sik', 'liste', 'acik', 'derin', 'yz', 'sb',
+    /* yeni kitapların işaretleri (scripts/kitap_md.py) */
+    'cozum', 'sinav', 'kisa', 'uzun', 'dize', 'secenek', 'yan', 'cizim', 'meb', 'f', 'kok', 'kesir', 'gz', 'bos', 'yk']);
+  /* Metnin içindeki çizim: yalnız bilinen çizim öğeleri ve biçim öznitelikleri alınır. Rengi sınıfı verir (f-altin, s-metin …);
+     böylece her zeminde okunur (head.html). Çizimin yazısı kitabın metninden sayılmaz (data-ui). */
+  const SVGN = 'http://www.w3.org/2000/svg';
+  const SVG_EL = new Set(['g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', 'text', 'tspan']);
+  const SVG_AT = new Set(['d', 'x', 'y', 'dx', 'dy', 'cx', 'cy', 'r', 'rx', 'ry', 'x1', 'y1', 'x2', 'y2', 'width', 'height', 'points', 'transform', 'fill', 'stroke',
+    'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-miterlimit', 'opacity', 'fill-opacity', 'stroke-opacity',
+    'fill-rule', 'font-size', 'font-weight', 'font-style', 'text-anchor', 'dominant-baseline', 'letter-spacing', 'word-spacing']);
+  const svgEl = (tag, at) => { const e = document.createElementNS(SVGN, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  function cleanSvg(n) {
+    const vb = String(n.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+    if (vb.length !== 4 || !vb.every(Number.isFinite) || vb[2] <= 0 || vb[3] <= 0) return null;
+    const copy = (src, dst) => {
+      for (const c of Array.from(src.childNodes)) {
+        if (c.nodeType === 3) { if (dst.localName === 'text' || dst.localName === 'tspan') dst.appendChild(document.createTextNode(c.data)); continue; }
+        if (c.nodeType !== 1 || !SVG_EL.has(c.localName)) continue;
+        const e = svgEl(c.localName);
+        for (const a of Array.from(c.attributes)) {
+          if (a.name === 'class') { const k = a.value.split(/\s+/).filter((x) => /^(yb|[fs]-[a-z]{3,9})$/.test(x)); if (k.length) e.setAttribute('class', k.join(' ')); }
+          else if (SVG_AT.has(a.name) && !/[:;]|url/i.test(a.value)) e.setAttribute(a.name, a.value);
+        }
+        copy(c, e);
+        dst.appendChild(e);
+      }
+    };
+    const s = svgEl('svg', { viewBox: vb.join(' '), class: 'cz', role: 'img', 'aria-label': String(n.getAttribute('aria-label') || '').slice(0, 900) });
+    s.dataset.ui = '';
+    s.style.setProperty('--ar', (vb[2] / vb[3]).toFixed(4));
+    copy(n, s);
+    return s;
+  }
+  /* Kök işaretinin çizimi; √ harfi metinde görünmeden durur (gz), okunan ve paylaşılan yazıda kalsın diye */
+  function kokIsareti() {
+    const s = svgEl('svg', { viewBox: '0 0 10 20', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' });
+    s.appendChild(svgEl('path', { 'vector-effect': 'non-scaling-stroke', d: 'M.6 12.4L2.6 11 5.4 18.6 10 .7' }));
+    s.dataset.ui = '';
+    return s;
+  }
+  /* Cevap kutusunun düğmesi: kapalıyken açar, açıkken kapatır. Sonraki sayfaya taşan yarısının da düğmesi olur ("ikinci") */
+  function cevapDugme(c) {
+    let b = c.querySelector(':scope > .cevap-ac');
+    if (!b) { b = mk('button', 'cevap-ac'); b.type = 'button'; b.dataset.ui = ''; b.dataset.r = 'cevap'; c.insertBefore(b, c.firstChild); }
+    const kapali = c.classList.contains('kapali'), coz = c.classList.contains('cozum');
+    b.textContent = c.classList.contains('ikinci') ? (coz ? 'Çözümün devamı' : 'Cevabın devamı') : (coz ? 'Çözümü ' : 'Cevabı ') + (kapali ? 'aç' : 'kapat');
+    b.setAttribute('aria-expanded', String(!kapali));
+  }
+  /* Üs ve alt yazı, alıntıda ve kesit görselinde de öyle dursun (2³, H₂O). Harf sayısı değişmez: metindeki yerler kaymaz */
+  const eslem = (a, b) => new Map(Array.from(a).map((c, i) => [c, b[i]]));
+  const UST = eslem('0123456789+−-=()abcdefghijklmnoprstuvwxyz', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁼⁽⁾ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ');
+  const ALT = eslem('0123456789+−-=()aeoxnmk', '₀₁₂₃₄₅₆₇₈₉₊₋₋₌₍₎ₐₑₒₓₙₘₖ');
+  function yaziOf(n) {
+    const e = n.parentElement && n.parentElement.closest('sup,sub');
+    if (!e) return n.data;
+    const m = e.localName === 'sup' ? UST : ALT;
+    return n.data.replace(/[^]/g, (c) => m.get(c) || c);
+  }
   function cleanInto(src, dst, ctx) {
     for (const n of Array.from(src.childNodes)) {
       if (n.nodeType === 3) {
@@ -1474,6 +1660,7 @@ body.in-reader #toast{bottom:92px}
       }
       if (n.nodeType !== 1) continue;
       const tag = String(n.localName || '').toLowerCase();
+      if (tag === 'svg' && dst.localName === 'figure') { const s = cleanSvg(n); if (s) dst.appendChild(s); continue; }
       if (DROP.has(tag)) continue;
       if (!KEEP.has(tag)) { cleanInto(n, dst, ctx); continue; }
       if (tag === 'img') {
@@ -1496,6 +1683,11 @@ body.in-reader #toast{bottom:92px}
       if (cls.length) el.className = cls.join(' ');
       const id = n.getAttribute('id');
       if (id && /^[A-Za-z][\w-]{0,60}$/.test(id)) el.id = 'c' + ctx.ci + '-' + id;
+      if (tag === 'a') {
+        const h = String(n.getAttribute('href') || '');
+        if (/^https?:\/\//i.test(h)) { el.href = h; el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+      }
+      if (tag === 'ol') { const v = parseInt(n.getAttribute('start'), 10); if (v > 1 && v < 1000) el.setAttribute('start', String(v)); }
       if (tag === 'td' || tag === 'th') for (const a of ['colspan', 'rowspan']) { const v = parseInt(n.getAttribute(a), 10); if (v > 1 && v < 20) el.setAttribute(a, String(v)); }
       cleanInto(n, el, ctx);
       dst.appendChild(el);
@@ -1586,10 +1778,9 @@ body.in-reader #toast{bottom:92px}
       for (const c of frag.querySelectorAll('.cevap')) {
         c.classList.add('kapali');
         c.dataset.k = String(ck++);
-        const b = mk('button', 'cevap-ac', 'Cevabı göster');
-        b.type = 'button'; b.dataset.ui = ''; b.dataset.r = 'cevap';
-        c.insertBefore(b, c.firstChild);
+        cevapDugme(c);
       }
+      for (const k of frag.querySelectorAll('.kok')) k.insertBefore(kokIsareti(), k.firstChild);
       const son = mk('section', 'son'); son.dataset.ui = '';
       const sm = mk('span', 'son-m'); sm.appendChild(logoPair('mark', 44, 51));
       const sa = mk('div', 'son-a');
@@ -1623,7 +1814,7 @@ body.in-reader #toast{bottom:92px}
       }
       const idx = indexText(frag);
       Book.total = idx.total;
-      Book.full = idx.nodes.map((n) => n.data).join('');
+      Book.full = idx.nodes.map(yaziOf).join('');
       /* Blok sınırları: başlıkla paragraf, hücreyle hücre alıntıda bitişmesin */
       const blockOf = (n) => { let e = n.parentElement; while (e && e !== frag && !BLK.test(e.tagName)) e = e.parentElement; return e; };
       Book.brk = [];
@@ -1643,32 +1834,36 @@ body.in-reader #toast{bottom:92px}
       /* Bölümler (1. düzey) ve parçalar (2. düzey: "Parça N / M · ad"); a–e metindeki aralıkları */
       const lv = (n) => Book.secs.filter((x) => x.lvl === n);
       Book.chaps = lv(1).map((c, i, a) => {
-        const m = /^Bölüm\s+(\d+)\s*·\s*(.+)$/.exec(c.title);
-        return { id: c.id, title: c.title, n: m ? +m[1] : i + 1, name: m ? m[2] : c.title, o: c.o, a: i ? c.o : 0, e: i + 1 < a.length ? a[i + 1].o : Book.total, m: 0, k: 0, complete: true };
+        const m = /^(?:Bölüm\s+(\d+)|Hazırlık)\s*·\s*(.+)$/.exec(c.title);
+        return { id: c.id, title: c.title, n: m ? +(m[1] || 0) : i + 1, name: m ? m[2] : c.title, o: c.o, a: i ? c.o : 0, e: i + 1 < a.length ? a[i + 1].o : Book.total, m: 0, k: 0, complete: true };
       });
       const chapOf = (o) => { let r = Book.chaps[0]; for (const c of Book.chaps) if (c.a <= o) r = c; return r; };
       const ps = lv(2).map((x, i) => {
-        const m = /^Parça\s+(\d+)\s*\/\s*(\d+)\s*·\s*(.+)$/.exec(x.title);
+        const m = /^(?:Parça\s+(\d+)\s*\/\s*(\d+)|Bölüm sonu)\s*·\s*(.+)$/.exec(x.title);
         const ch = chapOf(x.o);
-        return { id: x.id, c: ch ? ch.n : 1, n: m ? +m[1] : i + 1, m: m ? +m[2] : 0, name: m ? m[3] : x.title, o: x.o, a: x.o, e: Book.total };
+        return { id: x.id, c: ch ? ch.n : 1, n: m ? +(m[1] || SON_N) : i + 1, m: m ? +(m[2] || 0) : 0, name: m ? m[3] : x.title, o: x.o, a: x.o, e: Book.total };
       });
       /* Bir bölümün ilk parçası bölüm başlığını da içine alır; parçalar metni boşluksuz böler */
       ps.forEach((p, i) => { if (!ps.slice(0, i).some((q) => q.c === p.c)) { const ch = Book.chaps.find((c) => c.n === p.c); p.a = i && ch ? ch.a : 0; } });
       ps.forEach((p, i) => { p.e = i + 1 < ps.length ? ps[i + 1].a : Book.total; });
       Book.parts = ps;
       /* Bir bölüm, bütün parçaları kitaba girdiyse tamamdır ("Parça N / M") */
-      for (const c of Book.chaps) { const mine = ps.filter((p) => p.c === c.n); c.k = mine.length; c.m = Math.max(0, ...mine.map((p) => p.m)); c.complete = !c.m || c.k >= c.m; }
+      for (const c of Book.chaps) { const mine = ps.filter((p) => p.c === c.n); c.k = mine.filter((p) => p.n !== SON_N).length; c.m = Math.max(0, ...mine.map((p) => p.m)); c.complete = !c.m || c.k >= c.m; }
       /* Unvan sayfası ve kitabın son sayfası: kitapta ne var, sırada ne var */
-      { const u = frag.querySelector('.unvan .u-n'); if (u) u.textContent = BOOK.fixed ? 'Ders kitabının ' + Book.chaps.length + ' bölümü, ' + Book.parts.length + ' parça. Kitapçıkta olmayan konular her bölümün başında yazar.' : 'Bu sürümde ' + readyPhrase() + ' var. Sonraki ' + (lastChap().complete ? 'bölümler' : 'parçalar') + ' yazıldıkça kitaba eklenir.'; }
+      { const u = frag.querySelector('.unvan .u-n'); if (u) u.textContent = BOOK.fixed ? 'Ders kitabının ' + Book.chaps.length + ' bölümü, ' + Book.parts.length + ' parça. Kitapçıkta olmayan konular her bölümün başında yazar.' : 'Bu sürümde ' + readyPhrase() + ' var.' + devamYazisi(); }
       {
         const lc = lastChap(), set = (c, t) => { const el = frag.querySelector('.son .' + c); if (el) el.textContent = t; };
         if (BOOK.fixed) {
           set('son-cap', 'Kitapçığın sonu');
           set('son-t', 'Kitapçık bitti');
           set('son-n', 'Ders kitabından okuyacağın konular her bölümün başında yazıyor.');
+        } else if (tamam()) {
+          set('son-cap', 'Kitabın sonu');
+          set('son-t', BOOK.title + ' bitti');
+          set('son-n', 'Kitabın bütün bölümlerini okudun.');
         } else {
           set('son-cap', lc.complete ? 'Bölüm sonu' : 'Bölüm ' + lc.n + ' · Parça sonu');
-          set('son-t', lc.complete ? 'Bölüm ' + lc.n + ' bitti' : 'Parça ' + lc.k + ' bitti');
+          set('son-t', lc.complete ? (lc.n ? 'Bölüm ' + lc.n : 'Hazırlık bölümü') + ' bitti' : 'Parça ' + lc.k + ' bitti');
           set('son-n', (lc.complete ? 'Bölüm ' + (lc.n + 1) : 'Parça ' + (lc.k + 1)) + ' yazılıyor. Hazır olduğunda kitabın devamı burada açılacak.');
         }
       }
@@ -1704,7 +1899,8 @@ body.in-reader #toast{bottom:92px}
           pg.push({ n: +m[1], f: +m[2] / 100, o, q: lo >= 0 ? lo : o });
         }
         pg.sort((a, b) => a.n - b.n);
-        pg.forEach((p, i) => { p.e = i + 1 < pg.length ? Math.max(p.o, pg[i + 1].o) : Math.max(p.o, idx.total); p.t = PG_SEC * clamp(p.f / 0.6, 0.25, 1); });
+        /* n: kayıttaki numara; no: ekranda görünen, kitabın başından sayılan sayfa */
+        pg.forEach((p, i) => { p.no = i + 1; p.e = i + 1 < pg.length ? Math.max(p.o, pg[i + 1].o) : Math.max(p.o, idx.total); p.t = PG_SEC * clamp(p.f / 0.6, 0.25, 1); });
         Book.pages = pg;
         for (const x of Book.parts.concat(Book.chaps)) {
           const mine = pg.filter((p) => (p.q >= x.a && p.q < x.e) || (x.e >= idx.total && p.q >= idx.total));
@@ -1714,6 +1910,7 @@ body.in-reader #toast{bottom:92px}
       Book.tpl = frag;
       Book.st = 'ready';
       settle();
+      yerlestir();
       return Book;
     })().catch((e) => { Book.st = 'error'; Book.p = null; throw e; });
     return Book.p;
@@ -1735,8 +1932,8 @@ body.in-reader #toast{bottom:92px}
     for (const p of Book.parts || []) if (full(p)) out.push('p' + p.c + '.' + p.n);
     for (const c of Book.chaps || []) if (c.complete && full(c)) out.push('c' + c.n);
     const cs = Book.chaps || [];
-    /* Kitapçık tamamdır (fixed); Muhasebe planındaki bütün bölümler yazılınca tamam olur */
-    if ((BOOK.fixed || cs.length >= PLAN_CHAPS) && cs.every((c) => c.complete) && Book.pages.length && P.np >= Book.pages.length) out.push('k');
+    /* Kitapçık tamamdır (fixed); öteki kitaplar planlarındaki bütün bölümler yazılınca tamam olur */
+    if ((BOOK.fixed || (BOOK.plan && cs.filter((c) => c.n).length >= BOOK.plan)) && cs.every((c) => c.complete) && Book.pages.length && P.np >= Book.pages.length) out.push('k');
     return out;
   }
   /* Puanı kazanılan sayfalardan ve bonuslardan yeniden kurar; hak edilip yazılmamış bonusu o anki sayfa değeriyle ekler */
@@ -1750,10 +1947,29 @@ body.in-reader #toast{bottom:92px}
     P.pct = pctOf(P.np, totalPages());
   }
   const partList = () => (Book.parts && Book.parts.length ? Book.parts : BOOK.parts);
-  const chapList = () => (Book.chaps && Book.chaps.length ? Book.chaps : BOOK.chaps.map((c) => { const k = BOOK.parts.filter((p) => p.c === c.n).length; return { ...c, k, complete: k >= c.m }; }));
+  const listChaps = (B) => B.chaps.map((c) => { const k = B.parts.filter((p) => p.c === c.n && p.n !== SON_N).length; return { ...c, k, complete: k >= c.m }; });
+  const chapList = () => (Book.chaps && Book.chaps.length ? Book.chaps : listChaps(BOOK));
   const lastChap = () => { const cs = chapList(); return cs[cs.length - 1]; };
+  /* Planındaki son bölüm de yazılmış kitap (ve kitapçık) tamamdır: sırada "Yazılıyor" satırı olmaz */
+  const tamam = () => { const c = lastChap(); return !!BOOK.fixed || (!!BOOK.plan && c.complete && c.n >= BOOK.plan); };
+  const devamYazisi = () => (tamam() ? '' : ' Sonraki ' + (lastChap().complete ? 'bölümler' : 'parçalar') + ' yazıldıkça kitaba eklenir.');
+  /* Yer (metindeki harf sırası) hangi bölümde: [bölüm, bölümün başı] */
+  function yerOf(o) {
+    let r = null;
+    if (Book.st === 'ready' && o >= 0) for (const c of Book.chaps) if (c.a <= o) r = [c.n, c.a];
+    return r;
+  }
+  /* Kayıttaki yerler, bölümlerin bugünkü başına göre: araya bölüm girmiş ya da önceki bölüm uzamışsa kayar */
+  function yerlestir() {
+    if (Book.st !== 'ready') return;
+    const kay = (x) => { const c = x.y && Book.chaps.find((k) => k.n === x.y[0]), d = c ? c.a - x.y[1] : 0; if (d) x.y = [c.n, c.a]; return d; };
+    let d = P.pos >= 0 ? kay(P) : 0;
+    if (d) { P.pos = Math.max(0, P.pos + d); if (P.pd[0] >= 0) P.pd = [Math.max(0, P.pd[0] + d), P.pd[1]]; }
+    for (const b of P.bm) { d = kay(b); if (d) b.o = Math.max(0, b.o + d); }
+    for (const h of P.hl) { d = kay(h); if (d) { h.e = Math.max(1, h.e + d); h.s = clamp(h.s + d, 0, h.e - 1); } }
+  }
   /* Kitabın sonu: son bölüm tamamsa bölüm sonu, değilse parça sonu */
-  const endLabel = () => (BOOK.fixed ? 'Kitapçığın sonu' : lastChap().complete ? 'Bölüm sonu' : 'Parça sonu');
+  const endLabel = () => (BOOK.fixed ? 'Kitapçığın sonu' : tamam() ? 'Kitabın sonu' : lastChap().complete ? 'Bölüm sonu' : 'Parça sonu');
   function nextUp() { const c = lastChap(); return c.complete ? { kind: 'bolum', n: c.n + 1 } : { kind: 'parca', c: c.n, n: c.k + 1, m: c.m }; }
   /* Sayıdan sonra kesmeyle gelen ilgi eki: 1’in, 2’nin, 3’ün, 6’nın, 10’un */
   function genEk(n) {
@@ -1766,6 +1982,7 @@ body.in-reader #toast{bottom:92px}
     const bits = [], run = [];
     const flush = () => { if (run.length) bits.push(run.length === 1 ? 'Bölüm ' + run[0] : run.length === 2 ? 'Bölüm ' + run[0] + ' ve ' + run[1] : 'Bölüm ' + run[0] + '–' + run[run.length - 1]); run.length = 0; };
     for (const c of chapList()) {
+      if (!c.n) { bits.push('hazırlık bölümü'); continue; }
       if (c.complete && (!run.length || c.n === run[run.length - 1] + 1)) { run.push(c.n); continue; }
       flush();
       if (c.complete) run.push(c.n);
@@ -1775,7 +1992,7 @@ body.in-reader #toast{bottom:92px}
     return bits.length < 2 ? bits.join('') : bits.slice(0, -1).join(', ') + ' ve ' + bits[bits.length - 1];
   }
   function partAt(o) { const ps = partList(); let r = ps[0]; for (const p of ps) if (p.a != null && o != null && p.a <= o) r = p; return r; }
-  const partLabel = (p) => 'Bölüm ' + (p && p.c ? p.c : 1) + ' · Parça ' + (p ? p.n : 1);
+  const partLabel = (p) => { const b = bolumAd(p ? p.c : 1); return p && p.n === SON_N ? b + ' sonu' : b + ' · Parça ' + (p ? p.n : 1); };
   const secTitle = (s) => (s && s.lvl >= 3 ? s.title : partLabel(partAt(s ? s.o : 0)));
   function bookPct() { return P.pct; }
   function readState() {
@@ -1835,8 +2052,10 @@ body.in-reader #toast{bottom:92px}
     let y = top + ((bottom - top) - lines.length * lh) / 2 + size * 0.95;
     for (const ln of lines) { x.fillText(ln, 130, y); y += lh; }
     x.fillStyle = 'rgba(122,87,20,.35)'; x.fillRect(130, 1088, W - 260, 1.5);
-    x.fillStyle = '#16166B'; x.font = '480 45px "KENZ A", sans-serif'; x.fillText(BOOK.title, 130, 1164);
-    const pl = partLabel(partAt(h.s));
+    const B = h.B || BOOK;
+    x.fillStyle = '#16166B'; x.font = '480 45px "KENZ A", sans-serif'; x.fillText(fitText(x, B.title, 640), 130, 1164);
+    /* başka kitabın kesiti Kitaplık'tan paylaşılırken o kitap yüklü değildir: yeri kesitin kendi kaydından */
+    const pl = B === BOOK ? partLabel(partAt(h.s)) : h.sec || '';
     x.fillStyle = '#5A5568'; x.font = '470 24px "KENZ A", sans-serif'; x.fillText(pl, 130, 1210);
     if (h.sec && h.sec !== pl) x.fillText(fitText(x, h.sec, 560), 130, 1246);
     if (logo) { const lw = 132, lhh = Math.round(lw * (logo.naturalHeight || 480) / (logo.naturalWidth || 480)); x.drawImage(logo, W - 130 - lw, 1118, lw, lhh); }
@@ -1899,15 +2118,15 @@ body.in-reader #toast{bottom:92px}
   /* Android uygulamasında (APK) sayfa bir WebView'dadır: görseli kaydetmek ve göndermek için uygulamanın köprüsü kullanılır */
   const AND = (() => { try { const k = window.KenzAndroid; return k && typeof k.shareImage === 'function' ? k : null; } catch (e) { return null; } })();
   const b64 = (bl) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(r.error); r.readAsDataURL(bl); });
-  const FNAME = 'kenz-kesit-muhasebe.png';
   const rankShareText = (i) => 'KENZ’de ' + RANKS[i].ad + ' rankındayım. Sen hangi ranktasın?';
   /* Paylaşma ekranı iki görsel açar: kesit (renklendirilen cümle) ve rank ({ rank: i }) */
   const Share = (() => {
     let ov = null, url = '', blob = null, dl = null, cur = null, opener = null, file = null;
     const isOpen = () => !!ov;
     const isRank = () => !!cur && cur.rank != null;
-    const fname = () => (isRank() ? 'kenz-rank-' + RANKS[cur.rank].f + '.png' : FNAME);
-    const sText = () => (isRank() ? rankShareText(cur.rank) : '“' + cur.t.slice(0, 120) + (cur.t.length > 120 ? '…' : '') + '” · KENZ, ' + BOOK.title);
+    const kitap = () => (cur && cur.B) || BOOK;
+    const fname = () => (isRank() ? 'kenz-rank-' + RANKS[cur.rank].f + '.png' : 'kenz-kesit-' + kitap().id + '.png');
+    const sText = () => (isRank() ? rankShareText(cur.rank) : '“' + cur.t.slice(0, 120) + (cur.t.length > 120 ? '…' : '') + '” · KENZ, ' + kitap().title);
     function close(restore) {
       if (!ov) return;
       ov.remove(); ov = null;
@@ -1963,7 +2182,7 @@ body.in-reader #toast{bottom:92px}
       blob = b; url = URL.createObjectURL(b);
       const im = document.createElement('img');
       im.src = url;
-      im.alt = h.rank != null ? 'Rank görseli: ' + RANKS[h.rank].ad + ', ' + fmtN(totalPts()) + ' puan' : 'Kesit görseli: “' + h.t.slice(0, 140) + (h.t.length > 140 ? '…' : '') + '” · ' + BOOK.title;
+      im.alt = h.rank != null ? 'Rank görseli: ' + RANKS[h.rank].ad + ', ' + fmtN(totalPts()) + ' puan' : 'Kesit görseli: “' + h.t.slice(0, 140) + (h.t.length > 140 ? '…' : '') + '” · ' + kitap().title;
       const pv = $('#sh-prev', me); pv.textContent = ''; pv.appendChild(im);
       const acts = $('#sh-acts', me), note = $('#sh-note', me);
       if (IN_ART) {
@@ -2123,7 +2342,8 @@ body.in-reader #toast{bottom:92px}
       const kids = Book.tpl.children;
       for (const i of w.kids) flow.appendChild(kids[i].cloneNode(true));
       SCR = paginate();
-      for (const c of flow.querySelectorAll('.cevap[data-k]')) if (openAns.has(c.dataset.k)) c.classList.remove('kapali');
+      /* iki sayfaya bölünen cevabın ikinci yarısı da düğmesini alır; açılmış cevap açık gelir */
+      for (const c of flow.querySelectorAll('.cevap[data-k]')) { c.classList.toggle('kapali', !openAns.has(c.dataset.k)); cevapDugme(c); }
       reindex();
       wrapAll();
       layout();
@@ -2134,10 +2354,10 @@ body.in-reader #toast{bottom:92px}
       if (!n) return false;
       const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, { acceptNode: (t) => (t.parentElement && t.parentElement.closest('[data-ui]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
       for (let t = w.nextNode(); t; t = w.nextNode()) if (t.data.trim()) return true;
-      return !!(n.querySelector && n.querySelector('img,table,hr,.nefes'));
+      return !!(n.querySelector && n.querySelector('img,table,hr,.nefes,.sekil'));
     }
     /* Akışın başından m işaretine kadarını keser. Ortadan bölünen öğenin ilk yarısı kesilen parçada kimliğiyle kalır;
-       ikinci yarısı akışta "cont" sınıfıyla sürer: liste numarası kaldığı yerden, tablonun başlığı yinelenir. */
+       ikinci yarısı akışta "ikinci" sınıfıyla sürer: liste numarası kaldığı yerden, tablonun başlığı yinelenir. */
     function cutBefore(m) {
       const anc = [];
       for (let a = m.parentNode; a && a !== flow; a = a.parentNode) anc.unshift(a);
@@ -2150,10 +2370,14 @@ body.in-reader #toast{bottom:92px}
       for (const a of anc) { if (!c || c.nodeType !== 1 || c.localName !== a.localName) break; pairs.push([a, c]); c = c.lastChild; }
       for (let i = pairs.length - 1; i >= 0; i--) {
         const [a, b] = pairs[i];
-        if (!hasContent(b)) { b.remove(); continue; }
-        a.classList.add('cont');
+        if (!hasContent(b)) {
+          /* işaretten önceki boş hücreler satırıyla gider, sütunlar kaymaz */
+          if (a.localName === 'tr') a.prepend(...Array.from(b.children));
+          b.remove(); continue;
+        }
+        a.classList.add('ikinci');
         a.removeAttribute('id');
-        if (a.localName === 'ol') a.setAttribute('start', String((parseInt(b.getAttribute('start'), 10) || 1) + b.querySelectorAll(':scope > li').length - (a.firstElementChild && a.firstElementChild.classList.contains('cont') ? 1 : 0)));
+        if (a.localName === 'ol') a.setAttribute('start', String((parseInt(b.getAttribute('start'), 10) || 1) + b.querySelectorAll(':scope > li').length - (a.firstElementChild && a.firstElementChild.classList.contains('ikinci') ? 1 : 0)));
         if (a.localName === 'table') { const th = b.querySelector(':scope > thead'); if (th && !a.querySelector(':scope > thead')) { const hd = th.cloneNode(true); hd.dataset.ui = ''; a.insertBefore(hd, a.firstChild); } }
       }
       return frag;
@@ -2161,9 +2385,9 @@ body.in-reader #toast{bottom:92px}
     /* Sayfanın altı: basılı kitaptaki gibi sayfa numarası ve sonraki sayfanın düğmesi */
     function pageFoot(p) {
       const f = mk('div', 'bp-f'); f.dataset.ui = '';
-      if (p) f.appendChild(mk('span', 'bp-no', String(p.n)));
+      if (p) f.appendChild(mk('span', 'bp-no', String(p.no)));
       const b = mk('button', 'bp-next'); b.type = 'button'; b.dataset.r = 'next'; b.setAttribute('aria-label', 'Sonraki sayfa');
-      b.innerHTML = (p && p.n < totalPages() ? 'Sayfa ' + (p.n + 1) : 'Devam') + ic('fwd', 16, { sw: 2 });
+      b.innerHTML = (p && p.no < totalPages() ? 'Sayfa ' + (p.no + 1) : 'Devam') + ic('fwd', 16, { sw: 2 });
       f.appendChild(b);
       return f;
     }
@@ -2190,8 +2414,6 @@ body.in-reader #toast{bottom:92px}
       for (const x of ends) scr.push(box(x, 'end', null));
       flow.textContent = '';
       for (const x of scr) flow.appendChild(x.el);
-      /* iki sayfaya bölünen kapalı cevabın her yarısında "Cevabı göster" düğmesi olsun */
-      for (const c of flow.querySelectorAll('.cevap.kapali[data-k]')) if (!c.querySelector(':scope > .cevap-ac')) { const b = mk('button', 'cevap-ac', 'Cevabı göster'); b.type = 'button'; b.dataset.ui = ''; b.dataset.r = 'cevap'; c.insertBefore(b, c.firstChild); }
       return scr;
     }
     /* Konum: kitabın metnindeki harf sırası. Ekran, o harfin düştüğü kitap sayfasıdır. */
@@ -2295,16 +2517,18 @@ body.in-reader #toast{bottom:92px}
       sc.min = '1'; sc.max = String(Math.max(1, totalPages()));
       if (SCR[view]) fitPage(SCR[view].el);
     }
-    /* Sütuna sığmayan tablonun yazısı sütuna göre küçülür; sayfa ekrandayken ölçülür */
+    /* Sütuna (kutudaysa kutuya) sığmayan tablonun yazısı küçülür, sığmayan işlem satır sonunda bölünür; sayfa ekrandayken ölçülür */
     function fitPage(el, force) {
       if (!el || (!force && el.dataset.fit === String(fitKey))) return;
       el.dataset.fit = String(fitKey);
-      const ts = el.querySelectorAll('table');
-      if (!ts.length) return;
+      const ts = el.querySelectorAll('table'), fs = el.querySelectorAll('.f');
+      if (!ts.length && !fs.length) return;
       for (const t of ts) t.style.fontSize = '';
+      for (const f of fs) f.classList.remove('kir');
       void el.offsetWidth;
-      const cw = el.clientWidth;
-      for (const t of ts) { const tw = t.offsetWidth; if (tw > cw + 0.5) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * (cw - 2) / tw).toFixed(2) + 'px'; }
+      const en = (x) => { const c = getComputedStyle(x); return x.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight); };
+      for (const t of ts) { const tw = t.offsetWidth, cw = en(t.parentElement); if (tw && tw > cw + 0.5) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * (cw - 2) / tw).toFixed(2) + 'px'; }
+      for (const f of fs) { const fw = f.getBoundingClientRect().width; let b = f.parentElement; while (b !== el && getComputedStyle(b).display.startsWith('inline')) b = b.parentElement; if (fw && fw > en(b) + 0.5) f.classList.add('kir'); }
     }
     function anchor() {
       if (!L) return { v: 0 };
@@ -2367,7 +2591,7 @@ body.in-reader #toast{bottom:92px}
     /* Kaydırma çubuğu kitabın bütün sayfalarını gezer */
     function scrubTo(final) {
       if (!ready) return;
-      const n = int(q('#rr-scrub').value, 1, 1e6, 1), p = (Book.pages || []).find((x) => x.n === n);
+      const n = int(q('#rr-scrub').value, 1, 1e6, 1), p = (Book.pages || [])[n - 1];
       if (!p) return;
       turned = true;
       const i = SCR.findIndex((x) => x.p === p);
@@ -2392,9 +2616,9 @@ body.in-reader #toast{bottom:92px}
       here = { p: x.p || null };
       if (was && !hinted) leftEarly(was);
       const NP = totalPages(), multi = Book.wins.length > 1;
-      const pn = x.p ? x.p.n + ' / ' + NP : '';
+      const pn = x.p ? x.p.no + ' / ' + NP : '';
       const pg = x.p ? 'Sayfa ' + pn : x.kind === 'end' ? endLabel() : x.kind === 'page' ? BOOK.title : v === 0 ? 'Kapak' : 'İç kapak';
-      root.dataset.v = String(v + 1); root.dataset.vs = String(L.views); root.dataset.w = String(WIN ? WIN.n : 0); root.dataset.pg = String(x.p ? x.p.n : 0);
+      root.dataset.v = String(v + 1); root.dataset.vs = String(L.views); root.dataset.w = String(WIN ? WIN.n : 0); root.dataset.pg = String(x.p ? x.p.no : 0);
       /* kalan süre: bu bölümün sonuna kadar */
       const rest = Math.max(0, idx.e - Math.max(e, idx.a));
       const mins = Math.ceil(rest / CPM);
@@ -2407,7 +2631,7 @@ body.in-reader #toast{bottom:92px}
       q('#rr-left2').textContent = lt;
       showPts();
       q('#rr-title').textContent = s < 0 ? BOOK.sub : x.kind === 'end' ? endLabel() : (sec && sec.lvl >= 3 ? sec.title : partAt(s).name);
-      const sc = q('#rr-scrub'); sc.value = String(x.p ? x.p.n : x.kind === 'end' ? NP : 1); sc.setAttribute('aria-valuetext', pg);
+      const sc = q('#rr-scrub'); sc.value = String(x.p ? x.p.no : x.kind === 'end' ? NP : 1); sc.setAttribute('aria-valuetext', pg);
       const on = s >= 0 && s < idx.total && P.bm.some((b) => b.o >= s && b.o < Math.max(e, s + 1));
       q('#rr-rib').hidden = !on;
       const bb = q('[data-r="bm"]');
@@ -2422,7 +2646,7 @@ body.in-reader #toast{bottom:92px}
       clearTimeout(posTimer);
       posTimer = setTimeout(flushPos, 400);
     }
-    function flushPos() { clearTimeout(posTimer); P.pw = 1; saveLocal(); Sync.putPos(); }
+    function flushPos() { clearTimeout(posTimer); P.y = yerOf(P.pos); P.pw = 1; saveLocal(); Sync.putPos(); }
     function showPts() { const el = q('#rr-pts'); if (el) el.textContent = '+' + fmtN(Math.max(0, P.pts - sessionStart)) + ' puan'; }
     function endText() {
       const sp = flow && flow.querySelector('.son-p');
@@ -2452,13 +2676,13 @@ body.in-reader #toast{bottom:92px}
       touch();
       const nb = P.bo.filter((b) => !had.has(b[0])), bs = boSum(nb);
       plus(P.pts - before - bs);
-      const name = (id) => (id === 'k' ? (BOOK.fixed ? 'kitapçık' : 'kitap') : id[0] === 'c' ? 'Bölüm ' + id.slice(1) : 'Parça ' + id.split('.')[1]);
+      const name = (id) => { const n = id.split('.')[1]; return id === 'k' ? (BOOK.fixed ? 'kitapçık' : 'kitap') : id[0] === 'c' ? (id === 'c0' ? 'Hazırlık bölümü' : 'Bölüm ' + id.slice(1)) : +n === SON_N ? 'Prova' : 'Parça ' + n; };
       /* "Parça 2 ve Bölüm 1 bitti", "Parça 3, Bölüm 8 ve kitapçık bitti" */
       const msg = nb.length ? nb.map((b) => name(b[0])).join(', ').replace(/, ([^,]*)$/, ' ve $1') + ' bitti · +' + fmtN(bs) + ' bonus puan' : '';
       if (msg) setTimeout(() => { if (active && !RankUp.isOpen()) toast(msg); }, 1400);
       /* yeni rank: bonus yazısı rank ekranına girer */
       RankUp.check(900, msg);
-      q('#rr-live').textContent = 'Sayfa ' + p.n + ' okundu: +' + fmtN(P.pts - before) + ' puan';
+      q('#rr-live').textContent = 'Sayfa ' + p.no + ' okundu: +' + fmtN(P.pts - before) + ' puan';
       showPts();
       if (view === L.views - 1 && lastWin()) endText();
       flushPos();
@@ -2508,7 +2732,7 @@ body.in-reader #toast{bottom:92px}
         let t = snippet(s, 170);
         if (ttl && t.startsWith(ttl)) t = t.slice(ttl.length).trim();
         if (t.length > 120) { const cut = t.slice(0, 120); t = cut.slice(0, Math.max(cut.lastIndexOf(' '), 100)).replace(/[\s,;:]+$/, '') + '…'; }
-        addItem({ k: 'bm', id: rid(), o: s, s: secTitle(sec), t, d: Date.now(), u: Date.now(), w: 1 });
+        addItem({ k: 'bm', id: rid(), o: s, y: yerOf(s), s: secTitle(sec), t, d: Date.now(), u: Date.now(), w: 1 });
         toast('Sayfa işaretlendi. İşaretlerini İçindekiler’de bulursun.');
       }
       update();
@@ -2561,7 +2785,7 @@ body.in-reader #toast{bottom:92px}
       s += raw.length - raw.trimStart().length;
       e -= raw.length - raw.trimEnd().length;
       if (e - s < 1) return null;
-      const h = { k: 'hl', id: rid(), s, e, c, t: textOf(s, e).slice(0, 600), sec: secTitle(secAt(s)), d: Date.now(), u: Date.now(), w: 1 };
+      const h = { k: 'hl', id: rid(), s, e, y: yerOf(s), c, t: textOf(s, e).slice(0, 600), sec: secTitle(secAt(s)), d: Date.now(), u: Date.now(), w: 1 };
       wrap(h);
       reindex();
       addItem(h);
@@ -2599,16 +2823,18 @@ body.in-reader #toast{bottom:92px}
     }
     function hideTool() { tool = null; const el = q('#rr-tool'); if (el) el.hidden = true; }
 
-    /* Şekil: dokununca tam ekran açılır; ikinci dokunuş büyütür, kaydırarak gezilir */
+    /* Şekil: dokununca tam ekran açılır; ikinci dokunuş büyütür, kaydırarak gezilir. Çizim (svg) kopyasıyla, zemininin rengiyle açılır */
     function openFig(im) {
       if (!im || !root) return;
       closeFig(); hideTool();
+      const cz = im.localName === 'svg';
       const ov = document.createElement('div');
       ov.className = 'rdr-fig';
       ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Şekil');
-      ov.innerHTML = `<div class="fg-sc"><img alt="" draggable="false"></div><div class="fg-bar"><button type="button" class="fg-b" data-r="figzoom" aria-pressed="false">Büyüt</button><span class="fg-h">Büyütmek için şekle dokun</span><button type="button" class="ib fg-x" data-r="figclose" aria-label="Şekli kapat">${ic('close', 22, { sw: 1.8 })}</button></div>`;
-      const img = ov.querySelector('img');
-      img.src = im.currentSrc || im.src || im.dataset.src || ''; img.alt = im.alt || '';
+      ov.innerHTML = `<div class="fg-sc">${cz ? '<div class="fg-cz fg-im"></div>' : '<img class="fg-im" alt="" draggable="false">'}</div><div class="fg-bar"><button type="button" class="fg-b" data-r="figzoom" aria-pressed="false">Büyüt</button><span class="fg-h">Büyütmek için şekle dokun</span><button type="button" class="ib fg-x" data-r="figclose" aria-label="Şekli kapat">${ic('close', 22, { sw: 1.8 })}</button></div>`;
+      const img = ov.querySelector('.fg-im');
+      if (cz) { img.appendChild(im.cloneNode(true)); img.style.setProperty('--ar', im.style.getPropertyValue('--ar') || '1'); }
+      else { img.src = im.currentSrc || im.src || im.dataset.src || ''; img.alt = im.alt || ''; }
       root.appendChild(ov);
       figEl = ov;
       ov.querySelector('.fg-x').focus({ preventScroll: true });
@@ -2616,9 +2842,9 @@ body.in-reader #toast{bottom:92px}
     function closeFig() { if (figEl) { figEl.remove(); figEl = null; } }
     function figZoom(on, cx, cy) {
       if (!figEl) return;
-      const sc = figEl.querySelector('.fg-sc'), im = sc.querySelector('img'), r = im.getBoundingClientRect();
+      const sc = figEl.querySelector('.fg-sc'), im = sc.querySelector('.fg-im'), r = im.getBoundingClientRect();
       const fx = cx != null && r.width ? clamp((cx - r.left) / r.width, 0, 1) : 0.5, fy = cy != null && r.height ? clamp((cy - r.top) / r.height, 0, 1) : 0.5;
-      const w = Math.round(Math.min(sc.clientWidth * 2.2, (im.naturalWidth || 1080) * 1.6));
+      const w = Math.round(Math.min(sc.clientWidth * 2.2, im.localName === 'img' ? (im.naturalWidth || 1080) * 1.6 : 1600));
       figEl.style.setProperty('--fz', w + 'px');
       figEl.classList.toggle('zoom', on);
       const b = figEl.querySelector('.fg-b'); b.textContent = on ? 'Sığdır' : 'Büyüt'; b.setAttribute('aria-pressed', String(on));
@@ -2715,7 +2941,7 @@ body.in-reader #toast{bottom:92px}
         const cur = secAt(view < L.first ? -1 : startOfView(view));
         const kh = (t) => { if (BOOK.kisims.length < 2 || t.lvl !== 1) return ''; const n = +((t.title.match(/^Bölüm (\d+)/) || [])[1] || 0), k = kisimOf(n); return k && k.a === n ? `<div class="dr-k">Kısım ${k.n} · ${esc(k.name)}</div>` : ''; };
         html = Book.toc.map((t) => kh(t) + `<button type="button" class="dr-i lv${Math.min(3, t.lvl)}" data-r="jump" data-id="${esc(t.id)}"${cur && cur.id === t.id ? ' aria-current="true"' : ''}><span class="dr-tx">${esc(t.title)}</span></button>`).join('')
-          + (() => { const nx = nextUp(); return nx.kind === 'bolum' ? `<div class="dr-i lv1 dr-off"><span class="dr-tx">Bölüm ${nx.n}</span><span class="dr-tag">Yazılıyor</span></div>` : `<div class="dr-i lv2 dr-off"><span class="dr-tx">Parça ${nx.n} / ${nx.m}</span><span class="dr-tag">Yazılıyor</span></div>`; })();
+          + (() => { const nx = nextUp(); return tamam() ? '' : nx.kind === 'bolum' ? `<div class="dr-i lv1 dr-off"><span class="dr-tx">${bolumAd(nx.n)}</span><span class="dr-tag">Yazılıyor</span></div>` : `<div class="dr-i lv2 dr-off"><span class="dr-tx">Parça ${nx.n} / ${nx.m}</span><span class="dr-tag">Yazılıyor</span></div>`; })();
       } else if (tab === 'bm') {
         html = P.bm.length ? P.bm.map((b) => `<div class="dr-row"><button type="button" class="dr-i" data-r="jump" data-o="${b.o}"><span class="dr-ic">${ic('bkm', 18, { fill: true })}</span><span class="dr-tx"><b>${esc(b.s || partLabel(partAt(b.o)))}</b><small>${esc(b.t)}</small><small>${esc(when(b.d))}</small></span></button><button type="button" class="ib" data-r="delbm" data-id="${b.id}" aria-label="İşareti sil">${ic('trash', 18)}</button></div>`).join('')
           : '<p class="dr-empty">Henüz işaretin yok. Okurken üstteki kurdele simgesine dokun; o sayfa burada listelenir. Kaldığın yeri ayrıca işaretlemen gerekmez, o kendiliğinden kaydedilir.</p>';
@@ -2748,7 +2974,7 @@ body.in-reader #toast{bottom:92px}
         let t = flow.querySelector('#' + CSS.escape(id));
         if (!t) { setWin(winOfId(id)); t = flow.querySelector('#' + CSS.escape(id)); }
         if (t) { go(viewOfEl(t), false); scrollToEl(t); }
-      } else if (el.dataset.o != null) { const o = int(el.dataset.o, 0, 1e7, 0); setWin(winAt(o)); go(viewOfOffset(o), false, false, o); }
+      } else if (el.dataset.o != null) { const o = int(el.dataset.o, 0, 1e7, 0); setWin(winAt(o)); revealAt(o); go(viewOfOffset(o), false, false, o); }
       afterTurn();
       if (el.dataset.hl) flash(el.dataset.hl);
     }
@@ -2757,15 +2983,17 @@ body.in-reader #toast{bottom:92px}
       ms.forEach((m) => m.classList.add('flash'));
       setTimeout(() => ms.forEach((m) => m.classList.remove('flash')), 1400);
     }
-    function openAnswer(btn) {
-      const c = btn.closest('.cevap');
+    /* Cevabı açar, açıksa kapatır; iki sayfaya bölünen cevabın yarıları birlikte */
+    function toggleAnswer(c) {
       if (!c) return;
-      const k = c.dataset.k;
-      if (k) { openAns.add(k); $$('.cevap[data-k="' + k + '"]', flow).forEach((x) => x.classList.remove('kapali')); }
-      else c.classList.remove('kapali');
+      const k = c.dataset.k, ac = c.classList.contains('kapali');
+      if (ac) openAns.add(k); else openAns.delete(k);
+      for (const x of $$('.cevap[data-k="' + k + '"]', flow)) { x.classList.toggle('kapali', !ac); cevapDugme(x); }
       if (SCR[view]) fitPage(SCR[view].el, true);
       botAt = atBottom() ? Date.now() : 0;
     }
+    /* Kapalı cevabın içindeki bir işarete ya da kesite gidilirken cevap açılır */
+    function revealAt(o) { const l = locate(clamp(o, idx.a, Math.max(idx.a, idx.e - 1))); if (l) toggleAnswer(l.node.parentElement.closest('.cevap.kapali')); }
     function exit() { location.hash = S.from && S.from !== 'okuyucu' ? RH(S.from) : 'kitaplik'; }
 
     function act(n, el) {
@@ -2777,7 +3005,7 @@ body.in-reader #toast{bottom:92px}
         case 'closedr': closeDrawer(true); break;
         case 'set': toggleSettings(); break;
         case 'bm': toggleBm(); break;
-        case 'cevap': openAnswer(el); break;
+        case 'cevap': toggleAnswer(el.closest('.cevap')); break;
         case 'color': toolColor(el.dataset.v); break;
         case 'card': toolCard(); break;
         case 'unhl': toolDelete(); break;
@@ -2798,15 +3026,15 @@ body.in-reader #toast{bottom:92px}
       if (!(t instanceof Element) || !root) return;
       const b = t.closest('[data-r]');
       if (b && root.contains(b)) { e.preventDefault(); if (!b.disabled) act(b.dataset.r, b); return; }
-      if (figEl && figEl.contains(t)) { if (t.tagName === 'IMG') figZoom(!figEl.classList.contains('zoom'), e.clientX, e.clientY); else if (!t.closest('.fg-bar')) closeFig(); return; }
-      if (t.closest('.rdr-bar,.rdr-panel,.rdr-tool,.rdr-set,.rdr-dr,.rdr-load')) return;
+      if (figEl && figEl.contains(t)) { if (t.closest('.fg-im')) figZoom(!figEl.classList.contains('zoom'), e.clientX, e.clientY); else if (!t.closest('.fg-bar')) closeFig(); return; }
+      if (t.closest('.rdr-bar,.rdr-panel,.rdr-tool,.rdr-set,.rdr-dr,.rdr-load,a[href]')) return;
       if (Date.now() - swiped < 450 || Date.now() - closedAt < 450 || !ready) return;
       const sel = window.getSelection();
       if (sel && !sel.isCollapsed) return;
       const mark = t.closest('mark[data-hl]');
       if (mark && flow.contains(mark)) { showTool('hl', mark.getBoundingClientRect(), { id: mark.dataset.hl }); return; }
       const fig = t.closest('.sekil');
-      if (fig && flow.contains(fig)) { openFig(fig.querySelector('img')); return; }
+      if (fig && flow.contains(fig)) { openFig(fig.querySelector('img,svg')); return; }
       const x = e.clientX, W = root.clientWidth;
       if (ptr === 'mouse') {
         const fr = flow.getBoundingClientRect();
@@ -2952,19 +3180,20 @@ body.in-reader #toast{bottom:92px}
       here = null; SCR = []; view = 0;
       lastTk = Date.now(); clearInterval(tk); tk = setInterval(tick, 1000);
       WIN = null;
-      const gid = S.goto, goff = S.gotoOff;
-      S.goto = null; S.gotoOff = null;
+      const gp = S.gotoPart && Book.parts.find((x) => x.c + '.' + x.n === S.gotoPart);
+      const gid = S.goto || (gp ? gp.id : null), goff = S.gotoOff;
+      S.goto = null; S.gotoOff = null; S.gotoPart = null;
       const w0 = gid ? winOfId(gid) : goff != null ? winAt(goff) : P.pos >= 0 ? winAt(P.pos) : null;
       setWin(w0 || Book.wins[0]);
       let v = 0, at = null, dy = 10, el0 = null, resumed = false;
       if (gid) { el0 = flow.querySelector('#' + CSS.escape(gid)); if (el0) v = viewOfEl(el0); }
-      else if (goff != null) { v = viewOfOffset(goff); at = goff; }
+      else if (goff != null) { revealAt(goff); v = viewOfOffset(goff); at = goff; }
       else if (P.pos >= 0) { v = viewOfOffset(P.pos); at = P.pos; if (P.pd && P.pd[0] === P.pos) dy = P.pd[1]; resumed = v > 0 || WIN.k > 0; }
       go(v, false, false, at, dy);
       if (el0) scrollToEl(el0);
       if (v > 0) { turned = true; if (!root.classList.contains('pin')) root.classList.remove('ui'); }
       q('#rr-load').hidden = true;
-      if (resumed) { const rp = pageAt(Math.max(0, P.pos)); toast('Kaldığın yerden devam ediyorsun · ' + (Book.wins.length > 1 ? 'Bölüm ' + WIN.n + ', ' : '') + 'Sayfa ' + (rp ? rp.n : view + 1)); }
+      if (resumed) { const rp = pageAt(Math.max(0, P.pos)); toast('Kaldığın yerden devam ediyorsun · ' + (Book.wins.length > 1 ? bolumAd(WIN.n) + ', ' : '') + 'Sayfa ' + (rp ? rp.no : view + 1)); }
       if (document.fonts) {
         Promise.all([fontReady(PR.f), document.fonts.load('500 24px "KENZ A"')]).then(relayoutSoon, () => {});
         if (document.fonts.ready) document.fonts.ready.then(relayoutSoon, () => {});
@@ -2995,7 +3224,8 @@ body.in-reader #toast{bottom:92px}
   })();
 
   /* ---------- Durum ve yönlendirme ---------- */
-  /* Kitapçığa geçerken bırakılan ekran (sayfa yeniden yüklenmeden önce yazılır): kitapçıktan çıkınca oraya dönülür */
+  /* Başka kitaba geçerken sayfa yeniden yüklenir. Bırakılan ekran (FROM0): kitaptan çıkınca oraya dönülür.
+     Gidilecek yer (kenz-git): dokunulan işaret, kesit ya da parça, kitap yüklenince orada açılsın diye */
   const FROM0 = (() => {
     try { const f = sessionStorage.getItem('kenz-from'); sessionStorage.removeItem('kenz-from'); return f && /^(hazine|kitaplik|asistan|siralama|profil|rank|davet)$/.test(f) ? f : ''; } catch (e) { return ''; }
   })();
@@ -3004,7 +3234,7 @@ body.in-reader #toast{bottom:92px}
   const asstNew = () => store.get(ASST_KEY) !== '1';
   /* Kitapçığın parçalarının Muhasebe'deki sayfaları toplamı */
   const kaynakSayfa = () => BOOK_S.parts.reduce((n, p) => { const q = BOOK_M.parts.find((x) => x.c + '.' + x.n === p.k); return n + (q ? q.g : 0); }, 0);
-  const S = { openCh: {}, from: 'kitaplik', goto: null, gotoOff: null, scope: 'tr', notif: false, copied: false, locked: true, liked: false, kept: false, chat: [], draft: '', resetArm: false };
+  const S = { openCh: {}, from: 'kitaplik', goto: null, gotoOff: null, gotoPart: null, scope: 'tr', notif: false, copied: false, locked: true, liked: false, kept: false, chat: [], draft: '', resetArm: false };
   const ROUTES = {
     giris: { t: 'KENZ', full: true, nav: '' },
     hazine: { t: 'Hazine', nav: 'hazine' },
@@ -3018,6 +3248,11 @@ body.in-reader #toast{bottom:92px}
     davet: { t: 'Davet ve XP', nav: 'profil' },
     reels: { t: 'Reels', full: true, nav: 'hazine' }
   };
+  try {
+    const g = parseJSON(sessionStorage.getItem('kenz-git'));
+    sessionStorage.removeItem('kenz-git');
+    if (g && g.h === location.hash) { S.gotoOff = g.o == null ? null : int(g.o, 0, 1e7, 0); S.gotoPart = typeof g.p === 'string' ? g.p : null; }
+  } catch (e) { /* kitap kaldığın yerden açılır */ }
   const ALIAS = { set: 'kitap', video: 'kitap' };
   const SIDE_KEYS = ['hazine', 'kitaplik', 'asistan', 'siralama', 'profil', 'davet', 'reels'];
   let route = 'giris';
@@ -3056,12 +3291,15 @@ body.in-reader #toast{bottom:92px}
     const T = totalPts(), x = rankInfo(T);
     return `<a class="card rk ${cls}" href="#rank">${rankImg(x.i, 64)}<div class="rk-b"><div class="rk-row"><span class="d rk-n">${esc(x.r.ad)}</span><span class="rk-p">${fmtN(T)} puan</span></div>${rankTrack(x)}<div class="note rk-nx">${esc(rankNext(x))}</div></div></a>`;
   };
-  function partsList(withSecs) {
-    const loaded = Book.st === 'ready';
-    const here = loaded && P.pos >= 0 ? partAt(P.pos).c : (chapList()[0] || { n: 1 }).n;
+  /* B: açık kitap; başka bir kitapsa (Hazine'de en son okunan) bölümleri listesinden, okunan sayfaları kaydından gelir */
+  function partsList(withSecs, B = BOOK) {
+    const bu = B === BOOK, loaded = !bu || Book.st === 'ready', rec = recOf(B), yol = yolOf(B, 'okuyucu');
+    const ps = bu ? partList() : B.parts.map((p) => ({ ...p })), cs = bu ? chapList() : listChaps(B);
+    if (!bu) { const sp = new Map(listSpans(B).map(([id, a, z]) => [id, { pa: a, pz: z }])); for (const p of ps) Object.assign(p, sp.get('p' + p.c + '.' + p.n)); for (const c of cs) Object.assign(c, sp.get('c' + c.n)); }
+    const here = !bu && rec.y ? rec.y[0] : bu && loaded && P.pos >= 0 ? partAt(P.pos).c : (cs[0] || { n: 1 }).n;
     /* Durum, kazanılan kitap sayfalarından: Okundu, yüzde ya da sayfa sayısı */
     const pgStat = (x) => {
-      const len = x.pz - x.pa + 1, c = earnedIn(x.pa, x.pz);
+      const len = x.pz - x.pa + 1, c = inSp(rec.sp, x.pa, x.pz);
       return c >= len ? ['Okundu', 's-ok'] : c > 0 ? ['%' + clamp(Math.round(100 * c / len), 1, 99), 's-ink'] : [len + ' sayfa', 's-mut'];
     };
     const chapStat = (c) => (loaded && c.pa > 0 ? pgStat(c) : [c.k + ' parça', 's-mut']);
@@ -3069,23 +3307,25 @@ body.in-reader #toast{bottom:92px}
     const row = (p) => {
       let [stt, cls] = p.g ? [p.g + ' sayfa', 's-mut'] : ['Hazır', 's-mut'];
       if (loaded && p.pa > 0) [stt, cls] = pgStat(p);
-      const act = loaded && p.id ? `data-act="readAt" data-id="${esc(p.id)}"` : 'data-act="read"';
+      const act = !bu ? `data-act="readAt" data-p="${p.c}.${p.n}"` : loaded && p.id ? `data-act="readAt" data-id="${esc(p.id)}"` : 'data-act="read"';
       const ss = secs.filter((s) => s.o >= p.a && s.o < p.e);
-      return `<a class="pt-r" href="#${RH('okuyucu')}" ${act}><span class="pt-k">Parça ${p.n}</span><span class="pt-t">${esc(p.name)}</span><span class="pt-s ${cls}">${stt}</span></a>`
-        + (ss.length ? `<div class="pt-secs">${ss.map((s) => `<a class="pt-sec" href="#${RH('okuyucu')}" data-act="readAt" data-id="${esc(s.id)}">${esc(s.title)}</a>`).join('')}</div>` : '');
+      return `<a class="pt-r" href="#${yol}" ${act}><span class="pt-k">${p.n === SON_N ? 'Bölüm sonu' : 'Parça ' + p.n}</span><span class="pt-t">${esc(p.name)}</span><span class="pt-s ${cls}">${stt}</span></a>`
+        + (ss.length ? `<div class="pt-secs">${ss.map((s) => `<a class="pt-sec" href="#${yol}" data-act="readAt" data-id="${esc(s.id)}">${esc(s.title)}</a>`).join('')}</div>` : '');
     };
     const off = (k) => `<div class="pt-r off"><span class="pt-k">${k}</span><span class="pt-t">Yazılıyor</span><span class="pt-s">Yakında</span></div>`;
-    const nx = nextUp();
-    const blocks = chapList().map((c) => {
-      const [stt, cls] = chapStat(c), open = S.openCh[c.n] != null ? S.openCh[c.n] : c.n === here;
-      const k = BOOK.kisims.length > 1 ? kisimOf(c.n) : null;
-      return (k && k.a === c.n ? `<div class="pt-kh">Kısım ${k.n} · ${esc(k.name)}</div>` : '') + `<details class="pt-c" data-ch="${c.n}"${open ? ' open' : ''}><summary class="pt-h"><span class="pt-n">${c.n}</span><span class="pt-hb"><b>Bölüm ${c.n}</b><small>${esc(c.name)}</small></span><span class="pt-s ${cls}">${stt}</span><span class="pt-chev">${ic('down', 18, { sw: 1.8 })}</span></summary>`
-        + partList().filter((p) => (p.c || 1) === c.n).map(row).join('') + (c.complete ? '' : off('Parça ' + (c.k + 1))) + '</details>';
+    const lc = cs[cs.length - 1], bitti = B.fixed || (B.plan && lc.complete && lc.n >= B.plan);
+    const blocks = cs.map((c) => {
+      const key = (bu ? '' : B.id + ':') + c.n, [stt, cls] = chapStat(c), open = S.openCh[key] != null ? S.openCh[key] : c.n === here;
+      const k = bu && BOOK.kisims.length > 1 ? kisimOf(c.n) : null;
+      return (k && k.a === c.n ? `<div class="pt-kh">Kısım ${k.n} · ${esc(k.name)}</div>` : '') + `<details class="pt-c" data-ch="${key}"${open ? ' open' : ''}><summary class="pt-h"><span class="pt-n">${c.n}</span><span class="pt-hb"><b>${bolumAd(c.n)}</b><small>${esc(c.name)}</small></span><span class="pt-s ${cls}">${stt}</span><span class="pt-chev">${ic('down', 18, { sw: 1.8 })}</span></summary>`
+        + ps.filter((p) => p.c === c.n).map(row).join('') + (c.complete ? '' : off('Parça ' + (c.k + 1))) + '</details>';
     }).join('');
-    return `<div class="card parts">${blocks}${nx.kind === 'bolum' && !BOOK.fixed ? `<div class="pt-h off"><span class="pt-n">${nx.n}</span><span class="pt-hb"><b>Bölüm ${nx.n}</b><small>Yazılıyor</small></span><span class="pt-s">Yakında</span></div>` : ''}</div>`;
+    return `<div class="card parts">${blocks}${lc.complete && !bitti ? `<div class="pt-h off"><span class="pt-n">${lc.n + 1}</span><span class="pt-hb"><b>Bölüm ${lc.n + 1}</b><small>Yazılıyor</small></span><span class="pt-s">Yakında</span></div>` : ''}</div>`;
   }
-  const bmRow = (b) => `<div class="li"><a class="li-a" href="#okuyucu" data-act="readAt" data-o="${b.o}"><span class="li-ic">${ic('bkm', 18, { fill: true })}</span><span class="li-b"><b>${esc(b.s || partLabel(partAt(b.o)))}</b><small>${esc(b.t)}</small></span></a><span class="note li-d">${esc(when(b.d))}</span><button type="button" class="ib" data-act="delbm" data-v="${b.id}" aria-label="İşareti sil">${ic('trash', 18)}</button></div>`;
-  const hlCard = (h) => `<div class="card qc"><a class="r qt" href="#okuyucu" data-act="readAt" data-o="${h.s}"><span class="hl" style="background:${HLC[h.c]}">${esc(h.t)}</span></a><div class="qf"><span class="note">${esc(h.sec || partLabel(partAt(h.s)))} · ${esc(when(h.d))}</span><span><button type="button" class="ib" data-act="share" data-v="${h.id}" aria-label="Kesiti görsel olarak paylaş">${ic('image', 20)}</button><button type="button" class="ib" data-act="delhl" data-v="${h.id}" aria-label="Kesiti sil">${ic('trash', 19)}</button></span></div></div>`;
+  /* İşaretler ve kesitler: açık olmayan kitabınkiler kendi kaydından; adı kitabın adıyla başlar */
+  const yerAdi = (B, yer, o) => (B === BOOK ? yer || partLabel(partAt(o)) : B.title + (yer ? ' · ' + yer : ''));
+  const bmRow = (b, B) => `<div class="li"><a class="li-a" href="#${yolOf(B, 'okuyucu')}" data-act="readAt" data-o="${b.o}"><span class="li-ic">${ic('bkm', 18, { fill: true })}</span><span class="li-b"><b>${esc(yerAdi(B, b.s, b.o))}</b><small>${esc(b.t)}</small></span></a><span class="note li-d">${esc(when(b.d))}</span><button type="button" class="ib" data-act="delbm" data-v="${b.id}" data-b="${B.id}" aria-label="İşareti sil">${ic('trash', 18)}</button></div>`;
+  const hlCard = (h, B) => `<div class="card qc"><a class="r qt" href="#${yolOf(B, 'okuyucu')}" data-act="readAt" data-o="${h.s}"><span class="hl" style="background:${HLC[h.c]}">${esc(h.t)}</span></a><div class="qf"><span class="note">${esc(yerAdi(B, h.sec, h.s))} · ${esc(when(h.d))}</span><span><button type="button" class="ib" data-act="share" data-v="${h.id}" data-b="${B.id}" aria-label="Kesiti görsel olarak paylaş">${ic('image', 20)}</button><button type="button" class="ib" data-act="delhl" data-v="${h.id}" data-b="${B.id}" aria-label="Kesiti sil">${ic('trash', 19)}</button></span></div></div>`;
   const FEATS = [
     ['Kitap ve video, paralel', 'Her konu hem dijital kitap hem 15 dakikalık video bölümleri olarak hazırlanır. Kitapta kaldığın yeri videoda, videoda kaldığını kitapta sürdürürsün.'],
     ['Lise ve üniversite müfredatı', 'Dersler müfredata göre üç kitaplık setlere ayrılır. İstersen tek bir ünite, istersen bir kitap ya da bütün seti alırsın.'],
@@ -3149,7 +3389,8 @@ body.in-reader #toast{bottom:92px}
   R.hazine = () => {
     const d = new Date(), h = d.getHours();
     const g = h < 5 ? 'İyi geceler' : h < 11 ? 'Günaydın' : h < 17 ? 'İyi günler' : h < 22 ? 'İyi akşamlar' : 'İyi geceler';
-    const st = readState(), ks = otherState();
+    /* En son okunan yeni kitap öne çıkar; değilse Muhasebe. Sınav kitapçığının kendi kartı var */
+    const F = (() => { const b = sonKitap(); return b.yeni ? b : BOOK; })(), st = stateOf(F), ks = stateOf(BOOK_S);
     return `
   <header class="hz-top m-only"><a class="logo" href="#giris" aria-label="KENZ tanıtım sayfası">${LOGO}</a><a class="ib" href="#reels" aria-label="Reels modu">${ic('reels')}</a></header>
   <div class="wrap page hz-page">
@@ -3157,35 +3398,40 @@ body.in-reader #toast{bottom:92px}
     <div class="hz">
       ${rankCard('hz-rank')}
       <section class="hz-feat"><div class="cap">${st.started ? 'Kaldığın yer' : 'Kitaplığında'}</div>
-        <div class="feat"><a class="feat-cov" href="#kitap" aria-label="${BOOK.title} kitabının sayfası">${cov(BOOK.tag, BOOK.title, '#16166B', { lg: true, sub: BOOK.covsub, img: BOOK.cover })}</a>
-          <div class="feat-b"><div class="cap gold">${BOOK.set}</div><div class="d feat-t">${BOOK.title}</div>
-            <div class="feat-m">${st.started ? esc(st.at) + '<br>%' + st.pct + ' okundu · ' + st.left : BOOK.kisim + ' · ' + partList().length + ' parça · ' + fmtN(totalPages()) + ' sayfa<br>~' + st.mins + ' dk okuma'}</div>
+        <div class="feat"><a class="feat-cov" href="#${yolOf(F, 'kitap')}" aria-label="${esc(F.title)} kitabının sayfası">${cov(F.tag, F.title, '#16166B', { lg: true, sub: F.covsub, img: F.cover })}</a>
+          <div class="feat-b"><div class="cap gold">${esc(F.set)}</div><div class="d feat-t">${esc(F.title)}</div>
+            <div class="feat-m">${st.started ? esc(st.at) + '<br>%' + st.pct + ' okundu · ' + st.left : F.kisim + ' · ' + partList().length + ' parça · ' + fmtN(totalPages()) + ' sayfa<br>~' + st.mins + ' dk okuma'}</div>
             ${st.started ? `<div class="track" style="margin-top:12px"><i style="width:${st.pct}%"></i></div>` : ''}
-            <a class="btn feat-go" href="#okuyucu" data-act="read">${st.done ? 'Yeniden oku' : st.started ? 'Okumaya devam et' : 'Okumaya başla'}</a></div></div>
+            <a class="btn feat-go" href="#${yolOf(F, 'okuyucu')}" data-act="read">${st.done ? 'Yeniden oku' : st.started ? 'Okumaya devam et' : 'Okumaya başla'}</a></div></div>
       </section>
-      <section class="hz-toc"><div class="sec-h"><h2 class="h2">Kitabın içinden</h2><a class="more" href="#kitap">Kitabın sayfası</a></div>${partsList(false)}</section>
+      <section class="hz-toc"><div class="sec-h"><h2 class="h2">Kitabın içinden</h2><a class="more" href="#${yolOf(F, 'kitap')}">Kitabın sayfası</a></div>${partsList(false, F)}</section>
       <a class="asst hz-asst" href="#kitapcik"><div class="cap">Sınav hazırlık paketi</div><div class="d asst-t">${esc(BOOK_S.name)}</div><p class="asst-p">Asistan gönderdi: ders kitabının 1–153. sayfaları için ${BOOK_S.parts.length} parça, ${fmtN(BOOK_S.pages)} sayfa.</p><span class="asst-go">${ks.started ? 'Kitapçığa devam et · %' + ks.pct : 'Kitapçığı aç'} ${ic('arrow', 16, { sw: 2 })}</span></a>
     </div>
   </div>`;
   };
 
   R.kitaplik = () => {
-    const st = readState(), ks = otherState();
-    const kFirst = ks.started && ks.pt > (st.started ? P.pt : 0);
-    const kCont = `<a class="card cc" href="#kitapcik-oku" data-act="read"><div class="mini img"><img src="${BOOK_S.cover}" alt="" width="560" height="801" decoding="async"></div><div class="cc-b"><div class="cap sm">${esc(BOOK_S.name)}</div><div class="d cc-t">${esc(ks.at)}</div><div class="track thin" style="margin-top:10px;background:var(--track)"><i style="width:${ks.pct}%"></i></div><div class="note" style="margin-top:6px">%${ks.pct} okundu</div></div></a>`;
+    const st = readState(), D = sonKitap(), kFirst = D !== BOOK, ks = kFirst ? stateOf(D) : null;
+    const kCont = kFirst && `<a class="card cc" href="#${yolOf(D, 'okuyucu')}" data-act="read"><div class="mini img"><img src="${D.cover}" alt="" width="560" height="801" decoding="async"></div><div class="cc-b"><div class="cap sm">${esc(D.name)}</div><div class="d cc-t">${esc(ks.at)}</div><div class="track thin" style="margin-top:10px;background:var(--track)"><i style="width:${ks.pct}%"></i></div><div class="note" style="margin-top:6px">%${ks.pct} okundu</div></div></a>`;
+    /* Bir kitap: kapak, okunan yüzde, ad. Yeni kitaplar gelince kitaplar raflara ayrılır */
+    const own = (B) => { const x = stateOf(B), tur = B.fixed ? 'Kitapçık' : 'Kitap'; return `<a class="own" href="#${yolOf(B, 'kitap')}">${cov(B.tag, B.title, '#16166B', { img: B.cover })}<div class="track thin"><i style="width:${x.pct}%"></i></div><div class="om"><b class="on">${esc(B.name)}</b>${x.done ? 'Hepsini okudun' : x.started ? tur + ' · %' + x.pct : tur + ' · yeni'}</div></a>`; };
+    const raflar = [['Muhasebe', [BOOK_M, BOOK_S]]];
+    for (const b of YENI) { const r = raflar.find((x) => x[0] === b.raf); if (r) r[1].push(b); else raflar.push([b.raf, [b]]); }
+    const raf = ([ad, bs]) => (YENI.length ? `<div class="raf"><h3>${esc(ad)}</h3><span class="note">${bs.length} kitap</span></div>` : '') + `<div class="owned">${bs.map(own).join('')}</div>`;
+    const bms = BOOKS.flatMap((B) => recOf(B).bm.map((b) => bmRow(b, B))), hls = BOOKS.flatMap((B) => recOf(B).hl.map((h) => hlCard(h, B)));
     return `<div class="wrap page">
     <header><h1 class="h1">Kitaplık</h1><p class="sub">Kitapların, kaldığın yerden.</p></header>
     <section class="blk"><div class="cap">${st.started || kFirst ? 'Devam et' : 'Başla'}</div><div class="cont">
       ${kFirst ? kCont : `<a class="card cc" href="#okuyucu" data-act="read"><div class="mini img"><img src="${BOOK.cover}" alt="" width="560" height="801" decoding="async"></div><div class="cc-b"><div class="cap sm">${st.started ? partLabel(partAt(Math.max(0, P.pos))) : BOOK.chapShort}</div><div class="d cc-t">${esc(st.started ? st.at : BOOK.chapName)}</div>${st.started ? `<div class="track thin" style="margin-top:10px;background:var(--track)"><i style="width:${st.pct}%"></i></div><div class="note" style="margin-top:6px">%${st.pct} okundu · ${st.left}</div>` : `<div class="note" style="margin-top:6px">İlk sayfayı aç · ~${st.mins} dk okuma</div>`}</div></a>`}
     </div></section>
     <section class="blk"><h2 class="h2">Kitaplarım</h2>
-      <div class="owned"><a class="own" href="#kitap">${cov(BOOK.tag, BOOK.title, '#16166B', { img: BOOK.cover })}<div class="track thin"><i style="width:${st.pct}%"></i></div><div class="om"><b class="on">${esc(BOOK.name)}</b>${st.done ? 'Hepsini okudun' : st.started ? 'Kitap · %' + st.pct : 'Kitap · yeni'}</div></a><a class="own" href="#kitapcik">${cov(BOOK_S.tag, BOOK_S.title, '#16166B', { img: BOOK_S.cover })}<div class="track thin"><i style="width:${ks.pct}%"></i></div><div class="om"><b class="on">${esc(BOOK_S.name)}</b>${ks.done ? 'Hepsini okudun' : ks.started ? 'Kitapçık · %' + ks.pct : 'Kitapçık · yeni'}</div></a></div>
+      ${raflar.map(raf).join('')}
     </section>
     <section class="blk"><h2 class="h2">İşaretlerim</h2><p class="sub" style="font-size:13.5px">İşaretlediğin sayfalar; dokun, o sayfadan aç.</p>
-      ${P.bm.length ? `<div class="card lst">${P.bm.map(bmRow).join('')}</div>` : empty('bkm', 'Henüz işaretin yok. Okurken üstteki kurdele simgesine dokun; o sayfa burada listelenir. Kaldığın yer ise kendiliğinden kaydedilir.')}
+      ${bms.length ? `<div class="card lst">${bms.join('')}</div>` : empty('bkm', 'Henüz işaretin yok. Okurken üstteki kurdele simgesine dokun; o sayfa burada listelenir. Kaldığın yer ise kendiliğinden kaydedilir.')}
     </section>
     <section class="blk"><h2 class="h2">Kesitlerim</h2><p class="sub" style="font-size:13.5px">Renklendirdiğin yerler; her biri paylaşılabilir bir görsel.</p>
-      ${P.hl.length ? `<div class="quotes">${P.hl.map(hlCard).join('')}</div>` : empty('image', 'Henüz kesitin yok. Okurken bir cümleyi seç ve bir renk seç; burada toplanır.')}
+      ${hls.length ? `<div class="quotes">${hls.join('')}</div>` : empty('image', 'Henüz kesitin yok. Okurken bir cümleyi seç ve bir renk seç; burada toplanır.')}
     </section>
   </div>`;
   };
@@ -3193,16 +3439,17 @@ body.in-reader #toast{bottom:92px}
   R.kitap = () => {
     const st = readState(), K = BOOK.fixed;
     const desc = K ? 'Finansal Muhasebe ders kitabının 1–153. sayfaları için Muhasebe kitabından seçilen yerler, ders kitabının bölüm sırasıyla. Her parçanın başlığı, ders kitabında karşılık geldiği başlık ve sayfadır; başlığın üstündeki küçük satır, metnin Muhasebe kitabındaki yeri. Her bölümün başında, Muhasebe kitabında olmayan ve ders kitabından okuman gereken konular yazar.'
+      : BOOK.yeni ? BOOK.tanitim || ''
       : 'Muhasebeyi hiç bilmeden başlıyorsun. Eskişehir’de yeni kurulan bir bisiklet dükkânının defterini sen tutuyorsun ve her kavramı o dükkânın parasının izini sürerek keşfediyorsun. Kitabın sonunda bir şirketin muhasebe departmanını yönetecek hâle geleceksin.';
     const note = K ? 'Muhasebe kitabında bu ' + partList().length + ' parça ' + fmtN(kaynakSayfa()) + ' sayfa; kitapçıkta yalnız sınava yarayan başlıklar kaldı.'
-      : 'Bu sürümde ' + readyPhrase() + ' var. Sonraki ' + (lastChap().complete ? 'bölümler' : 'parçalar') + ' yazıldıkça kitaba eklenir.';
-    const pts = (P.np ? '<b>' + fmtN(P.np) + ' sayfa okudun, ' + fmtN(P.pts) + ' puan kazandın.</b> ' : '') + (K ? 'Kitapçığın her sayfası puan getirir, Muhasebe’deki kuralla: ilk sayfa 10 puan; her iki sayfada bir sayfanın değeri 1 artar (10, 10, 11, 11, 12…). Bir sayfa ekranda en az 40 saniye kalınca sayılır. Parçayı, bölümü ve kitapçığı bitirince bonus gelir. Rankın iki kitabın toplam puanına bakar.'
+      : 'Bu sürümde ' + readyPhrase() + ' var.' + devamYazisi();
+    const pts = (P.np ? '<b>' + fmtN(P.np) + ' sayfa okudun, ' + fmtN(P.pts) + ' puan kazandın.</b> ' : '') + (K ? 'Kitapçığın her sayfası puan getirir, Muhasebe’deki kuralla: ilk sayfa 10 puan; her iki sayfada bir sayfanın değeri 1 artar (10, 10, 11, 11, 12…). Bir sayfa ekranda en az 40 saniye kalınca sayılır. Parçayı, bölümü ve kitapçığı bitirince bonus gelir. Rankın bütün kitaplarının toplam puanına bakar.'
       : 'Sayfalar basılı bir kitabın sayfası kadardır. İlk sayfa 10 puan; her iki sayfada bir sayfanın değeri 1 artar (10, 10, 11, 11, 12…). Bir sayfa ekranda en az 40 saniye kalınca sayılır. Parçayı, bölümü ve kitabı bitirince bonus gelir.');
-    return `<div class="bar">${back(K ? FROM0 || 'kitaplik' : 'hazine')}<span class="cap">${K ? 'Kitapçık' : 'Kitap'}</span><span class="ib-sp"></span></div>
+    return `<div class="bar">${back(BOOK === BOOK_M ? 'hazine' : FROM0 || 'kitaplik')}<span class="cap">${K ? 'Kitapçık' : 'Kitap'}</span><span class="ib-sp"></span></div>
   <div class="wrap page st-page"><div class="st">
     <section class="st-head">${cov(BOOK.tag, BOOK.title, '#16166B', { lg: true, mark: true, sub: BOOK.covsub, img: BOOK.cover })}<div class="cap gold" style="margin-top:22px">${esc(BOOK.set)}</div><h1>${esc(BOOK.name)}</h1><div class="note" style="font-size:13.5px;margin-top:6px">${esc(BOOK.sub)} · ${fmtN(totalPages())} sayfa · EPUB</div></section>
     <div class="st-body">
-      <section><p class="r ftxt">${desc}</p>
+      <section>${desc ? `<p class="r ftxt">${esc(desc)}</p>` : ''}
         <div class="ctas"><a class="btn" href="#${RH('okuyucu')}" data-act="read">${st.done ? 'Yeniden oku' : st.started ? 'Okumaya devam et · %' + st.pct : 'Okumaya başla'}</a></div></section>
       <section><div class="lt"><h2 class="d">İçindekiler</h2><span class="note">${K ? 'Ders kitabının bölümleri' : BOOK.kisim}</span></div>${partsList(true)}<p class="note" style="margin:8px 2px 0">${note}</p></section>
       <section><div class="pts"><div class="cap gold">Okuma</div><div class="pts-t">EPUB biçiminde, telefonda rahat okunur. Yazı boyutunu, yazı tipini, satır aralığını, kenarı ve zemini kendine göre ayarlarsın. Kaldığın yer kendiliğinden kaydedilir; sayfaları işaretler, cümleleri renklendirirsin.</div></div></section>
@@ -3215,7 +3462,8 @@ body.in-reader #toast{bottom:92px}
   R.okuyucu = () => Reader.shell();
 
   R.asistan = () => {
-    const link = (l) => (l === 'kitapcik' ? `<br><a class="bub-link" href="#kitapcik-oku" data-act="read">Kitapçığı aç ${ic('arrow', 15, { sw: 2 })}</a>` : `<br><a class="bub-link" href="#okuyucu" data-act="read">Kitabı aç ${ic('arrow', 15, { sw: 2 })}</a>`);
+    const yb = (l) => YENI.find((b) => b.id === l);
+    const link = (l) => (yb(l) ? `<br><a class="bub-link" href="#${yolOf(yb(l), 'okuyucu')}" data-act="read">Kitabı aç ${ic('arrow', 15, { sw: 2 })}</a>` : l === 'kitapcik' ? `<br><a class="bub-link" href="#kitapcik-oku" data-act="read">Kitapçığı aç ${ic('arrow', 15, { sw: 2 })}</a>` : `<br><a class="bub-link" href="#okuyucu" data-act="read">Kitabı aç ${ic('arrow', 15, { sw: 2 })}</a>`);
     const extra = S.chat.map((m) => m.me
       ? `<div class="me-w">${m.text ? `<div class="bub me">${esc(m.text)}</div>` : ''}${m.file ? `<div class="att">${ic('file', 16)}${esc(m.file)}</div>` : ''}</div>`
       : `<div class="bub">${esc(m.text)}${m.link ? link(m.link) : ''}</div>`).join('');
@@ -3257,14 +3505,16 @@ body.in-reader #toast{bottom:92px}
   R.profil = () => {
     const st = readState();
     const sy = syncText();
-    const has = st.started || P.bm.length || P.hl.length || otherState().started;
+    const has = BOOKS.some((b) => { const r = recOf(b); return started(r) || r.bm.length || r.hl.length; });
+    /* portföy: Muhasebe ve okumaya başlanan yeni kitaplar */
+    const egitim = [BOOK].concat(YENI.filter((b) => b !== BOOK && stateOf(b).started));
     const T = totalPts(), x = rankInfo(T);
     const award = (T / 10000).toLocaleString('tr-TR', { maximumFractionDigits: 2 });
     return `<div class="bar m-only" style="justify-content:flex-end"><button type="button" class="ib" data-act="shareProfile" aria-label="Profili paylaş">${ic('share', 20)}</button></div>
   <div class="wrap page pf-page"><div class="pf">
     <div class="pf-l">
       <section class="pf-head"><div class="pav"><span>E</span></div><h1 class="pf-name">Emre</h1><div class="pf-at">@emre · İstanbul</div><div class="pf-un">Unvanın, bitirdiğin eğitimlerle oluşur.</div><a class="xp" href="#davet"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12,2.5 20.2,7.25 20.2,16.75 12,21.5 3.8,16.75 3.8,7.25"/></svg>0 XP</a></section>
-      <section class="stats"><div><b>0</b><span>Takipçi</span></div><div><b>0</b><span>Takip</span></div><div><b>1</b><span>Eğitim</span></div></section>
+      <section class="stats"><div><b>0</b><span>Takipçi</span></div><div><b>0</b><span>Takip</span></div><div><b>${egitim.length}</b><span>Eğitim</span></div></section>
       <a class="card prk" href="#rank"><div class="prk-h">${rankImg(x.i, 64)}<div style="flex:1;min-width:0"><div class="d" style="font-size:19px;font-weight:500;color:var(--ink)">${esc(x.r.ad)}</div><div class="note" style="font-size:13.5px;margin-top:2px">${fmtN(T)} puan · ${x.r.k}. klasman</div></div>${ic('fwd', 18, { sw: 1.8 })}</div>
         ${rankTrack(x)}<div class="note rk-nx">${esc(rankNext(x))}</div>
         <div class="pos"><div><small>Dünya</small><b>—</b></div><div><small>Türkiye</small><b>—</b></div><div><small>İstanbul</small><b>—</b></div></div></a>
@@ -3272,7 +3522,7 @@ body.in-reader #toast{bottom:92px}
     </div>
     <div class="pf-r">
       <section class="blk"><h2 class="h2">Alınan eğitimler</h2><p class="note" style="font-size:13.5px">Portföyün; herkes görebilir.</p>
-        <div class="card lst"><a class="li" href="#kitap"><span class="bk img"><img src="${BOOK.cover}" alt="" width="560" height="801" decoding="async"></span><span class="li-b"><b>${BOOK.title}</b><small>${esc(BOOK.kline)}</small></span><span class="${st.done ? 's-ok' : st.started ? 's-ink' : 's-mut'}" style="font-size:12.5px;font-weight:550">${st.done ? 'Hepsini okudun' : st.started ? '%' + st.pct : 'Yeni'}</span></a></div></section>
+        <div class="card lst">${egitim.map((b) => { const x = stateOf(b); return `<a class="li" href="#${yolOf(b, 'kitap')}"><span class="bk img"><img src="${b.cover}" alt="" width="560" height="801" decoding="async"></span><span class="li-b"><b>${esc(b.title)}</b><small>${esc(b.kline)}</small></span><span class="${x.done ? 's-ok' : x.started ? 's-ink' : 's-mut'}" style="font-size:12.5px;font-weight:550">${x.done ? 'Hepsini okudun' : x.started ? '%' + x.pct : 'Yeni'}</span></a>`; }).join('')}</div></section>
       <section class="blk"><h2 class="h2">Ödül yolu</h2>
         <div class="card" style="margin-top:12px;padding:16px"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span style="font-weight:550">1.000.000 puan</span><span style="color:var(--mut)">%${award}</span></div><div class="track" style="margin-top:8px"><i style="width:${Math.min(100, T / 10000)}%;background:var(--goldm)"></i></div><div class="note" style="margin-top:8px">Kaliteli, ciddi bir sertifika ve plaket adresine gönderilir. 10 milyonda ikisi de daha özeldir.</div></div>
         <div class="card" style="margin-top:10px;padding:16px;display:flex;gap:12px;align-items:flex-start"><span style="color:var(--mut);flex:none;margin-top:1px">${ic('lock', 20)}</span><div><div style="font-size:14px;font-weight:550">Yüz yüze sınav ve belge</div><div class="note" style="margin-top:3px">Çok yüksek ranklarda açılır. Aldığın eğitimleri uzun yazılı metinlerle anlatırsın; gerçek sertifika ve işe alımda değeri olan belge alırsın.</div></div></div></section>
@@ -3287,13 +3537,16 @@ body.in-reader #toast{bottom:92px}
   };
 
   R.rank = () => {
-    const T = totalPts(), ot = otherRec().pts, x = rankInfo(T), r = x.r;
+    const T = totalPts(), x = rankInfo(T), r = x.r;
+    /* puanın kitaplara dağılımı: birden çok kitapta puan varsa, çoktan aza */
+    const pay = BOOKS.map((b) => [b, recOf(b).pts]).filter((a) => a[1] > 0 || a[0] === BOOK_M).sort((a, b) => (b[0] === BOOK_M) - (a[0] === BOOK_M) || b[1] - a[1]);
+    const ara = pay.some(([b]) => /\d$/.test(b.kisa || b.title)) ? ': ' : ' ';   /* "Biyoloji 9 639" okunmasın */
     const award = (T / 10000).toLocaleString('tr-TR', { maximumFractionDigits: 2 });
     return `<div class="bar">${back('profil')}<span class="cap">Rank ve ödüller</span><span class="ib-sp"></span></div>
   <div class="wrap thin page" style="padding-top:8px">
     <section class="rk-hero"><button type="button" class="rk-em" data-act="rankShow" aria-label="${esc(r.ad)} amblemini büyüt">${rankImg(x.i, 184)}</button>
       <div class="cap gold" style="margin-top:4px">${r.k}. klasman · ${r.cev}</div>
-      <h1 class="d rk-h">${esc(r.ad)}</h1><div class="rk-pt">${fmtN(T)} puan</div>${ot ? `<div class="note" style="margin-top:4px">${BOOK.title} ${fmtN(P.pts)} · Sınav kitapçığı ${fmtN(ot)}</div>` : ''}
+      <h1 class="d rk-h">${esc(r.ad)}</h1><div class="rk-pt">${fmtN(T)} puan</div>${pay.length > 1 ? `<div class="note" style="margin-top:4px">${pay.slice(0, 5).map(([b, n]) => esc(b.kisa || b.title) + ara + fmtN(n)).join(' · ')}${pay.length > 5 ? ' · ' + (pay.length - 5) + ' kitap daha' : ''}</div>` : ''}
       <div class="rk-go">${rankTrack(x)}<div class="rk-gl"><span>${esc(r.ad)}</span><span>${x.n ? esc(x.n.ad) : ''}</span></div></div>
       <p class="note" style="margin-top:8px;max-width:420px;font-size:13.5px">${esc(rankNext(x))}</p></section>
     <section class="blk"><h2 class="h2">Rank yolu</h2><p class="note" style="font-size:13.5px;margin-top:4px">On sekiz cevher üçer üçer altı klasmana ayrılır; her cevherin dört mertebesi var: yetmiş iki rank. Rank toplam puanına bağlıdır; puan düşmez, rank da düşmez. Elmas’ın üstündeki altı taş elmastan da nadirdir.</p>${rankRoad(x.i)}</section>
@@ -3395,13 +3648,17 @@ body.in-reader #toast{bottom:92px}
   function onRoute(first) {
     let h = location.hash.replace(/^#/, '');
     if (bookOf(h) !== BOOK) {
-      /* öteki kitabın yolu: okuma kaydı yazılır, sayfa o kitapla yeniden açılır (kitabı yolun kendisi seçer) */
+      /* başka kitabın yolu: okuma kaydı yazılır, sayfa o kitapla yeniden açılır (kitabı yolun kendisi seçer) */
       if (route === 'okuyucu') Reader.unmount();
-      if (bookOf(h) === BOOK_S) { try { sessionStorage.setItem('kenz-from', route); } catch (e) { /* dönüş yeri yalnız kolaylık */ } }
+      try {
+        if (bookOf(h) !== BOOK_M) sessionStorage.setItem('kenz-from', route);
+        if (S.gotoOff != null || S.gotoPart) sessionStorage.setItem('kenz-git', JSON.stringify({ h: location.hash, o: S.gotoOff, p: S.gotoPart }));
+      } catch (e) { /* dönüş yeri ve gidilecek yer yalnız kolaylık */ }
       location.reload();
       return;
     }
-    if (KITAPCIK_YOL[h]) h = KITAPCIK_YOL[h];
+    if (YOL.has(h)) h = YOL.get(h)[1];
+    else if (/^(kitap|oku)-/.test(h)) h = 'kitaplik';   /* listede olmayan kitap */
     if (ALIAS[h]) h = ALIAS[h];
     const next = Object.prototype.hasOwnProperty.call(ROUTES, h) ? h : 'giris';
     if (route === 'okuyucu' && next !== 'okuyucu') Reader.unmount();
@@ -3436,7 +3693,8 @@ body.in-reader #toast{bottom:92px}
     if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
   function botReply(t) {
-    const k = t.toLocaleLowerCase('tr');
+    const k = t.toLocaleLowerCase('tr'), soz = ' ' + k.split(/[^a-zçğıöşüâîû0-9]+/).join(' ') + ' ', yb = YENI.find((b) => soz.includes(' ' + b.title.toLocaleLowerCase('tr').replace(/ \d+$/, '') + ' '));
+    if (yb) return { me: false, text: yb.title + ' Kitaplık’ında, ' + yb.raf + ' rafında duruyor.', link: yb.id };
     if (/kitapçık|kitapcik|paket|neler var|sınav/.test(k)) return { me: false, text: 'Kitapçıkta ders kitabının ' + BOOK_S.chaps.length + ' bölümü var: ' + BOOK_S.chaps.map((c) => c.name).join(', ') + '. Her parçanın başlığı ders kitabındaki başlık ve sayfadır. Vaktin darsa önce her parçanın Özü bölümünü oku; ders kitabından okuman gereken konular her bölümün başında yazıyor.', link: 'kitapcik' };
     if (/varlık|gider|kılık|harca/.test(k)) return { me: false, text: 'Karşılığında elde bir eşya ya da bir hak kaldıysa harcama varlıktır; hiçbir şey kalmadıysa giderdir. Muhasebe kitabının ilk parçası bunu bir bisiklet dükkânının 380.000 lirasıyla anlatıyor.', link: true };
     if (/muhasebe/.test(k)) return { me: false, text: 'Kitaplığında Muhasebe var; şimdilik ' + readyPhrase() + ' hazır. Sınavın için gönderdiğim kitapçık da orada: ' + BOOK_S.name + '.', link: 'kitapcik' };
@@ -3449,12 +3707,14 @@ body.in-reader #toast{bottom:92px}
     const i = $('#ask'); if (i) i.focus({ preventScroll: true });
     window.scrollTo(0, document.documentElement.scrollHeight);
   }
+  const kitapOf = (el) => BOOKS.find((b) => b.id === el.dataset.b) || BOOK;
+  const silItem = (B, k, id) => (B === BOOK ? removeItem(k, id) : removeOther(B, k, id));
   const A = {
-    read: () => { S.goto = null; S.gotoOff = null; return false; },
-    readAt: (v, el) => { S.goto = el.dataset.id || null; S.gotoOff = el.dataset.o != null ? int(el.dataset.o, 0, 1e7, 0) : null; return false; },
-    share: (v) => { const h = P.hl.find((x) => x.id === v); if (h) Share.open(h); return false; },
-    delhl: (v) => { if (removeItem('hl', v)) toast('Kesit silindi.'); },
-    delbm: (v) => { if (removeItem('bm', v)) toast('İşaret silindi.'); },
+    read: () => { S.goto = null; S.gotoOff = null; S.gotoPart = null; return false; },
+    readAt: (v, el) => { S.goto = el.dataset.id || null; S.gotoPart = el.dataset.p || null; S.gotoOff = el.dataset.o != null ? int(el.dataset.o, 0, 1e7, 0) : null; return false; },
+    share: (v, el) => { const B = kitapOf(el), h = recOf(B).hl.find((x) => x.id === v); if (h) Share.open(B === BOOK ? h : Object.assign({ B }, h)); return false; },
+    delhl: (v, el) => { if (silItem(kitapOf(el), 'hl', v)) toast('Kesit silindi.'); },
+    delbm: (v, el) => { if (silItem(kitapOf(el), 'bm', v)) toast('İşaret silindi.'); },
     scope: (v) => { if (SCOPES[v]) S.scope = v; },
     notif: () => { S.notif = !S.notif; },
     ask: (v) => { send(CHIPS[int(v, 0, CHIPS.length - 1, 0)]); return false; },
