@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="tr" lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<title>Parça 3 / 3 · Alet satılınca kâr mı, zarar mı?</title>
+<link rel="stylesheet" type="text/css" href="../styles/kitap.css"/>
+</head>
+<body epub:type="bodymatter">
+<section epub:type="chapter" class="parca-metni">
+<p class="kicker ust"><span class="sb" id="s789-98" epub:type="pagebreak" role="doc-pagebreak" aria-label="789"></span>Bölüm 18 · Maddi duran varlıklar ve amortisman</p>
+<h2 class="parca" id="parca">Parça 3 / 3 · Alet satılınca kâr mı, zarar mı?</h2>
+<p>31 Aralık 2026 akşamı Selim, test aletlerinin kartını eliyle kenara itiyor. “Kart ne derse desin!” diyor. “Bu aletlere 50.000 lira verdik. 45.000 liraya satarsak 5.000 lira zarar ederiz.”</p>
+<p>Arda başını iki yana sallıyor: “Defter buna zarar demez. 5.000 lira kâr yazar.”</p>
+<p>Aletler aynı, para aynı. Ama Selim buna zarar diyor, defter kâr diyor. Sence hangisi haklı? Cevabını aklında tut.</p>
+<h3 id="k1">Bu parça seni nereye götürecek?</h3>
+<p>Bölüm 18’in son parçasındasın. Parçanın sonunda bir aletin satışını deftere yazacaksın. Kârını ya da zararını bulacaksın. İşi biten aletin ve çalınan aletin hesabını da kapatacaksın.</p>
+<p>Fiyatlar yine KDV’sizdir. KDV’yi sırası gelince ekleyeceğiz.</p>
+<h3 id="k2">Satılan alet defterden nasıl çıkar?</h3>
+<p>Arda boş bir kâğıdın üstüne “4 Ocak 2027” yazıyor. “Aletleri önce kâğıtta satalım,” diyor. “Diyelim ki o pazartesi sabahı bir alıcı geldi, 45.000 lira verdi ve aletleri alıp gitti.”</p>
+<p><span class="sb" id="s790-96" epub:type="pagebreak" role="doc-pagebreak" aria-label="790"></span>Selim kalemi kapıyor: “Kolay! Bankaya 45.000 ekleriz, aletlerden 45.000 düşeriz.”</p>
+<p>Aletler 255 Demirbaşlar’da 50.000 lirayla duruyor. Selim’in dediğini yaparsan orada aletler için 5.000 lira kalır. Pazartesi günü duvara bakıyorsun: Aletlerin yeri boş. Defter ise duvarda hâlâ 5.000 liralık alet var sanıyor.</p>
+<p>Demek ki 255’ten 50.000 liranın hepsi çıkmalı. Aletlerin defterde bir izi daha var. Hangi hesapta olduğunu hatırlıyor musun?</p>
+<p>257 Birikmiş Amortismanlar’da. 2026 için yazdığın 10.000 liralık amortisman payı orada duruyor. Aletler gidince o pay da çıkar.</p>
+<p>Peki 2027 için yeni bir pay yazacak mısın? Hayır. Pay, yılın son günü yazılır ve aletler o gün dükkânda olmayacak.</p>
+<p>Şimdi iki sayıyı yan yana koy. İlki, giden aletlerin kartta kalan tutarıdır: 50.000 − 10.000 = 40.000 lira. Birinci parçada bu tutara net defter değeri demiştik.</p>
+<p>İkincisi, dükkâna giren paradır: 45.000 lira. Giren para, kartta kalan tutardan 5.000 lira fazladır. Bu yüzden dükkân 5.000 lira kâr eder. Arda’nın dediği çıktı.</p>
+<p>Selim soruyor: “Bu kârı bisiklet satışlarının yanına mı yazacağız?” Oraya yazarsan dükkân 2027’de daha çok bisiklet satmış gibi görünür.</p>
+<p>Dükkânın işi alet satmak değildir. Arda bu yüzden kârı ayrı bir hesaba yazıyor: 679 Diğer Olağandışı Gelir ve Kârlar. Olağandışı, her gün olmayan demektir.</p>
+<p><span class="sb" id="s791-95" epub:type="pagebreak" role="doc-pagebreak" aria-label="791"></span>Satışın bir de KDV’si var. Arda alıcıya fatura keser ve fiyata yüzde 20 KDV ekler: 9.000 lira. Böylece bankaya 54.000 lira girer, ama 9.000 lirası dükkânın değildir. Dükkân onu devlete verir.</p>
+<p>Maddede 257’ye dikkat et: Paylar alacak tarafında birikmişti, çıkarken borç tarafına yazılır.</p>
+<table class="tablo"><thead><tr><th>Madde</th><th>Borçlu hesaplar</th><th>Alacaklı hesaplar</th></tr></thead><tbody><tr><td>4 Ocak, aletlerin satışı</td><td>102.01 Vadesiz hesap 54.000; 257.01 Demirbaşların biriken amortismanı 10.000</td><td>255 Demirbaşlar 50.000; 391 Hesaplanan KDV 9.000; 679 Diğer Olağandışı Gelir ve Kârlar 5.000</td></tr></tbody></table>
+<p>İki taraf da 64.000 lira eder, madde denktir.</p>
+<p>Usta bir muhasebeci burada bir kontrol daha yapar. Satıştan önce 255’te aletler ile öbür demirbaşlar vardı: 50.000 + 56.000 = 106.000 lira. 257’de ise 10.000 + 11.400 = 21.400 lira vardı.</p>
+<p>Satıştan sonra yalnız öbür demirbaşların 56.000 ve 11.400 lirası kaldı. Test aletlerinden bu iki hesapta hiçbir iz yok.</p>
+<h3 id="k3">Alıcı daha az verseydi?</h3>
+<p>Şimdi yalnız fiyatı değiştirelim. Alıcı kaç lira verseydi kâr da zarar da olmazdı? Önce sen söyle.</p>
+<p>Tam 40.000 lira! Demek ki kârın sınırı aletlerin ilk fiyatı değil, kartta kalan tutardır. Alıcı 30.000 lira verirse dükkân 10.000 lira zarar eder.</p>
+<p><span class="sb" id="s792-95" epub:type="pagebreak" role="doc-pagebreak" aria-label="792"></span>Zararın da kendi hesabı var: 689 Diğer Olağandışı Gider ve Zararlar (−). Vergi bu zararı gider sayar. Ama aletleri bir ortağa ucuza satarsan vergi, piyasa fiyatına bakar.</p>
+<p>Şimdi aletleri hiç satmadığını düşün ve 2031’e git. Aletler artık çalışmıyor, hurdacı <span class="gloss">(eski metalleri alan kişi)</span> hepsine birden 500 lira veriyor. Kâr mı olur, zarar mı?</p>
+<p>500 liranın hepsi kârdır, çünkü kart 2030’un sonunda sıfıra inmişti. Aletler gidince 255’teki 50.000 ile 257’deki 50.000 aynı gün çıkar. Hurda satışına KDV eklenmez.</p>
+<p>Gidere yazılan pompa da böyledir. Onun kartı hiç açılmadı, bu yüzden kalanı da sıfırdır. Pompayı bir gün satarsan eline geçen paranın hepsi kâr olur.</p>
+<div class="kutu peki"><p><strong>Peki ama…</strong> “Aletlerin fiyatı 10.000 liraya düşse ve biz onları satmasak ne olur?” Bilançoda yine kartta kalan 40.000 lira görünür, çünkü aletler satılmayı beklemiyor, her gün çalışıyor. Defter bu yüzden aletlerin fiyatına değil, önlerindeki yıllara bakar.</p><p>Aletler yeni bir buluş ya da bir yangın yüzünden işe yaramaz hâle gelirse kural değişir. O zaman şirket Maliye’ye başvurur ve kalan tutarı daha hızlı gidere yazmak için izin ister. Kanun buna fevkalade <span class="gloss">(olağanüstü)</span> amortisman der.</p><p>Ömrü bitmeden bozulan aleti çöpe atma, hurdacıya faturayla sat. Vergi, çöpe atılan aletin kartta kalan tutarını kendiliğinden gider saymaz.</p><p>Kitabın ilerisinde iki kural daha göreceksin. <span class="sb" id="s793-100" epub:type="pagebreak" role="doc-pagebreak" aria-label="793"></span>Yeniden değerleme kartta kalan tutarı büyütür, değer düşüklüğü küçültür.</p></div>
+<h3 id="k4">Aletleri hırsız götürseydi?</h3>
+<p>Bu kez 4 Ocak’ta alıcı yerine bir hırsız geliyor, kapıyı kırıp aletleri götürüyor. Dükkâna hiç para girmiyor. Kartta kalan 40.000 liranın hepsi zarar oluyor.</p>
+<p>Neyse ki dükkânın sigortası var ve 36.000 lira ödüyor. Böylece zarar 4.000 liraya iner. Sigortanın ödediği paraya tazminat denir.</p>
+<p>Hırsız fatura istemez, KDV de ödemez. Bölüm 9’da çalınan kaskın KDV’sini devlete geri vermiştin. Aletlerin KDV’sini de geri verirsin, ama hepsini değil.</p>
+<p>Aletleri alırken 10.000 lira KDV indirmiştin. Kanun bu parayı aletlerin beş yıllık ömrüne böler, yılda 2.000 lira eder. Hırsız geldiğinde aletler daha beş aylıktı, ama kanun onları bir yaşında sayar.</p>
+<p>İlk yılın 2.000 lirası sende kalır. Öbür dört yılın 8.000 lirasını geri verirsin. Bu para da zarara eklenir: 4.000 + 8.000 = 12.000 lira.</p>
+<div class="kutu tuzak"><p><strong>Tuzak.</strong> “Zarar yazdık, vergimiz azalır.” Aletleri ucuza satsaydın vergin azalırdı, ama alet çalınınca azalmaz. Vergi, geri verdiğin KDV’yi de aletlerin kartta kalan tutarını da gider saymaz.</p><p>Sigortanın verdiği 36.000 lira ise gelir sayılır, onun vergisi 9.000 liradır. Dükkân hem zarar eder hem vergi öder! Bu yüzden 689’a 40.000 + 8.000 = 48.000 lira zarar, 679’a 36.000 lira tazminat <span class="sb" id="s794-97" epub:type="pagebreak" role="doc-pagebreak" aria-label="794"></span>yazarsın.</p><p>Yangında ve selde kural daha yumuşaktır. Sigorta para öderse vergi, o para ile kartta kalan tutarın farkına bakar.</p></div>
+<p>Şimdi satışın, ucuz satışın, hurdacının ve hırsızın hesabını KDV’siz tek resimde gör:</p>
+<figure class="sekil dar"><img src="../images/b18p3-sekil1.png" width="860" height="736" alt="Şekil 1: Kartta kalanı aşan para kâr, eksik kalan para zarardır, altında test aletlerinin dört sonu, KDV’siz · çizgi, kartta kalan tutar. Yan yana dört sütun var, her birini kalın siyah yatay bir çizgi keser. Satış: Açık gri sütun çizgiyi aşar, aşan kısım yeşildir, üstünde +5.000 yazar. Ucuz satış: Sütun çizginin altında kalır, eksik kısım kiremit kesik çizgili boş bir kutudur, üstünde −10.000 yazar. Hurdacı, 2031: Çizgi en alttadır, üstünde ince yeşil bir şerit ve +500 vardır. Hırsız, sigorta öder: Sütun çizgiye az farkla varmaz, eksik kısım kiremit kesik çizgilidir, üstünde −4.000 yazar. Altta küçük bir tablo durur. Eline geçen: 45.000, 30.000, 500, 36.000. Kartta kalan: 40.000, 40.000, 0, 40.000. Fark: kâr, zarar, kâr, zarar."/></figure>
+<p>Dört hesap da aynı iki soruyla kapandı: Eline ne geçti, kartta ne kaldı?</p>
+<h3 id="k5">Kâr varsa para nerede?</h3>
+<p>Selim’in aklı ilk satışta kalmış: “45.000 liraya sattık, kâr ettik. Öyleyse para nerede? 50.000 verdik, 45.000 aldık. Bankada 5.000 lira eksik!”</p>
+<p><span class="sb" id="s795-83" epub:type="pagebreak" role="doc-pagebreak" aria-label="795"></span>Selim doğru hesaplıyor, ama Arda’nın maddesi de doğru. O zaman önce şunu bul:</p>
+<p><strong>4 Ocak 2027’de yazılan 5.000 lira kâr nereden geldi?</strong></p>
+<div class="doruk"><p>Geçen yıldan.</p></div>
+<div class="nefes" role="presentation"></div>
+<p>“Alıcıdan” dediysen yalnız değilsin. Ama alıcı bizim ödediğimizden az ödedi, ondan bize kâr gelemez. Kâr, kartta kalan 40.000 liraya göre hesaplandı. O sayıyı alıcı değil, biz yazdık.</p>
+<p>“Amortismandan” dediysen çok yaklaştın, şimdi onun yılına bak. 4 Ocak 2027’ye göre geçen yıl 2026’dır. Kartın 2026 satırında 10.000 liralık bir pay yazıyor.</p>
+<p>Bu pay bir tahmindir. Aletler yalnız beş ay çalıştı, ama kanun onlara tam yılın payını verdi. Aletlerin bize gerçekte kaça mal olacağını bu akşam kimse bilemez.</p>
+<p>Gerçek gider satış günü belli olur. Aletlere 50.000 lira vermiştik, 45.000 lirasını geri aldık. Demek ki aletleri kullanmak bize 5.000 liraya mal oldu, ama defter 10.000 lira gider yazmıştı.</p>
+<p>Defter 5.000 lira fazla gider yazmış! Satış günü bu fazlayı geri alır ve adına kâr der. O pay bir tahmindi, hata değildi. Arda bu yüzden eski deftere dokunmaz.</p>
+<span class="sb" id="s796-97" epub:type="pagebreak" role="doc-pagebreak" aria-label="796"></span><figure class="sekil genis"><img src="../images/b18p3-sekil2.png" width="860" height="646" alt="Şekil 2: Satıştaki kâr, geçen yıl fazla yazılan gideri geri alır, altında test aletleri · 50.000 liraya alındı, 45.000 liraya satıldı. Üstte kalın yazıyla 2026 · gidere yazılan pay: 10.000. Altında iki eşit parçalı yatay bir şerit durur. Soldaki parça dolu kiremittir: gerçek gider 5.000. Sağdaki parça kiremit kesik çizgili ve boştur: fazla yazılan 5.000. Sağdaki parçadan aşağıya yeşil bir ok iner, yanında satış günü geri alınır yazar. Okun ucunda, 2027 · 4 Ocak satırında yeşil bir kutu vardır: satış kârı +5.000. En altta iki satır aynı sayıya varır. Defter: 10.000 − 5.000 = 5.000. Banka: 50.000 − 45.000 = 5.000."/></figure>
+<p>Kendi harçlık defterini düşün. Hafta başında kantin için 1.000 lira ayırdın ve deftere “−1.000” yazdın. Cuma günü baktın, yalnız 500 lira harcamışsın.</p>
+<p>O gün deftere “+500” yazarsın. Kimse sana 500 lira vermedi, sen yalnız tahminini düzelttin. Selim de o 5.000 lirayı bankada bulamaz, çünkü bu kâr para değil, bir düzeltmedir.</p>
+<p>Demek ki Selim de defter de haklıydı. Selim yalnız ilk güne ve son güne bakıyor: 5.000 lira eksildi. Defter aynı 5.000 lirayı iki yılda anlatıyor: Önce 10.000 lira gider yazıyor, sonra yarısını geri alıyor.</p>
+<p>Şimdi hızlı yolu hatırla. Arda o yolu seçseydi 2026’nın payı 20.000 lira olurdu ve kartta 30.000 lira kalırdı. Aletler yine 45.000 liraya satılsaydı kâr kaç lira olurdu? Önce sen hesapla.</p>
+<p><span class="sb" id="s797-95" epub:type="pagebreak" role="doc-pagebreak" aria-label="797"></span>Kâr 15.000 lira olurdu. Defter önce 20.000 lira gider yazardı, sonra 15.000 lirasını geri alırdı. Payları nasıl bölersen böl, alet satılınca defter de banka da aynı sayıyı söyler: 5.000 lira.</p>
+<p><strong>Alet satılınca iki şey sor: Eline ne geçti, kartta ne kaldı? Aradaki fark, eski yıllarda yazdığın payları düzeltir.</strong></p>
+<p>Kâr ettiysen eski yıllara fazla gider yazmışsın demektir. Zarar ettiysen az gider yazmışsındır. Aleti kasımda satarsan o yıla pay yazmazsın, o yılın gideri de bu farka girer.</p>
+<p>Bu kuralın iki sınırı var. Alet çalınırsa zarar geçmişten değil, hırsızdan gelir. Alıcı ilk fiyattan çok para verirse kârın yalnız o fazlası alıcıdan gelir.</p>
+<h3 id="k6">Satış kârının vergisi bekler mi?</h3>
+<p>Kâr varsa vergisi de var: 5.000 liranın yüzde 25’i, yani 1.250 lira. Geçen yıl fazla yazdığın gider, vergini tam bu kadar azaltmıştı. Şimdi onu geri ödüyorsun.</p>
+<p>Selim’in aklına bir fikir geliyor: “Eski aletleri satıcıya bırakıp yenilerini alalım. O zaman satış olmaz!” Kanun buna da satış der, faturası ve KDV’si olur. Satıcının eski aletlere verdiği fiyat, dükkâna giren para sayılır.</p>
+<p>Selim pes etmiyor: “Satış parasıyla yeni alet alacağız. Devlet biraz beklese olmaz mı?” Olur, ama yeni alet eskisinin işini görmeli. Yazılı karar verdiysen ve örneğin yeni aleti sipariş ettiysen kanun bu kârı bekletmene izin verir.</p>
+<p><span class="sb" id="s798-99" epub:type="pagebreak" role="doc-pagebreak" aria-label="798"></span>O zaman 5.000 lirayı 679’a değil, 549 Özel Fonlar’a yazarsın. Buna yenileme fonu denir. Bu fon paranın değil, kârın bekleme odasıdır. Kâr orada beklerken vergisi ödenmez.</p>
+<p>Bekleme, satış yılından sonra en çok üç yıl sürer. 2027’de sattığın aletin kârı 2030’un sonuna kadar bekleyebilir. Yeni alet o güne kadar gelmezse 5.000 lira 2030’un kârına eklenir.</p>
+<p>Diyelim ki 2028’de 60.000 liraya yeni aletler aldın. Yılın payı 60.000 ÷ 5 = 12.000 liradır. Bunun 5.000 lirasını fondan karşılarsın ve gidere yalnız 7.000 lira yazarsın. 257’ye yine 12.000 lira yazılır.</p>
+<p>Gider 5.000 lira küçülünce kâr 5.000 lira büyür ve bekleyen vergi o yıl ödenir. Selim bu oyunu ikinci parçadan tanıyor: “Vergi yine azalmadı, gecikti!”</p>
+<h3 id="k7">Kâr çıkıyorsa satalım mı?</h3>
+<p>Selim karta bir daha bakıyor: “Madem kâr çıkıyor, satalım gitsin!”</p>
+<p>Arda gülüyor: “O kâr geçmişi düzeltiyor. Satmaya karar verirken ise geleceğe bakarsın. Bu aletler önlerindeki dört yılda bize 45.000 liradan fazla kazandırır mı?” Sen olsan ne derdin?</p>
+<p>Selim duvardaki aletlere, sonra tamir bekleyen bisikletlere bakıyor. “Kazandırır,” diyor ve kartı dosyaya geri koyuyor.</p>
+<div class="kutu resim"><p><strong>Büyük resim.</strong> Bölüm 18 üç soruyla başlamıştı. Her soruda dur ve önce kendi cevabını söyle.</p><p><span class="sb" id="s799-97" epub:type="pagebreak" role="doc-pagebreak" aria-label="799"></span>Aletin maliyeti ne zaman gidere yazılır? Alet çalıştıkça, her yıl bir payını yazarsın.</p><p>Alet bilançoya hangi tutarla girer? Kartta kalan tutarla girer.</p><p>Alet dükkândan çıkınca ne olur? Eline geçen parayı kartta kalan tutarla karşılaştırırsın, sonra kartı kapatırsın.</p></div>
+<h3 id="k8">Kendin dene</h3>
+<p class="soru"><span class="no">1.</span> İş başı: Yusuf Usta’nın tamir şirketi 2027’nin mart ayında bir ölçüm cihazı alıp 2029’un ocak ayında satıyor. Her yılın payı kaç lira? Şirket satışta kâr mı eder, zarar mı? Satışın maddesini de yaz.</p>
+<ul class="liste"><li>Alış faturası: cihaz 36.000 lira, taşıma ve kurulum 4.000 lira.</li><li>Maliye’nin listesi: ömrü 5 yıl.</li><li>2028’in tamir faturası: gevşeyen ekranı sabitlemek 800 lira.</li><li>Satış faturası: 26.000 lira ve 5.200 lira KDV.</li></ul>
+<div class="cevap"><p><strong class="etiket">Cevap.</strong> Cihaz taşınmadan ve kurulmadan işe hazır olmazdı. Bu yüzden 4.000 lira da maliyete girer: 36.000 + 4.000 = 40.000 lira. Tamir ise cihazı eski hâline döndürdü, 800 lirası giderdir.</p><p>Yılın payı 40.000 ÷ 5 = 8.000 liradır. 2027 ile 2028’in payları 16.000 lira eder. 2029’a pay yazılmaz, çünkü cihaz o yılın son günü şirkette değildir.</p><p>Kartta 24.000 lira kalır, şirkete 26.000 lira girer. <span class="sb" id="s800-97" epub:type="pagebreak" role="doc-pagebreak" aria-label="800"></span>Şirket 2.000 lira kâr eder.</p><p>Madde: 102’ye 31.200, 257’ye 16.000 lira borç yazılır. 255’e 40.000, 391’e 5.200, 679’a 2.000 lira alacak yazılır. İki taraf da 47.200 lira eder.</p><p>Bankayla sına: Şirket cihaza 40.000 lira verdi, 26.000 lira geri aldı. Defter de 16.000 lira gider yazdı, 2.000 lirasını geri aldı. İkisi de 14.000 lira eder. Böylece bir aletin hesabını alıştan satışa kadar kendin tuttun.</p></div>
+<p class="soru"><span class="no">2.</span> Ya şöyle olsaydı? Test aletleri yine 4 Ocak 2027’de satılıyor.</p>
+<ul class="liste"><li>(a) Arda 2026’nın payını yazmayı unutsaydı 45.000 liralık satışta kâr mı olurdu, zarar mı?</li><li>(b) Birinci parçadaki ilanda fiyat 55.000 liraydı. Alıcı bu fiyatı verseydi kâr kaç lira olurdu? Ne kadarı geçen yıldan, ne kadarı alıcıdan gelirdi?</li><li>(c) Alıcı aletlerin yalnız yarısını alıp 22.500 lira verseydi kâr kaç lira olurdu?</li></ul>
+<div class="cevap"><p><strong class="etiket">Cevap.</strong> (a) Kartta 50.000 lira kalır, dükkâna 45.000 lira girer. Dükkân 5.000 lira zarar eder. Aletler yine 5.000 liraya mal olur, ama bu gider 2026’nın değil, 2027’nin olur.</p><p>(b) Kartta 40.000 lira kalır, dükkâna 55.000 lira girer. Dükkân 15.000 lira kâr eder. Bunun 10.000 lirası geçen yıldan gelir, çünkü 2026’nın payı boşa yazılmıştır. Öbür 5.000 lira alıcıdan gelir, çünkü dükkân bu aletlere 50.000 lira vermişti.</p><p>(c) 255’ten 25.000, 257’den 5.000 lira çıkar. Demek ki <span class="sb" id="s801-96" epub:type="pagebreak" role="doc-pagebreak" aria-label="801"></span>satılan aletlerin kartta kalan tutarı 20.000 liraydı. Dükkân 2.500 lira kâr eder.</p></div>
+<p class="soru"><span class="no">3.</span> Tohumdan kur: Eski bir satış maddesinin üstüne çay dökülmüş, 257’nin satırı okunmuyor. Satış fiyatı 20.000 lira, kâr 3.000 lira, 255’ten çıkan tutar 45.000 lira. 257’nin satırında kaç yazıyordu?</p>
+<div class="cevap"><p><strong class="etiket">Cevap.</strong> Şirkete 20.000 lira girmiş ve bunun 3.000 lirası kârmış. Demek ki kartta 20.000 − 3.000 = 17.000 lira kalmıştı. Alet 45.000 liraya alınmıştı, öyleyse o güne kadar 45.000 − 17.000 = 28.000 lira pay yazılmıştı. 257’nin satırında 28.000 yazıyordu.</p></div>
+<p class="soru"><span class="no">4.</span> Anlat: Yıl 2031. Kerem hurdacıyı görünce gülüyor: “Elli bine aldığınız aletleri 500 liraya verdiniz, üstüne kâr mı yazdınız? Muhasebeci misiniz, sihirbaz mı?” Ona ne dersin?</p>
+<div class="cevap"><p><strong class="etiket">Cevap.</strong> “Bu aletler için beş yılda 50.000 lira gider yazdık. Hurdacı bize 500 lira verdi, demek ki aletler 49.500 liraya mal oldu. Fazla yazdığımız 500 lirayı geri aldık ve adına kâr dedik.”</p></div>
+<h3 id="k9">Özü</h3>
+<p>Alet dükkândan çıkınca hesabı kapanır. Maliyetinin hepsi 255’ten, biriken paylarının hepsi 257’den çıkar. Sonra iki şey sorarsın: Eline ne geçti, kartta ne kaldı? Eline geçen daha çoksa kâr edersin, daha azsa zarar edersin.</p>
+<p>Satışta bu fark, eski yıllarda yazdığın payları düzeltir. Payları nasıl bölersen böl, toplam gider değişmez. <span class="sb" id="s802-52" epub:type="pagebreak" role="doc-pagebreak" aria-label="802"></span>Ödediğin paradan geri aldığın parayı çıkarırsan onu bulursun.</p>
+<p>Hurdacının ve sigortanın verdiği para da eline geçen paradır. Ama vergi, çalınan aletin zararını gider saymaz, sigortanın parasını gelir sayar. Yeni alet alacaksan satış kârını yenileme fonunda bekletebilirsin. Vergi silinmez, gecikir.</p>
+<h3 id="k10">Bir sonraki bölüm</h3>
+<p>Selim dışarıda kapıyı kilitlerken soruyor: “Hırsız dükkândaki her şeyi götürse elimizde ne kalır?” Arda camdaki yazıyı gösteriyor: Selim Bisiklet. “Adımız kalır. Müşteri bizi bu adla arıyor.”</p>
+<p>Selim yazıya bakıyor: “Peki adımız bilançonun hangi satırında yazıyor? Kaç lira eder?”</p>
+</section>
+</body>
+</html>
