@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="tr" lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<title>Parça 1 / 1 · Kırk yıl, on parmak</title>
+<link rel="stylesheet" type="text/css" href="../styles/kitap.css"/>
+</head>
+<body epub:type="bodymatter">
+<section epub:type="chapter" class="parca-metni">
+<header class="bolum" id="bolum"><p class="kicker"><span class="sb" id="s1001-101" epub:type="pagebreak" role="doc-pagebreak" aria-label="1"></span>Herkese eğitimler · İkna Sanatı</p><h1>Bölüm 1 · Haklıydın, neden olmadı?</h1></header>
+<h2 class="parca" id="parca">Parça 1 / 1 · Kırk yıl, on parmak</h2>
+<figure class="sekil cizim"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Taş bir duvarın içinde kapalı, eski bir tahta kapı. Üstünde demir şeritler ve paslı menteşeler var, başka hiçbir şey yok. Eşiğinde otlar bitmiş, önünde bir fener yanıyor." viewBox="0 0 360 336">
+<rect class="f-panel" x="0" y="0" width="360" height="336" rx="14"/>
+<path class="s-cizgi" fill="none" stroke-width="2" d="M62 0v38M128 0v38M194 0v38M260 0v38M326 0v38M0 38H360M30 38v38M96 38v38M162 38v38M228 38v38M294 38v38M0 76H360M62 76v38M128 76v38M194 76v38M260 76v38M326 76v38M0 114H360M30 114v38M96 114v38M162 114v38M228 114v38M294 114v38M0 152H360M62 152v38M128 152v38M194 152v38M260 152v38M326 152v38M0 190H360M30 190v38M96 190v38M162 190v38M228 190v38M294 190v38M0 228H360M62 228v38M128 228v38M194 228v38M260 228v38M326 228v38M0 266H360M30 266v38M96 266v38M162 266v38M228 266v38M294 266v38"/>
+<path class="f-cizgi" d="M82 304V142A98 98 0 0 1 278 142V304Z"/>
+<path class="s-panel" fill="none" stroke-width="2.5" d="M257.0 142.0L278.0 142.0M252.4 115.7L272.1 108.5M239.0 92.5L255.1 79.0M218.5 75.3L229.0 57.1M193.4 66.2L197.0 45.5M166.6 66.2L163.0 45.5M141.5 75.3L131.0 57.1M121.0 92.5L104.9 79.0M107.6 115.7L87.9 108.5M103.0 142.0L82.0 142.0M82 182h21M257 182h21M82 222h21M257 222h21M82 262h21M257 262h21"/>
+<path class="f-panel" d="M103 304V142A77 77 0 0 1 257 142V304Z"/><path class="f-turuncu" opacity="0.55" d="M103 304V142A77 77 0 0 1 257 142V304Z"/>
+<path class="s-metin" fill="none" stroke-width="2" opacity=".38" d="M134 82.3V304M165 68.5V304M196 68.7V304M227 83.0V304"/>
+<path class="f-metin" opacity=".82" d="M103 145H222q6 0 9-6q4 7 13 13q-9 6-13 13q-3-6-9-6H103Z"/>
+<circle class="f-altin" cx="116" cy="152" r="3.2"/><circle class="f-altin" cx="149" cy="152" r="3.2"/><circle class="f-altin" cx="180" cy="152" r="3.2"/><circle class="f-altin" cx="211" cy="152" r="3.2"/>
+<rect class="f-kirmizi" opacity=".75" x="97" y="140" width="12" height="24" rx="4"/>
+<path class="f-metin" opacity=".82" d="M103 239H222q6 0 9-6q4 7 13 13q-9 6-13 13q-3-6-9-6H103Z"/>
+<circle class="f-altin" cx="116" cy="246" r="3.2"/><circle class="f-altin" cx="149" cy="246" r="3.2"/><circle class="f-altin" cx="180" cy="246" r="3.2"/><circle class="f-altin" cx="211" cy="246" r="3.2"/>
+<rect class="f-kirmizi" opacity=".75" x="97" y="234" width="12" height="24" rx="4"/>
+<rect class="f-soluk" opacity=".45" x="74" y="300" width="212" height="12" rx="4"/>
+<path class="f-cizgi" d="M0 310H360V322a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14Z"/>
+<path class="s-yesil" fill="none" stroke-width="3.2" stroke-linecap="round" d="M92 312q-2.4 -27.6 -12 -46M100 312q-1.2 -38.4 -6 -64M108 312q1.6 -24.0 8 -40M117 312q1.0 -43.2 5 -72M126 312q2.8 -22.8 14 -38M136 312q-1.6 -18.0 -8 -30M214 312q1.6 -16.8 8 -28M224 312q-2.0 -26.4 -10 -44M234 312q-0.8 -39.6 -4 -66M243 312q2.0 -28.8 10 -48M252 312q1.2 -45.6 6 -76M262 312q2.8 -25.2 14 -42"/>
+<path class="s-yesil" fill="none" stroke-width="3" stroke-linecap="round" d="M70 312C58 270 84 238 74 196S92 128 88 100S112 52 138 40"/>
+<ellipse class="f-yesil" cx="64" cy="282" rx="10" ry="6" transform="rotate(-30 64 282)"/>
+<ellipse class="f-yesil" cx="79" cy="258" rx="10" ry="6" transform="rotate(35 79 258)"/>
+<ellipse class="f-yesil" cx="80" cy="226" rx="10" ry="6" transform="rotate(20 80 226)"/>
+<ellipse class="f-yesil" cx="68" cy="204" rx="10" ry="6" transform="rotate(-40 68 204)"/>
+<ellipse class="f-yesil" cx="76" cy="170" rx="10" ry="6" transform="rotate(-35 76 170)"/>
+<ellipse class="f-yesil" cx="94" cy="150" rx="10" ry="6" transform="rotate(30 94 150)"/>
+<ellipse class="f-yesil" cx="82" cy="122" rx="10" ry="6" transform="rotate(-40 82 122)"/>
+<ellipse class="f-yesil" cx="96" cy="98" rx="10" ry="6" transform="rotate(25 96 98)"/>
+<ellipse class="f-yesil" cx="92" cy="76" rx="10" ry="6" transform="rotate(-45 92 76)"/>
+<ellipse class="f-yesil" cx="114" cy="66" rx="10" ry="6" transform="rotate(30 114 66)"/>
+<ellipse class="f-yesil" cx="118" cy="46" rx="10" ry="6" transform="rotate(-30 118 46)"/>
+<ellipse class="f-yesil" cx="140" cy="48" rx="10" ry="6" transform="rotate(20 140 48)"/>
+<circle class="f-parla" opacity=".14" cx="318" cy="272" r="62"/><circle class="f-parla" opacity=".22" cx="318" cy="272" r="38"/>
+<path class="s-metin" fill="none" stroke-width="2.6" d="M308 244a10 11 0 0 1 20 0"/>
+<path class="f-metin" d="M303 254l8-11h14l8 11Z"/><rect class="f-metin" x="302" y="302" width="32" height="8" rx="2"/>
+<rect class="f-zemin" x="305" y="254" width="26" height="48"/><path class="f-parla" d="M318 262c9 13 9 18 9 23a9 9 0 0 1-18 0c0-5 0-10 9-23Z"/>
+<path class="s-metin" fill="none" stroke-width="2.6" d="M305 254v48M331 254v48"/>
+</svg><figcaption>William Holman Hunt’ın “Dünyanın Işığı” tablosundaki kapıdan esinlenerek çizildi.</figcaption></figure>
+<p>Yaklaşık 170 yıl önce bir ressam böyle bir kapı çizdi. Kapıda bir eksik var.</p>
+<p class="soru"><em><span class="sb" id="s1002-99" epub:type="pagebreak" role="doc-pagebreak" aria-label="2"></span>Eksik olan ne?</em></p>
+<div class="cevap"><p><strong>Kolu yok.</strong> Açmak istesen tutacak yer bulamazsın.</p></div>
+<p>Sence ressam kolu unuttu mu, yoksa bilerek mi böyle çizdi? Tahminini aklında tut, kapıya döneceğiz.</p>
+<p>Önce başka bir soru: Haklıyken neden “hayır” duyarız? Sen de bir türlü alamadığın bir “evet” seç. Belki babandan, belki müdüründen, belki bir müşteriden.</p>
+<p>Bu bölüm tek parça, yaklaşık on beş dakika sürer. Bitince o “evet” için ilk adımını yazacaksın. Kitap bitince yolun tamamını bileceksin.</p>
+<h3 id="k1">Çividen inmeyen siperlik</h3>
+<p>Mahir Usta kırk yıldır tahta kapı yapıyor. Her kesimden önce eğilir, kalem çizgisinin üstündeki tahta tozunu üfler, bir gözünü kapatıp çizgiye bakar. Sonra testereyi çalıştırır.</p>
+<p>Testerenin bir de siperliği var. Siperlik, parmak bıçağa değmesin diye takılan demir bir kapaktır. Mahir Usta onu takmıyor, duvardaki çiviye asıyor.</p>
+<p>Oğlu Harun da aynı atölyede çalışıyor, kapıları zımparalıyor. Testereye babasından başkası geçmiyor. Bir sabah Harun babasının karşısına beş sebeple çıktı:</p>
+<ol class="liste"><li>“Bir anlık dalgınlık yeter.”</li><li>“Komşu usta iki parmağını böyle kaybetti.”</li><li>“Hastane buraya yarım saat.”</li><li>“Kontrole gelirlerse ceza yazarlar.”</li><li>“Sana bir şey olursa biz ne yaparız?”</li></ol>
+<p class="soru"><em><span class="sb" id="s1003-96" epub:type="pagebreak" role="doc-pagebreak" aria-label="3"></span>Bu beş sebepten hangisi yanlış?</em></p>
+<div class="cevap"><p><strong>Hiçbiri.</strong> Beşi de doğru. Harun haklı.</p></div>
+<p>Mahir Usta beşini de dinledi. “Kırk yıldır on parmağım yerinde” dedi ve testereyi çalıştırdı. O gece Harun yatağında döndü durdu. Yan odada babası horluyordu.</p>
+<p>Ertesi gün Harun gazeteden bir kaza haberi kesip duvara astı. Mahir Usta haberin üstüne önlüğünü astı.</p>
+<p>Üçüncü gün Harun bağırdı: “Bunu takmak zorundasın!” Babası “Benim testereme karışma!” dedi ve sırtını döndü.</p>
+<p class="soru"><em>Beş doğru sebep bir adamı neden kıpırdatmıyor? İlk tahminini bir köşeye yaz.</em></p>
+<h3 id="k2">Daha yüksek sesle söylese?</h3>
+<p>Karşımızdaki bizi dinlemeyince çoğumuz aynı sözü daha sert söyleriz. Harun’un üçüncü günkü sözü de emir olmuştu.</p>
+<p>Araştırmacılar, emretmenin işe yarayıp yaramadığını tuhaf bir yerde ölçtü: bir üniversitenin tuvaletlerinde. Duvarlara iki ayrı yazı astılar.</p>
+<ol class="secenek"><li><b>A)</b> <span>“Lütfen bu duvarlara yazmayın.”</span></li><li><b>B)</b> <span>“Bu duvarlara hiçbir şart altında yazmayın!”</span></li></ol>
+<p class="soru"><em>Hangi yazının üstü daha çok karalandı?</em></p>
+<div class="cevap"><p><strong>B yazısının.</strong> Emir veren yazı daha çok karalandı. Altında önemli birinin adı da varsa karalama iyice arttı (Pennebaker ve Sanders, 1976).</p></div>
+<p><span class="sb" id="s1004-68" epub:type="pagebreak" role="doc-pagebreak" aria-label="4"></span>Bu eski ve küçük bir deney. Ama 2025’te 35 araştırma bir araya getirildi ve benzer bir sonuç çıktı. “Zorundasın” diyen sağlık mesajları insanları kızdırıyordu. İnsanlar mesaja karşı sebep arıyor ve biraz daha az “evet” diyordu (Ma ve arkadaşları, 2025).</p>
+<p>İnsan, seçme hakkının elinden alındığını sezince onu geri almak ister. Buna <strong>tepkisellik</strong> denir. Günlük dilde “inadı tuttu” deriz. Harun’un sesi yükseldikçe babasının sırtı bu yüzden dönüyordu.</p>
+<p>Bu, üçüncü günü açıklıyor. Peki ya ilk iki gün? O günlerde bağıran yoktu, cevap yine “hayır” oldu.</p>
+<h3 id="k3">Dördüncü gün</h3>
+<p>Dördüncü gün Harun’un söyleyecek sebebi kalmadı. Siperliği <span class="gloss">(koruyucu kapağı)</span> çividen aldı ve babasına ilk kez bir şey sordu: “Baba, bunu takınca ne oluyor?”</p>
+<p>Mahir Usta bir an durdu. Üç gündür ona ne yapacağı söyleniyordu, bu kez bir şey soruluyordu. “Gel, göstereyim” dedi. Siperliği taktı, testereyi açmadan tahtayı yanaştırdı, eğilip bir gözünü kapattı.</p>
+<span class="sb" id="s1005-90" epub:type="pagebreak" role="doc-pagebreak" aria-label="5"></span><figure class="sekil cizim dar"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mahir Usta’nın gözünden testere. Tahta yandaki sabit çubuğa yaslı, eller bıçaktan uzakta. Tahtanın üstündeki kalem çizgisi bıçağa doğru gidiyor, siperliğin altına girince görünmez oluyor." viewBox="0 0 360 420">
+<rect class="f-panel s-cizgi" stroke-width="2" x="1" y="1" width="358" height="418" rx="14" />
+<rect class="f-cizgi" x="170" y="60" width="20" height="150" rx="10" />
+<rect class="f-cizgi" x="277" y="1" width="26" height="418" /><path class="s-soluk" fill="none" stroke-width="2" opacity=".45" d="M277 1V419M303 1V419" />
+<path class="f-panel" d="M84 146H276V330H84Z" /><path class="f-turuncu" opacity="0.5" d="M84 146H276V330H84Z" />
+<path class="s-turuncu" fill="none" stroke-width="2" opacity=".55" d="M110 146V330M136 146q6 90-2 184M226 146q-6 80 2 184M250 146V330" />
+<path class="s-turuncu" fill="none" stroke-width="2.5" d="M84 146H276V330H84Z" />
+<rect class="f-soluk" x="176.5" y="72" width="7" height="126" rx="3" />
+<path class="s-metin" fill="none" stroke-width="4" stroke-linecap="round" d="M180 328V200" />
+<rect class="f-soluk" x="132" y="48" width="96" height="176" rx="26" />
+<g class="f-cizgi"><circle cx="150" cy="70" r="4" /><circle cx="210" cy="70" r="4" /><circle cx="150" cy="202" r="4" /><circle cx="210" cy="202" r="4" /></g>
+<text class="f-zemin yb" x="180" y="160" font-size="62.76" text-anchor="middle">?</text>
+<path class="s-yesil" fill="none" stroke-width="54" stroke-linecap="butt" d="M-30 333L31 305.5" />
+<g transform="translate(66 292) rotate(66) scale(.88) translate(-122 -318)"><path class="f-zemin" d="M92 366V318Q92 304 97 300V274a6.5 6.5 0 0 1 13 0V268a6.5 6.5 0 0 1 13 0V272a6.5 6.5 0 0 1 13 0V282a6 6 0 0 1 12 0V312L156 300a7 7 0 0 1 11 8L148 340V366Z" /><path class="f-turuncu" opacity=".24" d="M92 366V318Q92 304 97 300V274a6.5 6.5 0 0 1 13 0V268a6.5 6.5 0 0 1 13 0V272a6.5 6.5 0 0 1 13 0V282a6 6 0 0 1 12 0V312L156 300a7 7 0 0 1 11 8L148 340V366Z" /><path class="s-metin" fill="none" stroke-width="2.4" stroke-linejoin="round" opacity=".7" d="M92 366V318Q92 304 97 300V274a6.5 6.5 0 0 1 13 0V268a6.5 6.5 0 0 1 13 0V272a6.5 6.5 0 0 1 13 0V282a6 6 0 0 1 12 0V312L156 300a7 7 0 0 1 11 8L148 340V366Z" /><path class="s-metin" fill="none" stroke-width="2.2" opacity=".5" d="M110 276V304M123 274V304M136 280V306" /></g>
+<path class="s-soluk" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M232 339L250 398" /><path class="s-soluk" fill="none" stroke-width="9" stroke-linecap="round" d="M223 333L238 331M224 332L221 320" />
+<path class="s-yesil" fill="none" stroke-width="44" stroke-linecap="butt" d="M251 398L264 441" />
+<g transform="translate(247 384) rotate(-20)"><rect class="f-zemin" x="-20" y="-19" width="42" height="40" rx="13" /><rect class="f-turuncu" opacity=".24" x="-20" y="-19" width="42" height="40" rx="13" /><rect class="s-metin" fill="none" stroke-width="2.2" opacity=".7" x="-20" y="-19" width="42" height="40" rx="13" /><path class="s-metin" fill="none" stroke-width="2" opacity=".5" d="M-20 -8H4M-20 1H6M-20 10H4" /></g>
+</svg></figure>
+<p class="soru"><em>Mahir Usta’nın gözüyle bak. Derdi ne?</em></p>
+<div class="cevap"><p><strong>Çizgi kayboluyor.</strong> “Görmediğim çizgiyi bıçağa denk getiremem” dedi. “Bıçak bir kıl kaçsa kapı eğri olur. Kırk yılda bir tek eğri kapı teslim etmedim.”</p><p>Tahminin “inat” ya da “alışkanlık” mıydı? Harun da üç gün öyle sandı. Oysa ipucu en başta duruyordu: Usta her kesimden önce eğilip çizgisini üflüyordu.</p></div>
+<p class="soru"><em><span class="sb" id="s1006-68" epub:type="pagebreak" role="doc-pagebreak" aria-label="6"></span>Derdi artık biliyorsun. Harun’un yerinde olsan ne yapardın?</em></p>
+<div class="cevap"><p><strong>Arkası görünen bir siperlik bulurdun.</strong> Başka bir yol da olurdu, yeter ki çizgi görünsün. Üç gündür bulunamayan çözüm birkaç saniyede geldi, çünkü artık derdi biliyorsun.</p></div>
+<p>Harun da aynısını düşündü. Ama bu kez parmaktan hiç söz etmedi: “Baba, bunun saydamı var. Tozu da hortumla çekiyor, çizgi hep görünür.” Mahir Usta “Öylesi varsa getir bakalım” dedi.</p>
+<p>Saydam siperlik <span class="gloss">(koruyucu kapak)</span> iki gün sonra geldi. O iki gün Harun, babası testereyi açmasın diye parçaları elle kesti. Avuçları su topladı.</p>
+<p>Mahir Usta testerenin fişini çekti, yeni siperliği oturttu, vidaları kendi eliyle sıktı. Sonra fişi takıp bir parça kesti. Yeni çizgisine eğildi, her zamanki gibi üfledi. Ama üflenecek toz yoktu.</p>
+<p>Çizgi eskisinden de iyi görünüyordu. Mahir Usta duvardaki boş çiviyi söktü.</p>
+<span class="sb" id="s1007-96" epub:type="pagebreak" role="doc-pagebreak" aria-label="7"></span><figure class="sekil cizim dar"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aynı bakış, bu kez saydam siperlikle. Kalem çizgisi siperliğin altından da görünüyor ve bıçağa kadar uzanıyor. Siperliğin arkasından ince bir hortum çıkıyor." viewBox="0 0 360 420">
+<rect class="f-panel s-cizgi" stroke-width="2" x="1" y="1" width="358" height="418" rx="14"/>
+<rect class="f-cizgi" x="170" y="60" width="20" height="150" rx="10"/>
+<rect class="f-cizgi" x="277" y="1" width="26" height="418"/><path class="s-soluk" fill="none" stroke-width="2" opacity=".45" d="M277 1V419M303 1V419"/>
+<path class="f-panel" d="M84 146H276V330H84Z"/><path class="f-turuncu" opacity="0.5" d="M84 146H276V330H84Z"/>
+<path class="s-turuncu" fill="none" stroke-width="2" opacity=".55" d="M110 146V330M136 146q6 90-2 184M226 146q-6 80 2 184M250 146V330"/>
+<path class="s-turuncu" fill="none" stroke-width="2.5" d="M84 146H276V330H84Z"/>
+<rect class="f-soluk" x="176.5" y="72" width="7" height="126" rx="3"/>
+<path class="s-metin" fill="none" stroke-width="4" stroke-linecap="round" d="M180 328V200"/>
+<path class="s-soluk" fill="none" stroke-width="22" stroke-linecap="butt" d="M180 56V44Q180 22 206 18T262 1"/>
+<path class="s-panel" fill="none" stroke-width="2.4" opacity=".8" d="M169 40l22 3M172 30l19 9M182 21l12 15M196 14l7 18M211 9l5 19M226 5l5 19M241 1l6 19"/>
+<rect class="f-mavi" opacity=".16" x="132" y="48" width="96" height="176" rx="26"/><rect class="s-mavi" fill="none" stroke-width="3.5" x="132" y="48" width="96" height="176" rx="26"/>
+<path class="s-zemin" fill="none" stroke-width="5" stroke-linecap="round" opacity=".8" d="M146 84V72q2-10 12-12"/>
+<circle class="s-parla" fill="none" stroke-width="5" cx="180" cy="198" r="16"/>
+<path class="s-yesil" fill="none" stroke-width="54" stroke-linecap="butt" d="M-30 333L31 305.5"/>
+<g transform="translate(66 292) rotate(66) scale(.88) translate(-122 -318)"><path class="f-zemin" d="M92 366V318Q92 304 97 300V274a6.5 6.5 0 0 1 13 0V268a6.5 6.5 0 0 1 13 0V272a6.5 6.5 0 0 1 13 0V282a6 6 0 0 1 12 0V312L156 300a7 7 0 0 1 11 8L148 340V366Z"/><path class="f-turuncu" opacity=".24" d="M92 366V318Q92 304 97 300V274a6.5 6.5 0 0 1 13 0V268a6.5 6.5 0 0 1 13 0V272a6.5 6.5 0 0 1 13 0V282a6 6 0 0 1 12 0V312L156 300a7 7 0 0 1 11 8L148 340V366Z"/><path class="s-metin" fill="none" stroke-width="2.4" stroke-linejoin="round" opacity=".7" d="M92 366V318Q92 304 97 300V274a6.5 6.5 0 0 1 13 0V268a6.5 6.5 0 0 1 13 0V272a6.5 6.5 0 0 1 13 0V282a6 6 0 0 1 12 0V312L156 300a7 7 0 0 1 11 8L148 340V366Z"/><path class="s-metin" fill="none" stroke-width="2.2" opacity=".5" d="M110 276V304M123 274V304M136 280V306"/></g>
+<path class="s-soluk" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M232 339L250 398"/><path class="s-soluk" fill="none" stroke-width="9" stroke-linecap="round" d="M223 333L238 331M224 332L221 320"/>
+<path class="s-yesil" fill="none" stroke-width="44" stroke-linecap="butt" d="M251 398L264 441"/>
+<g transform="translate(247 384) rotate(-20)"><rect class="f-zemin" x="-20" y="-19" width="42" height="40" rx="13"/><rect class="f-turuncu" opacity=".24" x="-20" y="-19" width="42" height="40" rx="13"/><rect class="s-metin" fill="none" stroke-width="2.2" opacity=".7" x="-20" y="-19" width="42" height="40" rx="13"/><path class="s-metin" fill="none" stroke-width="2" opacity=".5" d="M-20 -8H4M-20 1H6M-20 10H4"/></g>
+</svg></figure>
+<p class="soru"><em>Mahir Usta önce “hayır” dedi, sonra “evet” dedi. İkisinin de sebebi aynıydı. Neydi?</em></p>
+<div class="cevap"><p><strong>Çizgisi.</strong> Eski siperlik çizgiyi saklıyordu, yenisi gösteriyor. Parmakları da korunmuş oldu.</p></div>
+<p>Mahir Usta ile Harun uydurma kişiler. Dert ise gerçek. ABD’de testere kullanan 200 gönüllüye siperliği <span class="gloss">(koruyucu kapağı)</span> neden çıkardıkları soruldu. Sebepler tek tek okundu, 88 kişi şuna da “evet” dedi: “Keserken tahtayı görmemi engelliyor” (EurekaFacts, 2016).</p>
+<h3 id="k4"><span class="sb" id="s1008-98" epub:type="pagebreak" role="doc-pagebreak" aria-label="8"></span>Bu sebep kimin?</h3>
+<p>Altı sebep duyduk. Beşini Harun söyledi, altıncısını babası: “Çizgiyi göremezsem kapı eğri olur.”</p>
+<p>“Ama parmak onun parmağı, öyleyse sebep de onun” diyebilirsin. Parmak onun, bu doğru. Bir sebebin sahibini bulmak için ise başka bir şey sorulur: Harun söylemeden önce bu sebep kimin uykusunu kaçırıyordu?</p>
+<p class="soru"><em>Altı sebebi tek tek düşün. Kaçı Harun’un, kaçı babasının uykusunu kaçırıyordu?</em></p>
+<div class="cevap"><p><strong>Beşi Harun’un, biri babasının.</strong> Mahir Usta on parmağıyla rahat uyuyordu. Kazasız geçen kırk yıl, tehlikeyi ona küçük gösteriyor. Onun uykusunu eğri bir kapı kaçırıyor.</p></div>
+<p>Harun’un beş sebebi de doğruydu. Ama beşi de Harun’undu.</p>
+<h3 id="k5">Ressam kolu unuttu mu?</h3>
+<p>Baştaki kapıya dönelim. Onu William Holman Hunt çizdi. Tablo 1854’te sergilenince bir dergi de aynı eksiği gördü: Kapının ne anahtar deliği ne mandalı görünüyordu.</p>
+<p>Elli yıl kadar sonra Hunt aynı tabloyu çok daha büyük boyda yeniden yaptı. Kapı yine kolsuzdu. Unutan biri, bu kez düzeltirdi.</p>
+<p>Demek kolu bilerek çizmedi. Öyleyse bu kapı nasıl açılır?</p>
+<p class="soru"><em>Bir ipucu ister misin?</em></p>
+<div class="cevap"><p>Yeni siperliği kimin eli vidaladı, onu hatırla.</p></div>
+<p class="soru"><em><span class="sb" id="s1009-90" epub:type="pagebreak" role="doc-pagebreak" aria-label="9"></span>Kol nerede?</em></p>
+<div class="cevap"><div class="doruk kisa"><p>Kol içeride.</p></div><figure class="sekil cizim"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aynı kapı bu kez yandan görünüyor. Solda, dışarıda Harun kapıyı çalıyor. Sağda, içeride Mahir Usta duruyor. Altın renkli kol onun elinde." viewBox="0 0 360 290">
+<rect class="f-panel" x="0" y="0" width="360" height="290" rx="14"/>
+<path class="f-mavi" opacity=".13" d="M14 0H172V262H0V14A14 14 0 0 1 14 0Z"/>
+<path class="f-parla" opacity=".2" d="M188 0H346A14 14 0 0 1 360 14V262H188Z"/>
+<path class="f-cizgi" d="M0 262H360V276a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14Z"/>
+<rect class="f-cizgi" x="162" y="0" width="36" height="46"/>
+<path class="f-soluk" opacity=".5" d="M162 46h36v6h-36Z"/>
+<path class="f-panel" d="M171 52h18v210h-18Z"/><path class="f-turuncu" opacity="0.7" d="M171 52h18v210h-18Z"/>
+<path class="s-metin" fill="none" stroke-width="2" opacity=".5" d="M171 52v210M189 52v210"/>
+<path class="s-baslik" fill="none" stroke-width="17" stroke-linecap="round" d="M80 200L74 252M98 200L106 252"/>
+<path class="f-metin" d="M58 262q0-10 12-10h12v10ZM98 252h12q12 0 12 10H98Z"/>
+<path class="f-mavi" d="M66 144q0-20 22-20q24 0 24 20l2 64H64Z"/>
+<path class="s-mavi" fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" d="M102 140L132 160L148 134"/>
+<circle class="f-zemin" cx="155" cy="124" r="10"/><circle class="f-turuncu" opacity=".5" cx="155" cy="124" r="10"/>
+<circle class="f-zemin" cx="90" cy="98" r="20"/><circle class="f-turuncu" opacity=".5" cx="90" cy="98" r="20"/>
+<path class="f-karbon" d="M69 98q-3-26 22-26q22 0 20 20q-10-7-22-6q-12 1-14 14Z"/><circle class="f-metin" cx="101" cy="99" r="2.4"/><path class="s-metin" fill="none" stroke-width="2.2" stroke-linecap="round" d="M97 109q5 2 8-1"/>
+<path class="s-soluk" fill="none" stroke-width="2.6" stroke-linecap="round" d="M150 104l-5-9M160 100l1-11M140 112l-9-5"/>
+<path class="s-soluk" fill="none" stroke-width="18" stroke-linecap="round" d="M268 204L264 252M288 204L294 252"/>
+<path class="f-metin" d="M248 262q0-10 12-10h13v10ZM286 252h12q12 0 12 10h-24Z"/>
+<path class="f-yesil" d="M252 146q0-22 26-22q28 0 28 24l2 62h-58Z"/>
+<path class="f-turuncu" d="M258 160h34v56h-36Z"/><path class="s-turuncu" fill="none" stroke-width="4" d="M262 162l6-36M288 162l-2-36"/>
+<path class="s-yesil" fill="none" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" d="M266 142L246 172L226 164"/>
+<rect class="f-parla" x="189" y="140" width="8" height="38" rx="3"/><rect class="f-parla" x="194" y="152" width="40" height="13" rx="6.5"/>
+<circle class="f-zemin" cx="222" cy="160" r="10"/><circle class="f-turuncu" opacity=".5" cx="222" cy="160" r="10"/>
+<circle class="f-zemin" cx="276" cy="98" r="21"/><circle class="f-turuncu" opacity=".5" cx="276" cy="98" r="21"/>
+<path class="f-soluk" d="M258 104q2 24 20 24q18 0 20-22q-6 6-12 4q-10-6-28-6Z"/><path class="f-cizgi" d="M254 92q0-24 24-24q22 0 22 24Z"/><path class="s-soluk" fill="none" stroke-width="3" d="M250 92h46"/>
+<circle class="f-metin" cx="266" cy="99" r="2.4"/>
+<text class="f-soluk" x="20" y="30" font-size="16">dışarısı</text><text class="f-soluk" x="340" y="30" font-size="16" text-anchor="end">içerisi</text>
+</svg></figure></div>
+<p>Harun o kapıyı üç gün itti. Haklıydı, kapı yine de açılmadı. Dördüncü gün çaldı ve kolu babası çevirdi.</p>
+<p>Hunt kapının ne olduğunu 1905’te çıkan anılarında yazdı: “Kapalı kapı, inatla kapanmış zihindi.” Bu dinî bir tabloydu, kapıyı çalan da Hz. İsa’ydı. Biz tablodan sadece kapıyı alıyoruz.</p>
+<p>Hunt kapının ardında inat gördü. Harun da orada inat var sanmıştı. Oysa Mahir Usta’nın kapısını ilk günden beri bir çizgi kapalı tutuyordu.</p>
+<h3 id="k6"><span class="sb" id="s1010-98" epub:type="pagebreak" role="doc-pagebreak" aria-label="10"></span>Sen de bir kapısın</h3>
+<p>Şimdi yer değiştirelim. Bu kez kapının arkasında sen varsın. Son günlerde birine “hayır” dediğin bir anı bul.</p>
+<p class="soru"><em>İnadından mı “hayır” dedin, yoksa söylemediğin bir sebebin mi vardı?</em></p>
+<div class="cevap"><p><strong>Büyük ihtimalle bir sebebin vardı.</strong> Belki karşındaki onu hiç sormadı. Başkası “hayır” deyince kolayca “inatçı” deriz. Kendi “hayır” sözümüzün sebebini ise biliriz.</p></div>
+<h3 id="k7">Kapıyı nasıl çalacaksın?</h3>
+<p>Belki sen de “Haklıyım ama konuşmayı beceremiyorum” diyorsun. Harun konuşmayı biliyordu, sadece sormamıştı. Şimdi sıra senin kapında. Önce ne istediğin belli olsun.</p>
+<p class="soru"><em>Hangisi daha iyi bir hedef?</em></p>
+<ol class="secenek"><li><b>A)</b> <span>“Babam sağlığına dikkat etsin.”</span></li><li><b>B)</b> <span>“Babam bu ay bitmeden göz doktoruna gitsin.”</span></li></ol>
+<div class="cevap"><p><strong>B.</strong> Çünkü olup olmadığını gözünle görürsün. Alması zor olan “evet” sözüne bu kitapta <strong>zor evet</strong> diyeceğiz. İyi bir zor evet üç şeyi söyler: kim, neyi, ne zamana kadar.</p></div>
+<p>Şimdi kapının önündesin. İtmek yerine üç adım at:</p>
+<ol class="liste"><li>Söyleyeceğin sebebi önce içinden söyle.</li><li>Kendine sor: “Ben söylemeden önce bu kimin uykusunu kaçırıyordu?”</li><li><span class="sb" id="s1011-108" epub:type="pagebreak" role="doc-pagebreak" aria-label="11"></span>Cevap “onun” ise söyle. Cevap “benim” ise önce onun derdini sor, kendi sebebini sonra söyle.</li></ol>
+<p>Ortada bir tehlike varsa onu bekletme, baştan söyle.</p>
+<p>Derdi şu iki sorudan biriyle sor. O işi daha önce denediyse: “Bunu yapınca ne oluyor?” Hiç denemediyse: “Bunun nesi sana zor geliyor?”</p>
+<p class="soru"><em>Baban göz doktoruna hiç gitmedi. Ona ne sorardın?</em></p>
+<div class="cevap"><p>Şuna benzer bir şey: <strong>“Baba, doktora gitmenin nesi sana zor geliyor?”</strong> Müşterin “Bir düşüneyim” derse soru şöyle olur: “Aklınıza takılan ne?”</p></div>
+<p>Babanın cevabı senin teklifini değiştirir:</p>
+<table class="tablo"><thead><tr><th>Onun derdi</th><th>Senin teklifin</th></tr></thead><tbody><tr><td>Beklemekten bunalıyor.</td><td>Sabahın ilk randevusunu alırsın.</td></tr><tr><td>Kötü bir haberden korkuyor.</td><td>Yanında sen gidersin.</td></tr><tr><td>Gözlük takmak istemiyor.</td><td>Önce birlikte çerçeve denersiniz.</td></tr></tbody></table>
+<p>Bazen de sorunca karşındakinin haklı olduğunu görürsün. Harun haklıydı, siperlik takılmalıydı. Babası da haklıydı, siperlik çizgiyi kapatmamalıydı. İş yerleri için 2013’te çıkan yönetmelik <span class="gloss">(resmî kurallar)</span> de ikisini birden istiyor: Koruyucu olacak, ama görülmesi gereken yere engel olmayacak.</p>
+<div class="kutu peki"><p><strong>Peki ama… “Yok bir şey” deyip geçerse?</strong></p><div class="cevap"><p><strong>Üsteleme.</strong> İnsan derdini bazen ilk soruda söylemez, bazen kendisi de bilmez. Kapanan soruyu yeniden açmanın yolları var, sonraki bölümün işi bu.</p></div></div>
+<h3 id="k8"><span class="sb" id="s1012-82" epub:type="pagebreak" role="doc-pagebreak" aria-label="12"></span>Sihirli bir cümle yok mu?</h3>
+<p>“Bunu söyle, herkes evet desin” diyen listeleri görmüşsündür. İki araştırma ekibi yüzlerce ikna deneyini topladı.</p>
+<ul class="liste"><li>Birinci ekip <strong>cümleye</strong> baktı: Aynı teklif başka türlü söylenince ne değişiyor?</li><li>İkinci ekip <strong>dinleyene</strong> baktı: Teklif, dinleyenin isteğine göre kurulunca ne değişiyor?</li></ul>
+<p class="soru"><em>Hangisi insanları daha çok ikna ediyordu?</em></p>
+<div class="cevap"><p><strong>Dinleyenin isteğine göre kurmak.</strong> Etkisi, cümleyi değiştirmenin kabaca iki katıydı (O’Keefe ve Hoeken, 2021 · Joyal-Desmarais ve arkadaşları, 2022).</p><p>İki etki de büyük değildi, bazen ters de tepti. İki ekip aynı deneylere de bakmadı.</p><p>Yani elimizde kesin bir yarış sonucu yok, ama bir yön var: Sihirli cümle aramadan önce karşındakinin ne istediğini ara.</p></div>
+<h3 id="k9">Bu kandırmak olmaz mı?</h3>
+<p>Birinin derdini öğrenip ona göre konuşmak, kandırmak gibi gelebilir. Farkı kapıda gör. Kapalı bir kapı üç yolla açılır:</p>
+<table class="tablo"><thead><tr><th><span class="sb" id="s1013-119" epub:type="pagebreak" role="doc-pagebreak" aria-label="13"></span>Yol</th><th>Kapı nasıl açılır?</th></tr></thead><tbody><tr><td><strong>Zorlama</strong></td><td>Sen kırarsın ya da korkutup açtırırsın.</td></tr><tr><td><strong>Kandırma</strong></td><td>O açar, ama gerçeği bilmez.</td></tr><tr><td><strong>İkna</strong></td><td>O gerçeği bilir ve isteyerek açar.</td></tr></tbody></table>
+<p class="soru"><em>Aşağıdakilerin her biri hangisi: zorlama mı, kandırma mı, ikna mı?</em></p>
+<ol class="secenek"><li><b>A)</b> <span>Çocuğuna “Ödevini bitirmezsen telefonunu alırım” dedin.</span></li><li><b>B)</b> <span>Satıcı, ayakkabının yağmurda su aldığını biliyor. Müşteri sormadı, satıcı da söylemedi. Müşteri ayakkabıyı aldı.</span></li><li><b>C)</b> <span>Satıcı “Bu ayakkabı yağmurda su alır, kuru havada rahattır” dedi. Müşteri yine de aldı.</span></li></ol>
+<div class="cevap"><p><strong>A zorlama, B kandırma, C ikna.</strong> A’daki çocuk ödevi cezadan korktuğu için yapar. B’de kimse yalan söylemedi, ama müşteri gerçeği bilmeden aldı. B ile C’yi ayıran tek şey, söylenen o gerçek.</p></div>
+<p>Demek <strong>ikna</strong>da sen bir şey söyler ya da sorarsın, karşındaki de gerçeği bilerek ve kendi isteğiyle “evet” der. Harun babasından bir şey saklamadı. Parmak tehlikesini ona ilk gün söylemişti.</p>
+<div class="kutu peki"><p><strong>Peki ama… tehlike varken oturup soru mu soracağım?</strong></p><div class="cevap"><p><strong>Hayır.</strong> Çocuk yola koşuyorsa kolundan tutarsın. Testere siperliksiz dönüyorsa önce durdurursun, Harun’un da ilk gün bunu yapması gerekirdi. İş yerinde siperlik <span class="gloss">(koruyucu kapak)</span> kuraldır ve soru sormak bu kuralı kaldırmaz.</p><p>Ama yarın sen orada olmayacaksın, siperliği yine o takacak. İkna, tehlike durunca başlar.</p></div></div>
+<h3 id="k10"><span class="sb" id="s1014-89" epub:type="pagebreak" role="doc-pagebreak" aria-label="14"></span>Derdini bulunca kapı açılır mı?</h3>
+<p>Her zaman açılmaz. Kol onda, yine “hayır” diyebilir. Bazen haklı olan odur, o zaman fikrini değiştiren sen olursun.</p>
+<p>Bazen de aklında başka bir soru kalmıştır. Kapısı çalınan insan içinden birkaç soru geçirir. Bu kitap onları altıya topladı.</p>
+<figure class="sekil cizim dar"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Altı gözlü bir kapı. Her gözünde kapının ardındaki kişinin bir sorusu yazıyor: 1 Kim o? 2 Derdimi biliyor musun? 3 Bana ne? 4 Nereden bileyim? 5 Ya olmazsa? 6 Şimdi ne yapacağım?" viewBox="0 0 360 446">
+<rect class="f-cizgi" x="0" y="0" width="360" height="446" rx="12" />
+<path class="f-panel" d="M14 14H346V446H14Z" /><path class="f-turuncu" opacity="0.55" d="M14 14H346V446H14Z" />
+<rect class="f-zemin s-altin" stroke-width="2.5" x="30" y="30" width="144" height="122" rx="8" />
+<circle class="f-baslik" cx="52" cy="52" r="13" /><text class="f-zemin" x="52" y="57.5" font-size="15" text-anchor="middle">1</text>
+<text class="f-metin yb" x="102" y="100" font-size="20.03" text-anchor="middle">Kim o?</text>
+<rect class="f-zemin s-altin" stroke-width="2.5" x="186" y="30" width="144" height="122" rx="8" />
+<circle class="f-baslik" cx="208" cy="52" r="13" /><text class="f-zemin" x="208" y="57.5" font-size="15" text-anchor="middle">2</text>
+<text class="f-metin yb" x="258" y="88" font-size="20.03" text-anchor="middle">Derdimi</text>
+<text class="f-metin yb" x="258" y="112" font-size="20.03" text-anchor="middle">biliyor</text>
+<text class="f-metin yb" x="258" y="136" font-size="20.03" text-anchor="middle">musun?</text>
+<rect class="f-zemin s-altin" stroke-width="2.5" x="30" y="166" width="144" height="122" rx="8" />
+<circle class="f-baslik" cx="52" cy="188" r="13" /><text class="f-zemin" x="52" y="193.5" font-size="15" text-anchor="middle">3</text>
+<text class="f-metin yb" x="102" y="236" font-size="20.03" text-anchor="middle">Bana ne?</text>
+<rect class="f-zemin s-altin" stroke-width="2.5" x="186" y="166" width="144" height="122" rx="8" />
+<circle class="f-baslik" cx="208" cy="188" r="13" /><text class="f-zemin" x="208" y="193.5" font-size="15" text-anchor="middle">4</text>
+<text class="f-metin yb" x="258" y="228" font-size="20.03" text-anchor="middle">Nereden</text>
+<text class="f-metin yb" x="258" y="252" font-size="20.03" text-anchor="middle">bileyim?</text>
+<rect class="f-zemin s-altin" stroke-width="2.5" x="30" y="302" width="144" height="122" rx="8" />
+<circle class="f-baslik" cx="52" cy="324" r="13" /><text class="f-zemin" x="52" y="329.5" font-size="15" text-anchor="middle">5</text>
+<text class="f-metin yb" x="102" y="372" font-size="20.03" text-anchor="middle">Ya olmazsa?</text>
+<rect class="f-zemin s-altin" stroke-width="2.5" x="186" y="302" width="144" height="122" rx="8" />
+<circle class="f-baslik" cx="208" cy="324" r="13" /><text class="f-zemin" x="208" y="329.5" font-size="15" text-anchor="middle">6</text>
+<text class="f-metin yb" x="258" y="364" font-size="20.03" text-anchor="middle">Şimdi ne</text>
+<text class="f-metin yb" x="258" y="388" font-size="20.03" text-anchor="middle">yapacağım?</text>
+</svg></figure>
+<p class="soru"><em><span class="sb" id="s1015-106" epub:type="pagebreak" role="doc-pagebreak" aria-label="15"></span>Harun’un beş sebebi hangi soruda takıldı?</em></p>
+<div class="cevap"><p><strong>İkincisinde: “Derdimi biliyor musun?”</strong> Mahir Usta kapıdakini tanıyordu, o kendi oğluydu. Derdini ise dördüncü güne kadar soran olmamıştı.</p><p>“Bana ne?” dediysen yakınsın. Ama birinin derdini bilmeden, teklifin ona ne kazandıracağını da söyleyemezsin.</p></div>
+<p>İnsan bunları bir liste gibi sırayla sormaz, bazısını hiç sormaz. Ama cevapsız kalan tek bir soru bile kapıyı kapalı tutabilir.</p>
+<div class="kutu resim"><p><strong>Büyük resim.</strong> Kitap bu altı soruyu tek tek cevaplıyor. Sonra seni kandırmak isteyenlere karşı kapını korumayı ve en zor kapıları çalmayı öğreneceksin.</p><p>Pazarlık ise bu kitapta yok. Pazarlıkta iki taraf da bir şey verir ve bir şey alır, onun ayrı bir kitabı var.</p></div>
+<h3 id="k11">Kendin dene</h3>
+<p><strong>1.</strong> Kardeşin ders çalışsın istiyorsun. Ona üç sebep söyledin: “Kötü not alırsan üzülürüm.” “Babam kızar.” “Okumak önemlidir.” Sen söylemeden önce bu sebepler kimin uykusunu kaçırıyordu?</p>
+<div class="cevap"><p><strong>Senin ve babanın.</strong> Üzülen sensin, kızan baban, okumayı önemli bulan yine sen. “Babam kızar” deyince kardeşin korkabilir, ama o korkuyu ona sen verdin. Onun kendi derdini henüz sormadın. Takıldıysan “Bu sebep kimin?” başlığına dön.</p></div>
+<p><strong><span class="sb" id="s1016-99" epub:type="pagebreak" role="doc-pagebreak" aria-label="16"></span>2. İş başı.</strong> Bir iş yerine yeni bir bilgisayar programı geldi. Çalışanlar onu bir kez açıp bıraktı. Müdür her toplantıda aynı şeyi söylüyor: “Bu program şirkete para kazandırıyor. Kullanmak zorundasınız.”</p>
+<p>Müdür sana danıştı. Söylediği iki cümlede birer yanlış var. Onları bul ve müdüre ne yapacağını söyle.</p>
+<div class="cevap"><p><strong>Birinci cümle: Sebep müdürün.</strong> Şirketin kazancı çalışanların uykusunu kaçırmıyor, müdürün uykusunu kaçırıyor. <strong>İkinci cümle: Emir.</strong> “Zorundasınız” sözü tepkiselliği <span class="gloss">(itilince karşı çıkmayı)</span> büyütüyor.</p><p>Önerin şu olabilir: Bir çalışanın yanına otursun ve sorsun, “Bunu açınca ne oluyor?” Belki yazılar küçük, belki eski listeler kayboluyor.</p></div>
+<p><strong>3. Ya şöyle olsaydı?</strong> Harun hiç sormasaydı ve eski siperliği <span class="gloss">(koruyucu kapağı)</span> gece gizlice vidalasaydı, ertesi sabah ne olurdu?</p>
+<div class="cevap"><p><strong>Siperlik büyük ihtimalle çiviye dönerdi.</strong> Çizgi yine görünmezdi. Dert yerinde durdukça “hayır” da yerinde durur. Üstelik bu kez kapıyı Harun zorlamış olurdu.</p></div>
+<p><strong>4. Arkadaşına anlat.</strong> Arkadaşın “Haklıysam er geç kabul eder” diyor. Bu bölümden aklında sadece iki kelime kaldı: “Kol içeride.” Bu iki kelimeden yola çık ve ona ne yapması gerektiğini anlat.</p>
+<div class="cevap"><p>Şöyle anlatabilirsin: “Haklı olman yetmez, çünkü kapıyı sen açamazsın. Önce onun derdini sor. Kapıyı senin haklılığın değil, onun derdine bulduğun çare açar.”</p></div>
+<p><strong><span class="sb" id="s1017-100" epub:type="pagebreak" role="doc-pagebreak" aria-label="17"></span>5. Bu hafta.</strong> Biri sana küçük bir “hayır” deyince sebep sayma. Bir kez sor: “Bunun nesi sana zor geliyor?” Sonra sadece dinle.</p>
+<p>Zor kapın için de bir kâğıt hazırla ve tepesine <strong>Kapı kâğıdı</strong> yaz. Bu kâğıt kitap boyunca seninle kalacak. Şimdilik üç satır doldur:</p>
+<ul class="liste"><li>Zor evetim: Kim, neyi, ne zamana kadar yapsın?</li><li>Söylediğim sebepler: Ben söylemeden önce kimin uykusunu kaçırıyordu?</li><li>Onun derdi: Şimdilik tahminim ne?</li></ul>
+<div class="cevap"><p><strong>Kontrol et.</strong> Birinci satırdaki işin olup olmadığı gözle görülüyor mu? İkinci satırda hep kendi adın varsa üzülme, Harun da böyle başladı. Üçüncü satırdaki tahminini silme, sonraki bölümde onu sınayacağız.</p></div>
+<h3 id="k12">Özü</h3>
+<p>Kol içeride. İnsan çoğu zaman kendi sebebiyle ikna olur. Kapıyı itersen arkasına dayanır, çalıp sorarsan derdini söyleyebilir. Teklifini o derde göre kur.</p>
+<h3 id="k13">Sıradaki parça</h3>
+<p>Kapı kâğıdına onun derdini yazdın, ama bu senin tahminin. “Onu yıllardır tanıyorum, bilirim” diyebilirsin. Ortalama on yıldır birlikte olan 104 çift de böyle düşündü.</p>
+<p>Bu insanlar, eşlerinin yirmi konuda ne düşündüğünü tahmin etti. Bir kısmı önce kendini eşinin yerine koydu. Öbürlerinden daha mı iyi bildiler? Bölüm 2 bu soruyla başlıyor.</p>
+</section>
+</body>
+</html>

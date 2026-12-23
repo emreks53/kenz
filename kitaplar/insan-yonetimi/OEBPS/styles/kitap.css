@@ -1,0 +1,87 @@
+@charset "UTF-8";
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1D1B2C; margin: 0 4%; }
+.kicker { font-family: sans-serif; font-size: .7em; letter-spacing: .12em; text-transform: uppercase; color: #8A6420; margin: 0 0 .3em; font-weight: bold; }
+p.kicker.ust { margin: 0 0 1em; }
+h1 { font-size: 1.6em; line-height: 1.15; color: #16166B; margin: 0 0 .8em; }
+h2.parca { font-size: 1.3em; line-height: 1.2; color: #16166B; margin: 0 0 1em; }
+h3 { font-size: 1.12em; color: #16166B; margin: 1.6em 0 .5em; }
+p { margin: 0 0 .8em; }
+p.sik { margin-bottom: .1em; }
+s { text-decoration: line-through; color: #6B6880; }
+.gloss { font-size: .78em; color: #8A6420; }
+strong .gloss { font-weight: normal; }
+ul.liste { margin: .2em 0 .8em; padding-left: 1.3em; }
+ul.liste li { margin: 0 0 .3em; }
+.kutu { background: #F4EFE6; border-left: 4px solid #16166B; padding: .6em .9em; margin: 1em 0; }
+.kutu p { margin: 0 0 .3em; }
+.kutu.resim { border-left-color: #C9A45C; }
+.kutu.derin { background: #EEF0F6; border-left-color: #6B6880; }
+.doruk { text-align: center; margin: 1.2em 0; }
+.doruk p { font-weight: bold; color: #16166B; font-size: 1.12em; margin: 0 0 .2em; }
+.nefes { height: 1.2em; }
+.tablo { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: .92em; }
+.tablo.genis { font-size: .8em; }
+.tablo th, .tablo td { border-bottom: 1px solid #D9CFBF; padding: .35em .3em; text-align: left; vertical-align: top; }
+.tablo th { background: #F4EFE6; }
+.tablo .sag { text-align: right; white-space: nowrap; }
+.tablo .sag.yz { white-space: normal; }
+.tablo tr.toplam td { font-weight: bold; }
+.tablo tr.acik td { font-style: italic; color: #6B6880; }
+.soru { margin-top: 1em; }
+.soru .no { font-weight: bold; color: #16166B; }
+.cevap { border-left: 3px solid #C9A45C; background: #FBF8F2; padding: .5em .8em; margin: 0 0 .8em; }
+.cevap p { margin: 0; }
+.cevap p + p { margin-top: .5em; }
+.cevap .etiket { color: #16166B; }
+figure.sekil { margin: 1em 0; text-align: center; }
+figure.sekil img { max-width: 100%; height: auto; }
+figure.sekil.dar img { max-width: 86%; }
+.kapak { margin: 0; padding: 0; text-align: center; }
+.kapak img { max-width: 100%; max-height: 100%; }
+a { color: #16166B; }
+h4 { font-size: 1em; color: #16166B; margin: 1em 0 .3em; }
+ol.liste { margin: .2em 0 .8em; padding-left: 1.5em; }
+ol.liste li { margin: 0 0 .3em; }
+.kutu.sinav { background: none; border: 1px solid #D9CFBF; }
+.doruk.uzun p { font-size: 1.3em; font-weight: normal; }
+.doruk.kisa p { font-size: 1.8em; font-weight: normal; }
+.meb { font-size: .82em; color: #6B6880; }
+blockquote.dize { margin: 1em 0; padding-left: 1em; border-left: 2px solid #C9A45C; }
+blockquote.dize cite { display: block; font-size: .82em; font-style: normal; color: #6B6880; }
+.secenek { list-style: none; margin: .3em 0 1em; padding: 0; }
+.secenek b { font-weight: normal; color: #6B6880; }
+.secenek.yan li { display: inline-block; margin-right: 1.4em; }
+.f { white-space: nowrap; }
+sup, sub { font-size: .7em; line-height: 0; }
+.kok > span:last-child { border-top: 1px solid currentColor; }
+.kesir { display: inline-block; vertical-align: middle; text-align: center; font-size: .85em; line-height: 1.2; }
+.kesir > span { display: block; }
+.kesir > span:first-child { border-bottom: 1px solid currentColor; }
+.kesir > .gz { display: none; }
+pre { margin: .5em 0 1em; padding: .6em .8em; border: 1px solid #D9CFBF; border-radius: 6px; background: #F4EFE6; font: .82em/1.5 monospace; white-space: pre-wrap; }
+pre .sa { display: block; }
+pre .kp { color: #16166B; font-weight: bold; }
+pre .ky { color: #23693F; }
+pre .kc { color: #6B6880; font-style: italic; }
+pre.ekran { border-color: #17173F; background: #17173F; color: #F4EFE6; }
+pre.hata { color: #FFA999; }
+code { font-family: monospace; font-size: .88em; color: #16166B; }
+figure.cizim svg { width: 100%; max-width: 27em; height: auto; fill: #1D1B2C; font: 15px sans-serif; }
+figcaption { font-size: .82em; color: #6B6880; margin-top: .5em; }
+.f-metin { fill: #1D1B2C; } .s-metin { stroke: #1D1B2C; }
+.f-baslik { fill: #16166B; } .s-baslik { stroke: #16166B; }
+.f-altin { fill: #C9A45C; } .s-altin { stroke: #C9A45C; }
+.f-soluk { fill: #5A5568; } .s-soluk { stroke: #5A5568; }
+.f-cizgi { fill: #D8CDBB; } .s-cizgi { stroke: #D8CDBB; }
+.f-panel { fill: #F4EFE6; } .s-panel { stroke: #F4EFE6; }
+.f-zemin { fill: #FFFFFF; } .s-zemin { stroke: #FFFFFF; }
+.f-parla { fill: #D59A1E; } .s-parla { stroke: #D59A1E; }
+.f-mavi { fill: #2F5FB3; } .s-mavi { stroke: #2F5FB3; }
+.f-kirmizi { fill: #B3402E; } .s-kirmizi { stroke: #B3402E; }
+.f-yesil { fill: #2E7D4F; } .s-yesil { stroke: #2E7D4F; }
+.f-turuncu { fill: #C2701C; } .s-turuncu { stroke: #C2701C; }
+.f-mor { fill: #6B4BA3; } .s-mor { stroke: #6B4BA3; }
+.f-oksijen { fill: #C8372D; } .s-oksijen { stroke: #C8372D; }
+.f-karbon { fill: #2B2B33; } .s-karbon { stroke: #2B2B33; }
+.f-azot { fill: #2F5FB3; } .s-azot { stroke: #2F5FB3; }
+.f-hidrojen { fill: #FFFFFF; } .s-hidrojen { stroke: #FFFFFF; }
