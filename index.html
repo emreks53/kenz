@@ -899,11 +899,12 @@ body.in-reader #toast{bottom:92px}
   const DOT = '<svg width="12" height="14" viewBox="0 0 46 52" aria-hidden="true" focusable="false"><polygon points="' + HEXP + '" fill="none" stroke="#C9A45C" stroke-width="5"/></svg>';
 
   /* ---------- Kitap ve okur ----------
-     Kitaplıkta iki kitap var: Muhasebe ve sınav kitapçığı (İbrahim, 2026-12-20: "Sınav hazırlığı: Muhasebe kitapçığı").
+     Kitaplıkta iki kitap var: Muhasebe ve sınav kitapçığı (2026-12-20: "Sınav hazırlığı: Muhasebe kitapçığı").
      Sayfa bir seferde tek kitabı açar. Kitapçığın yolları #kitapcik (kitabın sayfası) ve #kitapcik-oku (okuyucu); öteki
      bütün yollar Muhasebe'nindir. Öteki kitabın yoluna geçince sayfa yeniden yüklenir (onRoute): kitap, okuma kaydı
-     (localStorage anahtarı) ve hesaptaki kayıt (Sync) açılan kitaba göre kurulur. Kitapçık puan getirmez: sayfaları
-     Muhasebe kitabından alındı (aynı sayfayı yeniden okumak puanı artırmaz); okunan sayfaları ilerleme olarak sayılır. */
+     (localStorage anahtarı) ve hesaptaki kayıt (Sync) açılan kitaba göre kurulur. İki kitap da aynı kuralla puan getirir
+     (kitapçık 2026-12-23'ten beri); her kitap kendi ilk sayfasından, 10 puandan sayar.
+     Rank, profil ve sıralama iki kitabın toplamına bakar (totalPts). */
   const BOOK_M = {
     id: 'muhasebe', key: 'kenz-okur-v1', list: '',
     src: 'kitaplar/muhasebe.epub', dir: 'kitaplar/muhasebe/', title: 'Muhasebe', name: 'Muhasebe', cover: 'assets/kapak-muhasebe.jpg', coverAlt: 'Muhasebe kitabının kapağı', tag: 'KISIM 1', kisim: 'Kısım 1', sub: 'Muhasebenin dili', set: 'Muhasebe seti · Kısım 1',
@@ -920,7 +921,7 @@ body.in-reader #toast{bottom:92px}
   /* Sınav kitapçığı: ders kitabının (Finansal Muhasebe, s. 1–153) bölüm sırasıyla, Muhasebe kitabından seçilen yerler.
      Bölümü ders kitabının bölümü, parçası ders kitabındaki başlığıdır; k: parçanın Muhasebe'deki yeri ("bölüm.parça"). */
   const BOOK_S = {
-    id: 'sinav-muhasebe', key: 'kenz-okur-sinav-muhasebe-v1', list: 'sinav-muhasebe', noPts: true, fixed: true,
+    id: 'sinav-muhasebe', key: 'kenz-okur-sinav-muhasebe-v1', list: 'sinav-muhasebe', fixed: true,
     src: 'kitaplar/sinav-muhasebe.epub', dir: 'kitaplar/sinav-muhasebe/', title: 'Muhasebe kitapçığı', name: 'Sınav hazırlığı: Muhasebe kitapçığı',
     cover: 'assets/kapak-sinav-muhasebe.jpg', coverAlt: 'Sınav hazırlığı: Muhasebe kitapçığının kapağı', cap: 'Sınav hazırlığı', tag: 'SINAV HAZIRLIĞI', kisim: 'Sınav hazırlığı',
     sub: 'Finansal Muhasebe ders kitabı, s. 1–153', set: 'Sınav hazırlığı · Muhasebe', kline: 'Finansal Muhasebe ders kitabı, s. 1–153',
@@ -936,6 +937,7 @@ body.in-reader #toast{bottom:92px}
   const KITAPCIK_YOL = { kitapcik: 'kitap', 'kitapcik-oku': 'okuyucu' };
   const bookOf = (h) => (Object.prototype.hasOwnProperty.call(KITAPCIK_YOL, h) ? BOOK_S : BOOK_M);
   const BOOK = bookOf(location.hash.replace(/^#/, ''));
+  const OTHER = BOOK === BOOK_S ? BOOK_M : BOOK_S;
   /* Açık kitabın yolu: Muhasebe'de "okuyucu", kitapçıkta "kitapcik-oku" */
   const RH = (r) => (BOOK === BOOK_S ? ({ kitap: 'kitapcik', okuyucu: 'kitapcik-oku' }[r] || r) : r);
   /* Kısım yazıları kitaptaki kısımlardan: tek kısımsa "Kısım 1 · Muhasebenin dili", birden çoksa "Kısım 1–2" */
@@ -948,17 +950,17 @@ body.in-reader #toast{bottom:92px}
       covsub: K.length <= 3 ? K.map((k) => k.name).join('<br>') : K[0].name + ' …<br>' + K[K.length - 1].name });
   }
   const kisimOf = (c) => BOOK.kisims.find((k) => c >= k.a && c <= k.z);
-  /* Puan (İbrahim'in kuralı, 2026-12-17). Sayfa, basılı kitabın sayfasıdır (13,5 × 21 cm, 33 satır):
+  /* Puan kuralı (2026-12-17). Sayfa, basılı kitabın sayfasıdır (13,5 × 21 cm, 33 satır):
      build_epub.py her sayfanın başına bir işaret koyar. Kazanılan ilk sayfa 10 puan, her iki sayfada bir
      sayfanın değeri 1 artar (10, 10, 11, 11, 12…). Sayfa ekranda en az 40 saniye kalırsa kazanılır; daha hızlı
      geçilen sayfa puan getirmez. Parça, bölüm ve kitap bitince o anki sayfa değerinin 5, 15 ve 100 katı bonus. */
   const PG_SEC = 40;
   const BONUS_X = { p: 5, c: 15, k: 100 };
-  const PLAN_CHAPS = 92;          /* plandaki bölüm sayısı: kitap bonusu ancak bütün bölümler yazılıp okununca */
+  const PLAN_CHAPS = 92;          /* plandaki bölüm sayısı: Muhasebe'nin kitap bonusu ancak bütün bölümler yazılıp okununca */
   const pageVal = (k) => 10 + Math.floor((Math.max(1, k) - 1) / 2);
   const pagePts = (K) => 10 * K + (K % 2 ? ((K - 1) / 2) ** 2 : (K / 2) * (K / 2 - 1));
   /* ---------- Rank ----------
-     İbrahim'in yapısı (2026-12-17): 6 klasman × 3 cevher × 4 mertebe = 72 rank; amblemler Örnek 6 (2026-12-18).
+     Yapı (2026-12-17): 6 klasman × 3 cevher × 4 mertebe = 72 rank; amblemler Örnek 6 (2026-12-18).
      Rank toplam puana bağlıdır: puan düşmediği için rank da düşmez. Eşikler Claude'un (2026-12-18): ilk parça Demir 2,
      Bölüm 1'in sonu Demir 3, Kısım 1'in sonu (Bölüm 12) Altın 1, Muhasebe'nin bütün planı (92 bölüm, ~4.000 sayfa,
      ~7,2 milyon puan) Elmas 2'ye ulaştırır; Elmas'ın üstündeki altı taş yıllar sürer.
@@ -1024,7 +1026,7 @@ body.in-reader #toast{bottom:92px}
   const savePrefs = () => store.set(PREF_KEY, JSON.stringify(PR));
 
   /* Okuma kaydı: kaldığın yer, ilerleme, işaretler, kesitler. Hesap sıfırdan başlar. */
-  const P0 = () => ({ v: 2, t: 0, pos: -1, pt: 0, sp: [], bo: [], np: 0, pts: 0, pct: 0, at: '', z: 0, pw: 0, pd: [-1, 10], bm: [], hl: [], gone: [] });
+  const P0 = () => ({ v: 2, pv: 1, t: 0, pos: -1, pt: 0, sp: [], bo: [], np: 0, pts: 0, pct: 0, at: '', z: 0, pw: 0, pd: [-1, 10], bm: [], hl: [], gone: [] });
   /* Kazanılan sayfalar: sayfa numaralarının [ilk, son + 1) aralıkları. Bonuslar: [kimlik, puan];
      kimlik "p13.2" (Bölüm 13 Parça 2), "c13" (Bölüm 13), "k" (kitap). */
   function addRange(list, s, e) {
@@ -1038,6 +1040,9 @@ body.in-reader #toast{bottom:92px}
     return out.sort((p, q) => p[0] - q[0]);
   }
   const covered = (list) => list.reduce((n, r) => n + (r[1] - r[0]), 0);
+  /* list'teki sayfalardan a ile z arasında (ikisi de dahil) kalanların sayısı */
+  const inSp = (list, a, z) => list.reduce((n, r) => n + Math.max(0, Math.min(z + 1, r[1]) - Math.max(a, r[0])), 0);
+  const pctOf = (np, tp) => (!tp || !np ? 0 : np >= tp ? 100 : clamp(Math.floor(100 * np / tp), 1, 99));
   function cleanSp(v) {
     const rs = [];
     for (const r of (Array.isArray(v) ? v : []).slice(0, 5000)) {
@@ -1075,20 +1080,44 @@ body.in-reader #toast{bottom:92px}
     }
     return null;
   }
-  /* Eski kayıt (v 1, harfle sayılan okuma) yeni kurala taşınmaz: puan sıfırdan başlar; kaldığın yer, işaretler kalır */
-  function cleanOkur(x) {
-    const o = x && typeof x === 'object' ? x : {};
-    const v2 = o.v === 2;
-    const sp = v2 ? cleanSp(o.sp) : [], bo = v2 ? cleanBo(o.bo) : [], np = covered(sp);
-    return { v2, pos: num(o.pos, -1, 1e7, -1), pt: num(o.pt, 0, 1e15, 0), sp, bo, np, pts: pagePts(np) + boSum(bo), pct: v2 ? num(o.pct, 0, 100, 0) : 0, at: str(o.at, 160), z: num(o.z, 0, 1e15, 0) };
+  /* Kitapçık 20–23 Aralık 2026'da puansızdı; o günlerin kaydında pv yok. O kayıt bir kez puana çevrilir: baştan kaldığı
+     sayfaya kadar, en çok ilk 35 sayfa, okundu sayılır (puan yokken hızlı geçilen sayfa da); 35'ten sonra yalnız 40 saniyede
+     sayılmış sayfalar kalır. Bonuslar, kitapçık baştan beri puan
+     veriyormuş gibi: her parçanın ve bölümün bonusu, son sayfası okunduğundaki sayfa değeriyle.
+     S35: ilk 35 sayfanın kitapçığın metnindeki başlangıcı (kaldığı sayfayı kitapçık yüklenmeden bulmak için). */
+  const S35 = [0, 771, 1178, 1624, 2965, 4247, 5417, 5793, 6622, 6858, 7646, 9007, 9932, 10587, 11222, 12703, 13775, 15213, 16335, 17652, 18607, 18607,
+    19871, 20889, 22097, 22492, 23440, 23943, 25074, 26033, 27214, 27292, 28297, 29816, 30527];
+  function eskiSayfalar(sp, pos) {
+    const last = sp.length ? sp[sp.length - 1][1] - 1 : 0, to = Math.min(S35.length, Math.max(last, S35.filter((o) => o <= pos).length));
+    return to ? addRange(sp, 1, to + 1) : sp;
   }
-  function cleanP(x) {
+  /* Parçaların, bölümlerin ve kitabın sayfa aralıkları, kitap yüklenmeden: listedeki sayfa sayılarından (g) */
+  function listSpans(B) {
+    const ps = [], cs = new Map();
+    let n = 1;
+    for (const p of B.parts) {
+      const a = n, z = n + p.g - 1, c = cs.get(p.c);
+      ps.push(['p' + p.c + '.' + p.n, a, z]);
+      if (c) c[2] = z; else cs.set(p.c, ['c' + p.c, a, z]);
+      n = z + 1;
+    }
+    return ps.concat(Array.from(cs.values()), [['k', 1, n - 1]]);
+  }
+  const eskiBonus = (sp) => listSpans(BOOK_S).filter(([, a, z]) => inSp(sp, a, z) > z - a).map(([id, , z]) => [id, BONUS_X[id[0]] * pageVal(inSp(sp, 1, z))]);
+  /* B: kaydın kitabı. Eski kayıt (v 1, harfle sayılan okuma) yeni kurala taşınmaz: puan sıfırdan başlar; kaldığın yer, işaretler kalır */
+  function cleanOkur(x, B) {
+    const o = x && typeof x === 'object' ? x : {};
+    const v2 = o.v === 2, eski = v2 && B === BOOK_S && o.pv !== 1, pos = num(o.pos, -1, 1e7, -1);
+    const sp = !v2 ? [] : eski ? eskiSayfalar(cleanSp(o.sp), pos) : cleanSp(o.sp), bo = !v2 ? [] : eski ? eskiBonus(sp) : cleanBo(o.bo), np = covered(sp);
+    return { v2, eski, pos, pt: num(o.pt, 0, 1e15, 0), sp, bo, np, pts: pagePts(np) + boSum(bo), pct: eski ? pctOf(np, B.pages) : v2 ? num(o.pct, 0, 100, 0) : 0, at: str(o.at, 160), z: num(o.z, 0, 1e15, 0) };
+  }
+  function cleanP(x, B) {
     const p = P0();
     if (!x || typeof x !== 'object') return p;
-    const { v2, ...o } = cleanOkur(x);
+    const { v2, eski, ...o } = cleanOkur(x, B);
     Object.assign(p, o);
     p.t = num(x.t, 0, 1e15, 0);
-    p.pw = x.pw || (!v2 && (p.t > 0 || p.z > 0)) ? 1 : 0;
+    p.pw = x.pw || eski || (!v2 && (p.t > 0 || p.z > 0)) ? 1 : 0;
     /* Yalnız bu cihazda: kaldığın harfin ekranın üstüne uzaklığı (üstte şekil varken aynı görüntüye dönmek için); eşitlenmez */
     if (Array.isArray(x.pd)) p.pd = [num(x.pd[0], -1, 1e7, -1), num(x.pd[1], -20000, 20000, 10)];
     p.bm = (Array.isArray(x.bm) ? x.bm : []).slice(0, 300).map((b) => cleanItem(Object.assign({}, b, { k: 'bm' }))).filter(Boolean);
@@ -1096,26 +1125,32 @@ body.in-reader #toast{bottom:92px}
     p.gone = (Array.isArray(x.gone) ? x.gone : []).filter((g) => typeof g === 'string' && /^(bm|hl)-[a-z0-9]{4,24}$/.test(g)).slice(-400);
     return p;
   }
-  let P = cleanP(parseJSON(store.get(P_KEY)));
-  /* Kitapçıkta puan yok: toplam puan (rank, kenar çubuğu) Muhasebe'nin okuma kaydından gelir */
-  const MAIN_PTS = BOOK.noPts ? cleanOkur(parseJSON(store.get(BOOK_M.key))).pts : 0;
-  if (BOOK.noPts) { P.bo = []; P.pts = MAIN_PTS; }
-  /* Öteki kitabın bu cihazdaki okuma kaydı (Kitaplık'taki ilerlemesi için) */
-  function otherState(B) {
-    const x = cleanOkur(parseJSON(store.get(B.key))), tp = B.pages || 0;
-    const pct = !tp || !x.np ? 0 : x.np >= tp ? 100 : clamp(Math.floor(100 * x.np / tp), 1, 99);
-    return { pct, started: x.np > 0 || x.pos >= 0, done: pct >= 100, at: x.at || (B.parts[0] || {}).name || '', pt: x.pt, np: x.np };
+  /* Açılışta puansız günlerden kalan bir kitapçık kaydı varsa kaç sayfası ve puanı sayıldı (bir kez söylenir: render) */
+  const ESKI = (() => { const r = cleanOkur(parseJSON(store.get(BOOK_S.key)), BOOK_S); return r.eski && r.np ? { np: r.np, pts: r.pts } : null; })();
+  let P = cleanP(parseJSON(store.get(P_KEY)), BOOK);
+  /* Öteki kitabın bu cihazdaki okuma kaydı: puanı toplama, ilerlemesi Kitaplık'a girer. Kayıt değişmedikçe yeniden çözülmez */
+  let orRaw = null, orRec = null;
+  function otherRec() {
+    const raw = store.get(OTHER.key);
+    if (!orRec || raw !== orRaw) { orRaw = raw; orRec = cleanOkur(parseJSON(raw), OTHER); }
+    return orRec;
+  }
+  /* Toplam puan: açık kitap ve öteki kitap */
+  const totalPts = () => P.pts + otherRec().pts;
+  function otherState() {
+    const x = otherRec(), pct = pctOf(x.np, OTHER.pages);
+    return { pct, started: x.np > 0 || x.pos >= 0, done: pct >= 100, at: x.at || (OTHER.parts[0] || {}).name || '', pt: x.pt, np: x.np };
   }
   const sortItems = () => { P.hl.sort((a, b) => a.s - b.s); P.bm.sort((a, b) => a.o - b.o); };
   sortItems();
   const saveLocal = () => store.set(P_KEY, JSON.stringify(P));
   const isGot = (n) => P.sp.some((r) => n >= r[0] && n < r[1]);
   /* a ile z arasında (ikisi de dahil) kazanılan sayfa sayısı */
-  function earnedIn(a, z) { let n = 0; for (const [x, y] of P.sp) { const lo = Math.max(a, x), hi = Math.min(z + 1, y); if (hi > lo) n += hi - lo; } return n; }
+  const earnedIn = (a, z) => inSp(P.sp, a, z);
 
   /* ---------- Hesaba kayıt (artifact içinde, kişiye özel) ---------- */
   const Sync = {
-    st: IN_ART ? 'wait' : 'local', db: null, base: '', q: new Map(), posTimer: 0,
+    st: IN_ART ? 'wait' : 'local', db: null, base: '', obase: '', q: new Map(), posTimer: 0,
     async init() {
       if (!IN_ART) return;
       const caps = await Promise.all([useCap('db'), useCap('user')]);
@@ -1125,14 +1160,18 @@ body.in-reader #toast{bottom:92px}
       try { id = await user.id(); } catch (e) { id = ''; }
       if (!id || typeof id !== 'string') return this.done('local');
       /* kitapçığın kaydı ayrı bir özel listede: data/users/<id>/lists/<kitap> */
-      this.base = 'data/users/' + id + (BOOK.list ? '/lists/' + BOOK.list : '');
+      const at = (B) => 'data/users/' + id + (B.list ? '/lists/' + B.list : '');
+      this.base = at(BOOK); this.obase = at(OTHER);
       let settled = false;
       const timer = setTimeout(() => { if (!settled) { settled = true; this.done('off'); } }, 10000);
       try {
+        /* öteki kitabın kaydı da istenir (toplam puan, Kitaplık'taki ilerleme): gecikirse beklenmez, gelince katılır */
+        const od = db.doc(this.obase + '/okur').get().then((d) => (d && typeof d.data === 'function' ? d.data() : null) || null, () => null);
         const qs = await db.collection(this.base).get();
         if (settled) return;
         settled = true;
         clearTimeout(timer);
+        const o1 = await Promise.race([od, wait(1500)]);
         const remote = { okur: null, items: new Map() };
         for (const d of (qs && qs.docs) || []) {
           const x = d && typeof d.data === 'function' ? d.data() : null;
@@ -1142,15 +1181,30 @@ body.in-reader #toast{bottom:92px}
         }
         this.db = db;
         this.st = 'on';
+        this.mergeOther(o1);
         this.merge(remote, !(qs && qs.metadata && qs.metadata.fromCache));
         this.done('on');
+        if (o1 === undefined) od.then((x) => { if (x) { this.mergeOther(x); onSynced(); } });
       } catch (e) {
         if (!settled) { settled = true; clearTimeout(timer); }
         this.done('off');
       }
     },
+    /* Öteki kitabın hesaptaki okuma kaydı bu cihazdaki kaydına katılır: başka cihazda okunan sayfalar da toplama girsin */
+    mergeOther(x) {
+      if (!x || typeof x !== 'object' || x.k !== 'okur' || (x.b || '') !== OTHER.list) return;
+      const r = cleanOkur(x, OTHER), o = cleanP(parseJSON(store.get(OTHER.key)), OTHER);
+      if (r.z < o.z) return;
+      if (r.z > o.z) Object.assign(o, { pos: -1, pt: 0, sp: [], bo: [], at: '', z: r.z });
+      if (r.pt > o.pt) { o.pos = r.pos; o.pt = r.pt; o.at = r.at; }
+      for (const [a, b] of r.sp) o.sp = addRange(o.sp, a, b);
+      o.bo = mergeBo(o.bo, r.bo);
+      o.np = covered(o.sp); o.pts = pagePts(o.np) + boSum(o.bo); o.pct = pctOf(o.np, OTHER.pages);
+      store.set(OTHER.key, JSON.stringify(o));
+      orRaw = store.get(OTHER.key); orRec = cleanOkur(o, OTHER);
+    },
     merge(r, complete) {
-      const ro = r.okur ? cleanOkur(r.okur) : null;
+      const ro = r.okur ? cleanOkur(r.okur, BOOK) : null;
       const Z = Math.max(P.z, ro ? ro.z : 0);
       if (ro && ro.z > P.z) { Object.assign(P, { pos: -1, pt: 0, sp: [], bo: [], np: 0, pts: 0, pct: 0, at: '', z: ro.z }); }
       const gone = new Set(P.gone);
@@ -1172,7 +1226,7 @@ body.in-reader #toast{bottom:92px}
         if (ro.pt > P.pt) { P.pos = ro.pos; P.pt = ro.pt; P.at = ro.at; }
         if (ro.z >= P.z) { for (const [a, b] of ro.sp) P.sp = addRange(P.sp, a, b); P.bo = mergeBo(P.bo, ro.bo); }
         settle();
-        P.pw = (!ro.v2 || P.pt > ro.pt || P.np > ro.np || P.bo.length > ro.bo.length || P.z > ro.z) ? 1 : 0;
+        P.pw = (!ro.v2 || ro.eski || P.pt > ro.pt || P.np > ro.np || P.bo.length > ro.bo.length || P.z > ro.z) ? 1 : 0;
       } else if (complete) P.pw = (P.t > 0 || P.z > 0) ? 1 : 0;
       sortItems();
       saveLocal();
@@ -1216,11 +1270,18 @@ body.in-reader #toast{bottom:92px}
       if (this.st !== 'on' || !this.db) return;
       clearTimeout(this.posTimer);
       this.posTimer = setTimeout(() => this.run('okur', async () => {
-        const data = { k: 'okur', v: 2, pos: P.pos, pt: P.pt, sp: P.sp.map((r) => r.slice()), bo: P.bo.map((b) => b.slice()), np: P.np, pts: P.pts, pct: P.pct, at: P.at, z: P.z };
+        const data = { k: 'okur', v: 2, pv: 1, pos: P.pos, pt: P.pt, sp: P.sp.map((r) => r.slice()), bo: P.bo.map((b) => b.slice()), np: P.np, pts: P.pts, pct: P.pct, at: P.at, z: P.z };
         if (BOOK.list) data.b = BOOK.list;
         await this.db.doc(this.base + '/okur').set(data);
         if (P.pt === data.pt && P.np === data.np && P.bo.length === data.bo.length && P.z === data.z) { P.pw = 0; saveLocal(); }
       }), now ? 0 : 1500);
+    },
+    /* Sıfırlama öteki kitabın hesaptaki kaydını da sıfırlar; işaretleri o kitap açılınca silinir (sıfırlama anından eski) */
+    resetOther(z) {
+      if (this.st !== 'on' || !this.db) return;
+      const data = { k: 'okur', v: 2, pv: 1, pos: -1, pt: 0, sp: [], bo: [], np: 0, pts: 0, pct: 0, at: '', z };
+      if (OTHER.list) data.b = OTHER.list;
+      this.run('okur-' + OTHER.id, () => this.db.doc(this.obase + '/okur').set(data));
     },
     done(st) {
       this.st = st;
@@ -1246,8 +1307,10 @@ body.in-reader #toast{bottom:92px}
     const z = Date.now();
     P = Object.assign(P0(), { t: z, z, pw: 1, gone: Array.from(new Set(P.gone.concat(keys))).slice(-400) });
     saveLocal();
-    /* kitapçığın kaydı da sıfırlanır: bu cihazda hemen, hesapta kitapçık açılınca (sıfırlama anı daha yeni) */
-    if (BOOK === BOOK_M) store.set(BOOK_S.key, JSON.stringify(Object.assign(P0(), { t: z, z, pw: 1 })));
+    /* öteki kitabın kaydı da sıfırlanır: toplam puan sıfırdan başlar */
+    store.set(OTHER.key, JSON.stringify(Object.assign(P0(), { t: z, z, pw: 1 })));
+    orRec = null;
+    Sync.resetOther(z);
     for (const k of P.gone.slice()) Sync.del(k);
     Sync.putPos(true);
   }
@@ -1414,6 +1477,13 @@ body.in-reader #toast{bottom:92px}
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) if (idx.map.has(n)) return idx.starts[idx.map.get(n)];
     return -1;
+  }
+  /* Son harfin yeri: yazısız son sayfanın (yalnız şekil) hangi parçada olduğunu bulmak için */
+  function lastTextOffset(el, idx) {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let r = -1;
+    for (let n = w.nextNode(); n; n = w.nextNode()) if (idx.map.has(n)) r = idx.starts[idx.map.get(n)];
+    return r;
   }
   function mk(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function loadBook() {
@@ -1592,13 +1662,16 @@ body.in-reader #toast{bottom:92px}
           w.currentNode = sb;
           let n = w.nextNode();
           while (n && !idx.map.has(n)) n = w.nextNode();
-          pg.push({ n: +m[1], f: +m[2] / 100, o: n ? idx.starts[idx.map.get(n)] : idx.total });
+          const o = n ? idx.starts[idx.map.get(n)] : idx.total, ch = sb.closest('section.ch');
+          /* q: sayfanın parçasını veren yer. Parça yazısız bir sayfayla (yalnız şekil) bitiyorsa sonraki ilk harf öteki parçanındır */
+          const lo = !ch || (n && ch.contains(n)) ? -1 : lastTextOffset(ch, idx);
+          pg.push({ n: +m[1], f: +m[2] / 100, o, q: lo >= 0 ? lo : o });
         }
         pg.sort((a, b) => a.n - b.n);
         pg.forEach((p, i) => { p.e = i + 1 < pg.length ? Math.max(p.o, pg[i + 1].o) : Math.max(p.o, idx.total); p.t = PG_SEC * clamp(p.f / 0.6, 0.25, 1); });
         Book.pages = pg;
         for (const x of Book.parts.concat(Book.chaps)) {
-          const mine = pg.filter((p) => (p.o >= x.a && p.o < x.e) || (x.e >= idx.total && p.o >= idx.total));
+          const mine = pg.filter((p) => (p.q >= x.a && p.q < x.e) || (x.e >= idx.total && p.q >= idx.total));
           x.pa = mine.length ? mine[0].n : 0; x.pz = mine.length ? mine[mine.length - 1].n : -1;
         }
       }
@@ -1622,12 +1695,12 @@ body.in-reader #toast{bottom:92px}
   const pageAt = (o) => { const i = pageIdx(o); return i < 0 ? null : Book.pages[i]; };
   /* Bitirilen parça, bölüm ve kitap (bütün sayfaları kazanılmışsa) */
   function bonusDue() {
-    if (BOOK.noPts) return [];
     const out = [], full = (x) => x.pa > 0 && x.pz >= x.pa && earnedIn(x.pa, x.pz) >= x.pz - x.pa + 1;
     for (const p of Book.parts || []) if (full(p)) out.push('p' + p.c + '.' + p.n);
     for (const c of Book.chaps || []) if (c.complete && full(c)) out.push('c' + c.n);
     const cs = Book.chaps || [];
-    if (cs.length >= PLAN_CHAPS && cs.every((c) => c.complete) && Book.pages.length && P.np >= Book.pages.length) out.push('k');
+    /* Kitapçık tamamdır (fixed); Muhasebe planındaki bütün bölümler yazılınca tamam olur */
+    if ((BOOK.fixed || cs.length >= PLAN_CHAPS) && cs.every((c) => c.complete) && Book.pages.length && P.np >= Book.pages.length) out.push('k');
     return out;
   }
   /* Puanı kazanılan sayfalardan ve bonuslardan yeniden kurar; hak edilip yazılmamış bonusu o anki sayfa değeriyle ekler */
@@ -1637,9 +1710,8 @@ body.in-reader #toast{bottom:92px}
       const has = new Set(P.bo.map((b) => b[0])), v = pageVal(P.np);
       for (const id of bonusDue()) if (!has.has(id)) P.bo.push([id, BONUS_X[id[0]] * v]);
     }
-    P.pts = BOOK.noPts ? MAIN_PTS : pagePts(P.np) + boSum(P.bo);
-    const tp = totalPages();
-    P.pct = !tp || !P.np ? 0 : P.np >= tp ? 100 : clamp(Math.floor(100 * P.np / tp), 1, 99);
+    P.pts = pagePts(P.np) + boSum(P.bo);
+    P.pct = pctOf(P.np, totalPages());
   }
   const partList = () => (Book.parts && Book.parts.length ? Book.parts : BOOK.parts);
   const chapList = () => (Book.chaps && Book.chaps.length ? Book.chaps : BOOK.chaps.map((c) => { const k = BOOK.parts.filter((p) => p.c === c.n).length; return { ...c, k, complete: k >= c.m }; }));
@@ -1770,7 +1842,7 @@ body.in-reader #toast{bottom:92px}
     x.font = f2; x.fillText(String(r.m), (W - w1 - w2) / 2 + w1, 958);
     x.textAlign = 'center';
     x.fillStyle = '#CFC6DC'; x.font = '500 28px Inter, sans-serif';
-    x.fillText(r.k + '. klasman · ' + fmtN(P.pts) + ' puan', W / 2, 1014);
+    x.fillText(r.k + '. klasman · ' + fmtN(totalPts()) + ' puan', W / 2, 1014);
     x.textAlign = 'left';
     x.fillStyle = 'rgba(201,164,92,.4)'; x.fillRect(130, 1088, W - 260, 1.5);
     x.fillStyle = '#E9D3A3'; x.font = 'italic 400 44px "EB Garamond", Georgia, serif'; x.fillText('Sen hangi ranktasın?', 130, 1176);
@@ -1861,7 +1933,7 @@ body.in-reader #toast{bottom:92px}
       blob = b; url = URL.createObjectURL(b);
       const im = document.createElement('img');
       im.src = url;
-      im.alt = h.rank != null ? 'Rank görseli: ' + RANKS[h.rank].ad + ', ' + fmtN(P.pts) + ' puan' : 'Kesit görseli: “' + h.t.slice(0, 140) + (h.t.length > 140 ? '…' : '') + '” · ' + BOOK.title;
+      im.alt = h.rank != null ? 'Rank görseli: ' + RANKS[h.rank].ad + ', ' + fmtN(totalPts()) + ' puan' : 'Kesit görseli: “' + h.t.slice(0, 140) + (h.t.length > 140 ? '…' : '') + '” · ' + BOOK.title;
       const pv = $('#sh-prev', me); pv.textContent = ''; pv.appendChild(im);
       const acts = $('#sh-acts', me), note = $('#sh-note', me);
       if (IN_ART) {
@@ -1889,7 +1961,7 @@ body.in-reader #toast{bottom:92px}
      Rank sayfasında amblemine dokununca aynı ekran "Bulunduğun rank" başlığıyla açılır. */
   const RK_KEY = 'kenz-rank-v1';
   const RankUp = (() => {
-    let ov = null, opener = null, timer = 0, prevTc = null;
+    let ov = null, opener = null, timer = 0, prevTc = null, pend = '';
     const isOpen = () => !!ov;
     const seen = () => int(store.get(RK_KEY), 0, RTOP, -1);
     const tcMeta = () => document.querySelector('meta[name="theme-color"]');
@@ -1928,7 +2000,7 @@ body.in-reader #toast{bottom:92px}
     function show(i, from, preview, note) {
       if (ov) close(false);
       clearTimeout(timer);
-      const r = RANKS[i], f = from >= 0 && from < i ? RANKS[from] : null, x = rankInfo(P.pts);
+      const r = RANKS[i], f = from >= 0 && from < i ? RANKS[from] : null, x = rankInfo(totalPts());
       const cap = preview || !f ? 'Bulunduğun rank' : r.k > f.k ? 'Yeni klasman' : r.c > f.c ? 'Yeni cevher' : 'Yeni rank';
       const line = x.i === i ? rankNext(x) : '';
       opener = document.activeElement;
@@ -1942,7 +2014,7 @@ body.in-reader #toast{bottom:92px}
         <div class="ru-cap">${cap}</div>
         <div class="ru-em"><i class="ru-glow"></i>${rankImg(i, 240)}<i class="ru-shine" style="--m:url(${rankSrc(i, true)})"></i></div>
         <h2 class="ru-n" id="ru-t">${esc(r.ad)}</h2>
-        <p class="ru-k">${r.k}. klasman · ${fmtN(P.pts)} puan</p>
+        <p class="ru-k">${r.k}. klasman · ${fmtN(totalPts())} puan</p>
         <p class="ru-nx" id="ru-d">${esc(line)}</p>${note ? `<p class="ru-bo">${esc(note)}</p>` : ''}
         <div class="ru-acts"><button type="button" class="ru-b ru-sh" data-ru="share" data-i="${i}">${ic('share', 18)}Paylaş</button><button type="button" class="ru-b ru-go" data-ru="close" data-i="${i}">${preview ? 'Kapat' : 'Devam et'}</button></div>
       </div>`;
@@ -1952,20 +2024,24 @@ body.in-reader #toast{bottom:92px}
       document.addEventListener('keydown', onKey, true);
       $('.ru-go', me).focus({ preventScroll: true });
     }
-    /* Puan değişince: rank yükseldiyse (delay ms sonra) kutla; düştüyse (sıfırlama) kaydı indir */
+    /* Puan değişince: rank yükseldiyse (delay ms sonra) kutla, true döner; düştüyse (sıfırlama) kaydı indir.
+       Kutlama beklerken ekran yeniden çizilirse süre baştan başlar, not (bonus yazısı) kalır. */
     function check(delay, note) {
-      const i = rankAt(P.pts), s = seen();
-      if (s < 0 || i < s) { mark(i); return; }
-      if (i === s || ov) return;
+      const i = rankAt(totalPts()), s = seen();
+      if (s < 0 || i < s) { mark(i); return false; }
+      if (i === s || ov) return false;
+      if (note) pend = note;
       clearTimeout(timer);
       timer = setTimeout(() => {
-        const j = rankAt(P.pts), s2 = seen();
+        const j = rankAt(totalPts()), s2 = seen(), n = pend;
+        pend = '';
         if (ov || Share.isOpen() || j <= s2) return;
         mark(j);
-        show(j, s2, false, note);
+        show(j, s2, false, n);
       }, delay || 0);
+      return true;
     }
-    return { check, show, close, isOpen, reset: () => mark(rankAt(P.pts)) };
+    return { check, show, close, isOpen, seen, mark, reset: () => mark(rankAt(totalPts())) };
   })();
 
   /* ---------- Okuyucu ---------- */
@@ -2317,17 +2393,13 @@ body.in-reader #toast{bottom:92px}
       posTimer = setTimeout(flushPos, 400);
     }
     function flushPos() { clearTimeout(posTimer); P.pw = 1; saveLocal(); Sync.putPos(); }
-    function showPts() { const el = q('#rr-pts'); if (el) el.textContent = BOOK.noPts ? '' : '+' + fmtN(Math.max(0, P.pts - sessionStart)) + ' puan'; }
+    function showPts() { const el = q('#rr-pts'); if (el) el.textContent = '+' + fmtN(Math.max(0, P.pts - sessionStart)) + ' puan'; }
     function endText() {
       const sp = flow && flow.querySelector('.son-p');
       if (!sp) return;
       const NP = totalPages(), bo = boSum(P.bo);
-      if (BOOK.noPts) {
-        sp.textContent = P.np >= NP ? 'Kitapçığın ' + fmtN(NP) + ' sayfasının hepsini okudun.' : 'Okuduğun sayfa: ' + fmtN(P.np) + ' / ' + fmtN(NP) + '. Bir sayfa ekranda en az 40 saniye kalınca okundu sayılır.';
-        return;
-      }
-      sp.textContent = P.np >= NP ? 'Şimdiye kadar yazılan ' + fmtN(NP) + ' sayfanın hepsini okudun: ' + fmtN(P.pts) + ' puan kazandın.' + (bo ? ' Bunun ' + fmtN(bo) + ' puanı bitirme bonusu.' : '')
-        : 'Şimdiye kadar ' + fmtN(P.np) + ' sayfa okudun, ' + fmtN(P.pts) + ' puan kazandın. Sıradaki sayfan ' + fmtN(pageVal(P.np + 1)) + ' puan. Hızla geçtiğin sayfalarda en az 40 saniye kaldıkça puanın tamamlanır.';
+      sp.textContent = P.np >= NP ? (BOOK.fixed ? 'Kitapçığın ' + fmtN(NP) + ' sayfasının hepsini okudun: ' : 'Şimdiye kadar yazılan ' + fmtN(NP) + ' sayfanın hepsini okudun: ') + fmtN(P.pts) + ' puan kazandın.' + (bo ? ' Bunun ' + fmtN(bo) + ' puanı bitirme bonusu.' : '')
+        : (BOOK.fixed ? 'Kitapçıkta şimdiye kadar ' : 'Şimdiye kadar ') + fmtN(P.np) + ' sayfa okudun, ' + fmtN(P.pts) + ' puan kazandın. Sıradaki sayfan ' + fmtN(pageVal(P.np + 1)) + ' puan. Hızla geçtiğin sayfalarda en az 40 saniye kaldıkça puanın tamamlanır.';
     }
     /* Saniyede bir: ekran açıkken ve okuyucu öndeyken geçen süre bu ekrandaki kitap sayfasına yazılır */
     function tick() {
@@ -2350,12 +2422,13 @@ body.in-reader #toast{bottom:92px}
       touch();
       const nb = P.bo.filter((b) => !had.has(b[0])), bs = boSum(nb);
       plus(P.pts - before - bs);
-      const name = (id) => (id === 'k' ? 'Kitap' : id[0] === 'c' ? 'Bölüm ' + id.slice(1) : 'Parça ' + id.split('.')[1]);
-      const msg = nb.length ? nb.map((b) => name(b[0])).join(' ve ') + ' bitti · +' + fmtN(bs) + ' bonus puan' : '';
+      const name = (id) => (id === 'k' ? (BOOK.fixed ? 'kitapçık' : 'kitap') : id[0] === 'c' ? 'Bölüm ' + id.slice(1) : 'Parça ' + id.split('.')[1]);
+      /* "Parça 2 ve Bölüm 1 bitti", "Parça 3, Bölüm 8 ve kitapçık bitti" */
+      const msg = nb.length ? nb.map((b) => name(b[0])).join(', ').replace(/, ([^,]*)$/, ' ve $1') + ' bitti · +' + fmtN(bs) + ' bonus puan' : '';
       if (msg) setTimeout(() => { if (active && !RankUp.isOpen()) toast(msg); }, 1400);
       /* yeni rank: bonus yazısı rank ekranına girer */
-      if (!BOOK.noPts) RankUp.check(900, msg);
-      q('#rr-live').textContent = 'Sayfa ' + p.n + ' okundu' + (BOOK.noPts ? '' : ': +' + fmtN(P.pts - before) + ' puan');
+      RankUp.check(900, msg);
+      q('#rr-live').textContent = 'Sayfa ' + p.n + ' okundu: +' + fmtN(P.pts - before) + ' puan';
       showPts();
       if (view === L.views - 1 && lastWin()) endText();
       flushPos();
@@ -2375,8 +2448,7 @@ body.in-reader #toast{bottom:92px}
       const a = att.get(p.n) || 0;
       if (a > 2 && a < p.t) {
         hinted = true;
-        toast(BOOK.noPts ? 'Bir sayfa ekranda en az ' + Math.round(p.t) + ' saniye kalınca okundu sayılır; bu sayfada ' + Math.floor(a) + ' saniye kaldın.'
-          : 'Puan için bir sayfada en az ' + Math.round(p.t) + ' saniye kalmalısın; bu sayfada ' + Math.floor(a) + ' saniye kaldın.');
+        toast('Puan için bir sayfada en az ' + Math.round(p.t) + ' saniye kalmalısın; bu sayfada ' + Math.floor(a) + ' saniye kaldın.');
       }
     }
     function plus(n) {
@@ -2950,8 +3022,8 @@ body.in-reader #toast{bottom:92px}
   const empty = (icon, text) => `<div class="empty">${ic(icon, 20)}<p>${text}</p></div>`;
   const rankTrack = (x) => `<div class="track rk-t" aria-hidden="true"><i style="width:${(100 * x.frac).toFixed(1)}%"></i></div>`;
   const rankCard = (cls) => {
-    const x = rankInfo(P.pts);
-    return `<a class="card rk ${cls}" href="#rank">${rankImg(x.i, 64)}<div class="rk-b"><div class="rk-row"><span class="d rk-n">${esc(x.r.ad)}</span><span class="rk-p">${fmtN(P.pts)} puan</span></div>${rankTrack(x)}<div class="note rk-nx">${esc(rankNext(x))}</div></div></a>`;
+    const T = totalPts(), x = rankInfo(T);
+    return `<a class="card rk ${cls}" href="#rank">${rankImg(x.i, 64)}<div class="rk-b"><div class="rk-row"><span class="d rk-n">${esc(x.r.ad)}</span><span class="rk-p">${fmtN(T)} puan</span></div>${rankTrack(x)}<div class="note rk-nx">${esc(rankNext(x))}</div></div></a>`;
   };
   function partsList(withSecs) {
     const loaded = Book.st === 'ready';
@@ -3046,7 +3118,7 @@ body.in-reader #toast{bottom:92px}
   R.hazine = () => {
     const d = new Date(), h = d.getHours();
     const g = h < 5 ? 'İyi geceler' : h < 11 ? 'Günaydın' : h < 17 ? 'İyi günler' : h < 22 ? 'İyi akşamlar' : 'İyi geceler';
-    const st = readState(), ks = otherState(BOOK_S);
+    const st = readState(), ks = otherState();
     return `
   <header class="hz-top m-only"><a class="logo" href="#giris" aria-label="KENZ tanıtım sayfası">${LOGO}</a><a class="ib" href="#reels" aria-label="Reels modu">${ic('reels')}</a></header>
   <div class="wrap page hz-page">
@@ -3067,7 +3139,7 @@ body.in-reader #toast{bottom:92px}
   };
 
   R.kitaplik = () => {
-    const st = readState(), ks = otherState(BOOK_S);
+    const st = readState(), ks = otherState();
     const kFirst = ks.started && ks.pt > (st.started ? P.pt : 0);
     const kCont = `<a class="card cc" href="#kitapcik-oku" data-act="read"><div class="mini img"><img src="${BOOK_S.cover}" alt="" width="560" height="801" decoding="async"></div><div class="cc-b"><div class="cap sm">${esc(BOOK_S.name)}</div><div class="d cc-t">${esc(ks.at)}</div><div class="track thin" style="margin-top:10px;background:var(--track)"><i style="width:${ks.pct}%"></i></div><div class="note" style="margin-top:6px">%${ks.pct} okundu</div></div></a>`;
     return `<div class="wrap page">
@@ -3093,8 +3165,8 @@ body.in-reader #toast{bottom:92px}
       : 'Muhasebeyi hiç bilmeden başlıyorsun. Eskişehir’de yeni kurulan bir bisiklet dükkânının defterini sen tutuyorsun ve her kavramı o dükkânın parasının izini sürerek keşfediyorsun. Kitabın sonunda bir şirketin muhasebe departmanını yönetecek hâle geleceksin.';
     const note = K ? 'Muhasebe kitabında bu ' + partList().length + ' parça ' + fmtN(kaynakSayfa()) + ' sayfa; kitapçıkta yalnız sınava yarayan başlıklar kaldı.'
       : 'Bu sürümde ' + readyPhrase() + ' var. Sonraki ' + (lastChap().complete ? 'bölümler' : 'parçalar') + ' yazıldıkça kitaba eklenir.';
-    const pts = K ? 'Kitapçık puan getirmez: sayfaları Muhasebe kitabından alındı; puanı Muhasebe’de okuyunca kazanırsın. Kitapçıkta bir sayfa ekranda en az 40 saniye kalınca okundu sayılır ve ilerlemene yazılır.'
-      : 'Sayfalar basılı bir kitabın sayfası kadardır. İlk sayfa 10 puan; her iki sayfada bir sayfanın değeri 1 artar (10, 10, 11, 11, 12…). Bir sayfa ekranda en az 40 saniye kalınca sayılır. Parçayı, bölümü ve kitabı bitirince bonus gelir.';
+    const pts = (P.np ? '<b>' + fmtN(P.np) + ' sayfa okudun, ' + fmtN(P.pts) + ' puan kazandın.</b> ' : '') + (K ? 'Kitapçığın her sayfası puan getirir, Muhasebe’deki kuralla: ilk sayfa 10 puan; her iki sayfada bir sayfanın değeri 1 artar (10, 10, 11, 11, 12…). Bir sayfa ekranda en az 40 saniye kalınca sayılır. Parçayı, bölümü ve kitapçığı bitirince bonus gelir. Rankın iki kitabın toplam puanına bakar.'
+      : 'Sayfalar basılı bir kitabın sayfası kadardır. İlk sayfa 10 puan; her iki sayfada bir sayfanın değeri 1 artar (10, 10, 11, 11, 12…). Bir sayfa ekranda en az 40 saniye kalınca sayılır. Parçayı, bölümü ve kitabı bitirince bonus gelir.');
     return `<div class="bar">${back(K ? FROM0 || 'kitaplik' : 'hazine')}<span class="cap">${K ? 'Kitapçık' : 'Kitap'}</span><span class="ib-sp"></span></div>
   <div class="wrap page st-page"><div class="st">
     <section class="st-head">${cov(BOOK.tag, BOOK.title, '#16166B', { lg: true, mark: true, sub: BOOK.covsub, img: BOOK.cover })}<div class="cap gold" style="margin-top:22px">${esc(BOOK.set)}</div><h1>${esc(BOOK.name)}</h1><div class="note" style="font-size:13px;margin-top:6px">${esc(BOOK.sub)} · ${fmtN(totalPages())} sayfa · EPUB</div></section>
@@ -3135,15 +3207,15 @@ body.in-reader #toast{bottom:92px}
   </div>`;
   };
 
-  R.siralama = () => `<div class="wrap narrow page">
+  R.siralama = () => { const T = totalPts(), ri = rankAt(T); return `<div class="wrap narrow page">
     <header><h1 class="h1">Sıralama</h1><p class="sub">Herkesin rankı ve puanı herkese açıktır.</p></header>
     ${seg('scope', S.scope, [['world', 'Dünya'], ['tr', 'Türkiye'], ['city', 'İstanbul'], ['friends', 'Arkadaş']], 'Kapsam', ' wide four lb-seg')}
-    <div class="lead">${rankImg(rankAt(P.pts), 56)}<div style="flex:1;min-width:0"><div class="cap">${SCOPES[S.scope]}</div>${S.scope === 'friends'
+    <div class="lead">${rankImg(ri, 56)}<div style="flex:1;min-width:0"><div class="cap">${SCOPES[S.scope]}</div>${S.scope === 'friends'
       ? `<div class="nm">Henüz arkadaşın yok</div><div class="mt">Davet kodunla birini başlat; katıldığında burada yarışırsınız. <a href="#davet">Davet et</a></div>`
-      : `<div class="nm">${P.pts ? 'Sıralamaya girdin' : 'Sıralama seni bekliyor'}</div><div class="mt">${P.pts ? 'Okudukça puanın ve yerin yükselir.' : 'İlk sayfanı okuduğunda listeye girersin.'}</div>`}</div></div>
-    <a class="mine" href="#profil"><span class="d mp">—</span><span class="av">E</span><span class="who"><b>Sen · Emre</b><span>${esc(RANKS[rankAt(P.pts)].ad)}</span></span>${rankImg(rankAt(P.pts), 36)}<span class="p">${fmtN(P.pts)} puan</span></a>
+      : `<div class="nm">${T ? 'Sıralamaya girdin' : 'Sıralama seni bekliyor'}</div><div class="mt">${T ? 'Okudukça puanın ve yerin yükselir.' : 'İlk sayfanı okuduğunda listeye girersin.'}</div>`}</div></div>
+    <a class="mine" href="#profil"><span class="d mp">—</span><span class="av">E</span><span class="who"><b>Sen · Emre</b><span>${esc(RANKS[ri].ad)}</span></span>${rankImg(ri, 36)}<span class="p">${fmtN(T)} puan</span></a>
     <p class="note" style="margin:16px 16px 0;text-align:center">Tanıtım sürümünde öteki okurlar listelenmez. En yüksek rank Painit 4’tür; ondan sonra yalnızca puanlar yarışır.</p>
-  </div>`;
+  </div>`; };
 
   function syncText() {
     if (Sync.st === 'on') return ['on', 'Hesabına kaydediliyor', 'Kaldığın yer, işaretlerin ve kesitlerin hesabına kaydedilir; başka bir cihazda da aynı yerden devam edersin.'];
@@ -3154,15 +3226,15 @@ body.in-reader #toast{bottom:92px}
   R.profil = () => {
     const st = readState();
     const sy = syncText();
-    const has = st.started || P.bm.length || P.hl.length;
-    const award = (P.pts / 10000).toLocaleString('tr-TR', { maximumFractionDigits: 2 });
-    const x = rankInfo(P.pts);
+    const has = st.started || P.bm.length || P.hl.length || otherState().started;
+    const T = totalPts(), x = rankInfo(T);
+    const award = (T / 10000).toLocaleString('tr-TR', { maximumFractionDigits: 2 });
     return `<div class="bar m-only" style="justify-content:flex-end"><button type="button" class="ib" data-act="shareProfile" aria-label="Profili paylaş">${ic('share', 20)}</button></div>
   <div class="wrap page pf-page"><div class="pf">
     <div class="pf-l">
       <section class="pf-head"><div class="pav"><span>E</span></div><h1 class="pf-name">Emre</h1><div class="pf-at">@emre · İstanbul</div><div class="pf-un">Unvanın, bitirdiğin eğitimlerle oluşur.</div><a class="xp" href="#davet"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12,2.5 20.2,7.25 20.2,16.75 12,21.5 3.8,16.75 3.8,7.25"/></svg>0 XP</a></section>
       <section class="stats"><div><b>0</b><span>Takipçi</span></div><div><b>0</b><span>Takip</span></div><div><b>1</b><span>Eğitim</span></div></section>
-      <a class="card prk" href="#rank"><div class="prk-h">${rankImg(x.i, 64)}<div style="flex:1;min-width:0"><div class="d" style="font-size:22px;font-weight:700;color:var(--ink)">${esc(x.r.ad)}</div><div class="note" style="font-size:13px;margin-top:2px">${fmtN(P.pts)} puan · ${x.r.k}. klasman</div></div>${ic('fwd', 18, { sw: 1.8 })}</div>
+      <a class="card prk" href="#rank"><div class="prk-h">${rankImg(x.i, 64)}<div style="flex:1;min-width:0"><div class="d" style="font-size:22px;font-weight:700;color:var(--ink)">${esc(x.r.ad)}</div><div class="note" style="font-size:13px;margin-top:2px">${fmtN(T)} puan · ${x.r.k}. klasman</div></div>${ic('fwd', 18, { sw: 1.8 })}</div>
         ${rankTrack(x)}<div class="note rk-nx">${esc(rankNext(x))}</div>
         <div class="pos"><div><small>Dünya</small><b>—</b></div><div><small>Türkiye</small><b>—</b></div><div><small>İstanbul</small><b>—</b></div></div></a>
       <button type="button" class="btn-o d-only" data-act="shareProfile" style="width:100%;margin-top:14px;height:46px;font-size:14px">${ic('share', 18)}Profili paylaş</button>
@@ -3171,7 +3243,7 @@ body.in-reader #toast{bottom:92px}
       <section class="blk"><h2 class="h2">Alınan eğitimler</h2><p class="note" style="font-size:13px">Portföyün; herkes görebilir.</p>
         <div class="card lst"><a class="li" href="#kitap"><span class="bk img"><img src="${BOOK.cover}" alt="" width="560" height="801" decoding="async"></span><span class="li-b"><b>${BOOK.title}</b><small>${esc(BOOK.kline)}</small></span><span class="${st.done ? 's-ok' : st.started ? 's-ink' : 's-mut'}" style="font-size:12px;font-weight:600">${st.done ? 'Hepsini okudun' : st.started ? '%' + st.pct : 'Yeni'}</span></a></div></section>
       <section class="blk"><h2 class="h2">Ödül yolu</h2>
-        <div class="card" style="margin-top:12px;padding:16px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:600">1.000.000 puan</span><span style="color:var(--mut)">%${award}</span></div><div class="track" style="margin-top:8px"><i style="width:${Math.min(100, P.pts / 10000)}%;background:var(--goldm)"></i></div><div class="note" style="margin-top:8px">Kaliteli, ciddi bir sertifika ve plaket adresine gönderilir. 10 milyonda ikisi de daha özeldir.</div></div>
+        <div class="card" style="margin-top:12px;padding:16px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:600">1.000.000 puan</span><span style="color:var(--mut)">%${award}</span></div><div class="track" style="margin-top:8px"><i style="width:${Math.min(100, T / 10000)}%;background:var(--goldm)"></i></div><div class="note" style="margin-top:8px">Kaliteli, ciddi bir sertifika ve plaket adresine gönderilir. 10 milyonda ikisi de daha özeldir.</div></div>
         <div class="card" style="margin-top:10px;padding:16px;display:flex;gap:12px;align-items:flex-start"><span style="color:var(--mut);flex:none;margin-top:1px">${ic('lock', 20)}</span><div><div style="font-size:14px;font-weight:600">Yüz yüze sınav ve belge</div><div class="note" style="margin-top:3px">Çok yüksek ranklarda açılır. Aldığın eğitimleri uzun yazılı metinlerle anlatırsın; gerçek sertifika ve işe alımda değeri olan belge alırsın.</div></div></div></section>
       <section class="blk"><h2 class="h2">Okuma kaydı</h2>
         <div class="card sync"><div class="sync-h"><i class="${sy[0]}"></i>${sy[1]}</div><p class="note" style="margin-top:6px;font-size:13px">${sy[2]}</p>
@@ -3184,21 +3256,21 @@ body.in-reader #toast{bottom:92px}
   };
 
   R.rank = () => {
-    const award = (P.pts / 10000).toLocaleString('tr-TR', { maximumFractionDigits: 2 });
-    const x = rankInfo(P.pts), r = x.r;
+    const T = totalPts(), ot = otherRec().pts, x = rankInfo(T), r = x.r;
+    const award = (T / 10000).toLocaleString('tr-TR', { maximumFractionDigits: 2 });
     return `<div class="bar">${back('profil')}<span class="cap">Rank ve ödüller</span><span class="ib-sp"></span></div>
   <div class="wrap thin page" style="padding-top:8px">
     <section class="rk-hero"><button type="button" class="rk-em" data-act="rankShow" aria-label="${esc(r.ad)} amblemini büyüt">${rankImg(x.i, 184)}</button>
       <div class="cap gold" style="margin-top:4px">${r.k}. klasman · ${r.cev}</div>
-      <h1 class="d rk-h">${esc(r.ad)}</h1><div class="rk-pt">${fmtN(P.pts)} puan</div>
+      <h1 class="d rk-h">${esc(r.ad)}</h1><div class="rk-pt">${fmtN(T)} puan</div>${ot ? `<div class="note" style="margin-top:4px">${BOOK.title} ${fmtN(P.pts)} · Sınav kitapçığı ${fmtN(ot)}</div>` : ''}
       <div class="rk-go">${rankTrack(x)}<div class="rk-gl"><span>${esc(r.ad)}</span><span>${x.n ? esc(x.n.ad) : ''}</span></div></div>
       <p class="note" style="margin-top:8px;max-width:420px;font-size:13px">${esc(rankNext(x))}</p></section>
     <section class="blk"><h2 class="h2">Rank yolu</h2><p class="note" style="font-size:13px;margin-top:4px">On sekiz cevher üçer üçer altı klasmana ayrılır; her cevherin dört mertebesi var: yetmiş iki rank. Rank toplam puanına bağlıdır; puan düşmez, rank da düşmez. Elmas’ın üstündeki altı taş elmastan da nadirdir.</p>${rankRoad(x.i)}</section>
     <section class="blk"><h2 class="h2">Puan nasıl birikir</h2>
       <div class="pcards"><div class="card"><div class="cap gold">Kitap</div><div class="ls">İlk sayfa <b>+10</b><br>İki sayfada bir <b>+1</b><br>Parça sonu <b>×5</b><br>Bölüm sonu <b>×15</b><br>Kitap sonu <b>×100</b></div></div><div class="card"><div class="cap gold">Video</div><div class="ls">Her dakika <b>+12</b><br>Video sonu <b>+100</b><br>Set sonu <b>+8.000</b></div></div></div>
-      <div class="sandnote">Sayfa, basılı bir kitabın sayfasıdır (13,5 × 21 cm, 33 satır); yazıyı büyütsen de küçültsen de sayfa sayısı değişmez. İlk iki sayfan 10’ar puan, sonraki ikisi 11’er: her iki sayfada bir sayfanın değeri 1 artar. Bir sayfa ekranda en az 40 saniye kalırsa sayılır; daha hızlı geçilen sayfa puan getirmez (yarısı boş kalan son sayfada bu süre kısalır). Aynı sayfayı yeniden okumak puanı artırmaz. Parça, bölüm ve kitap bitince o anki sayfa değerinin 5, 15 ve 100 katı bonus gelir. Reels az puan getirir; rank, asıl emeğin verildiği kitaplara ve videolara bağlı kalır.</div></section>
+      <div class="sandnote">Sayfa, basılı bir kitabın sayfasıdır (13,5 × 21 cm, 33 satır); yazıyı büyütsen de küçültsen de sayfa sayısı değişmez. İlk iki sayfan 10’ar puan, sonraki ikisi 11’er: her iki sayfada bir sayfanın değeri 1 artar. Her kitap kendi ilk sayfasından, 10 puandan sayar; sınav kitapçığı da öyle. Rankın kitapların toplam puanına bakar. Bir sayfa ekranda en az 40 saniye kalırsa sayılır; daha hızlı geçilen sayfa puan getirmez (yarısı boş kalan son sayfada bu süre kısalır). Aynı sayfayı yeniden okumak puanı artırmaz. Parça, bölüm ve kitap bitince o anki sayfa değerinin 5, 15 ve 100 katı bonus gelir. Reels az puan getirir; rank, asıl emeğin verildiği kitaplara ve videolara bağlı kalır.</div></section>
     <section class="blk"><h2 class="h2">Büyük ödüller</h2>
-      <div class="card aw"><svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true" focusable="false"><rect x="2" y="2" width="40" height="50" rx="3" fill="#5E4413"/><rect x="7" y="7" width="30" height="40" rx="1" fill="none" stroke="#E9D3A3" stroke-width="1"/><polygon points="22,15 30,19.5 30,28.5 22,33 14,28.5 14,19.5" fill="none" stroke="#E9D3A3" stroke-width="1.2"/><path d="M14 40h16" stroke="#E9D3A3" stroke-width="1"/></svg><div style="flex:1"><b>1.000.000 puan</b><small>Sertifika ve plaket, adresine gönderilir · %${award}</small><div class="track" style="height:4px;margin-top:8px"><i style="width:${Math.min(100, P.pts / 10000)}%;background:var(--goldm)"></i></div></div></div>
+      <div class="card aw"><svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true" focusable="false"><rect x="2" y="2" width="40" height="50" rx="3" fill="#5E4413"/><rect x="7" y="7" width="30" height="40" rx="1" fill="none" stroke="#E9D3A3" stroke-width="1"/><polygon points="22,15 30,19.5 30,28.5 22,33 14,28.5 14,19.5" fill="none" stroke="#E9D3A3" stroke-width="1.2"/><path d="M14 40h16" stroke="#E9D3A3" stroke-width="1"/></svg><div style="flex:1"><b>1.000.000 puan</b><small>Sertifika ve plaket, adresine gönderilir · %${award}</small><div class="track" style="height:4px;margin-top:8px"><i style="width:${Math.min(100, T / 10000)}%;background:var(--goldm)"></i></div></div></div>
       <div class="card aw"><svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true" focusable="false"><rect x="2" y="2" width="40" height="50" rx="3" fill="#16166B"/><rect x="6" y="6" width="32" height="42" rx="1" fill="none" stroke="#C9A45C" stroke-width="1"/><rect x="9" y="9" width="26" height="36" rx="1" fill="none" stroke="#C9A45C" stroke-width=".5"/><polygon points="22,15 30,19.5 30,28.5 22,33 14,28.5 14,19.5" fill="#C9A45C"/><path d="M14 40h16" stroke="#C9A45C" stroke-width="1"/></svg><div style="flex:1"><b>10.000.000 puan</b><small>Daha özel sertifika ve plaket</small></div></div></section>
     <section class="blk"><p class="r" style="font-size:19px;line-height:1.4;font-style:italic;text-align:center;color:var(--mut2)">“${esc(rankShareText(x.i))}”</p><button type="button" class="btn-o" data-act="shareRank" style="width:100%;margin-top:14px;height:50px;font-size:14px">Rankını arkadaşlarınla paylaş</button></section>
   </div>`;
@@ -3254,6 +3326,7 @@ body.in-reader #toast{bottom:92px}
 
   /* ---------- Çizim ---------- */
   const app = $('#app'), view = $('#view');
+  const ESKI_KEY = 'kenz-kitapcik-puan-v1';
   function setTheme() {
     if (route === 'okuyucu') return;
     const bg = route === 'reels' ? '#05050E' : '#ECE5D9';
@@ -3276,9 +3349,14 @@ body.in-reader #toast{bottom:92px}
     view.innerHTML = R[route]();
     markNav();
     setTheme();
-    const mp = $('#me-pts'); if (mp) mp.textContent = RANKS[rankAt(P.pts)].ad + ' · ' + fmtN(P.pts) + ' puan';
+    const T = totalPts(), mp = $('#me-pts'); if (mp) mp.textContent = RANKS[rankAt(T)].ad + ' · ' + fmtN(T) + ' puan';
     /* başka cihazda kazanılan puan da rank atlatabilir; tanıtım sayfasında beklenir */
-    if (route !== 'giris' && !BOOK.noPts) RankUp.check(500);
+    if (route === 'giris') return;
+    /* Kitapçığın puansız günlerinde okunan sayfalar sayıldıysa bir kez söylenir: rank yükseldiyse rank ekranında, yoksa kısa yazıyla */
+    const n = ESKI && store.get(ESKI_KEY) !== '1' ? 'Kitapçıkta okuduğun ' + fmtN(ESKI.np) + ' sayfa sayıldı: +' + fmtN(ESKI.pts) + ' puan' : '';
+    if (n && RankUp.seen() < 0) RankUp.mark(rankAt(T - ESKI.pts));
+    const up = RankUp.check(500, n);
+    if (n && (up || route !== 'okuyucu')) { store.set(ESKI_KEY, '1'); if (!up) setTimeout(() => toast(n), 600); }
   }
   const typing = () => { const a = document.activeElement; return !!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') && view.contains(a)); };
   function softRender() { if (route !== 'okuyucu' && route !== 'giris' && !typing() && !Share.isOpen() && !RankUp.isOpen()) render(); }
@@ -3357,9 +3435,9 @@ body.in-reader #toast{bottom:92px}
       return false;
     },
     invite: () => { toast('Tanıtım sürümünde davet gönderilmez.'); return false; },
-    shareRank: () => { Share.open({ rank: rankAt(P.pts) }); return false; },
-    rankShow: () => { RankUp.show(rankAt(P.pts), -1, true); return false; },
-    shareProfile: () => { copy('KENZ · Emre · ' + RANKS[rankAt(P.pts)].ad + ' · ' + fmtN(P.pts) + ' puan', () => toast('Profil özeti panoya kopyalandı.'), () => toast('Panoya kopyalanamadı.')); return false; },
+    shareRank: () => { Share.open({ rank: rankAt(totalPts()) }); return false; },
+    rankShow: () => { RankUp.show(rankAt(totalPts()), -1, true); return false; },
+    shareProfile: () => { const T = totalPts(); copy('KENZ · Emre · ' + RANKS[rankAt(T)].ad + ' · ' + fmtN(T) + ' puan', () => toast('Profil özeti panoya kopyalandı.'), () => toast('Panoya kopyalanamadı.')); return false; },
     unlock: () => { S.locked = false; toast('Tanıtım sürümü: ödeme alınmadı, önizleme açıldı.'); },
     like: () => { S.liked = !S.liked; },
     keep: () => { S.kept = !S.kept; },
