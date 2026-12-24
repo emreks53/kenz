@@ -382,6 +382,9 @@ a.pt-r:hover .pt-t{color:var(--ink)}
 .rdr-flow .sekil.ar{width:min(100%,calc((var(--ph) - 2.5em)*var(--ar)));aspect-ratio:var(--ar);margin:1em auto calc(1em + 32px);contain:size layout}
 .rdr-flow .sekil.ar.dar{width:min(88%,calc((var(--ph) - 2.5em)*var(--ar)))}
 .rdr-flow .sekil.ar img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+/* resmi henüz gelmemiş şekil: yeri bellidir, boş durur */
+.rdr-flow .sekil img:not([src]){background:var(--rbox2);color:transparent}
+.rdr-fig .fg-sc img:not([src]){background:transparent;color:transparent}
 
 /* Çizim: telefon eninde çizilmiş şekil (svg), renklerini zeminden alır; yazısı okunur boydadır, büyüt düğmesi yoktur */
 .rdr{--c-parla:#D59A1E;--c-mavi:#2F5FB3;--c-kirmizi:#B3402E;--c-yesil:#2E7D4F;--c-turuncu:#C2701C;--c-mor:#6B4BA3;--c-oksijen:#C8372D;--c-hidrojen:#FFFFFF;--c-karbon:#2B2B33;--c-azot:#2F5FB3}
@@ -453,12 +456,16 @@ a.pt-r:hover .pt-t{color:var(--ink)}
 .rdr-flow .ky{color:var(--rgl);font-weight:700}
 .rdr-flow pre .kp{color:var(--rink);font-weight:600}
 .rdr-flow pre .kc{color:var(--rmut);font-style:italic}
+.rdr-flow pre .hu{color:var(--c-yesil)}
+.rdr-flow pre.kod[data-ad]:not(.dene)::before{content:attr(data-ad);display:block;margin:0 0 .4em;font:550 13px/1.3 var(--fu);letter-spacing:.02em;color:var(--rmut)}
+.rdr-flow pre.kod.cok[data-ad]:not(.dene)::before{margin-left:-1.4em}
 .rdr-flow pre.ekran{border-color:#17173F;background:#17173F;color:#F4EFE6}
 .rdr.dark .rdr-flow pre.ekran{border-color:var(--rline);background:#06060F}
 .rdr-flow pre.ekran::before{content:attr(data-ad);display:block;margin:0 0 .35em;font:550 13px/1.3 var(--fu);letter-spacing:.02em;color:#D9B878}
 .rdr-flow pre.hata,.rdr.dark .rdr-flow pre.hata{border-color:#C0695D;color:#FFB4A6}
 .rdr-flow pre.hata::before{color:#FFB4A6}
-.rdr-flow pre.ekran mark{color:#1D1B2C}
+.rdr-flow pre.ekran .gir{color:#D9B878;font-weight:700}
+.rdr-flow pre.ekran mark,.rdr-flow pre.ekran mark .gir,.rdr-flow pre.ekran .gir mark{color:#1D1B2C}
 .rdr-flow pre+pre{margin-top:-.4em}
 .rdr-flow .kutu pre,.rdr-flow .cevap pre{margin-left:-8px;margin-right:-8px}
 .rdr-flow .kutu .cevap pre{--kz:max(12px,calc(var(--rz)*.68),min(calc(var(--rz)*.86),calc((var(--cw) - 80px)/23.2)))}
@@ -482,7 +489,8 @@ a.pt-r:hover .pt-t{color:var(--ink)}
 .rdr-flow .dn-s{display:none;gap:6px;padding:0 10px 10px;border:solid var(--rgold);border-width:0 1px;background:var(--rbox2)}
 @media (pointer:coarse){.rdr-flow .deneme.acik .dn-s{display:flex}}
 .rdr-flow .dn-s button{flex:1 1 0;min-width:0;height:44px;padding:0;border:1px solid var(--rline);border-radius:8px;background:var(--rbg);color:var(--rfg);font:500 17px/1 var(--fm);cursor:pointer;touch-action:manipulation}
-.rdr-flow .dn-s button:first-child{flex-grow:1.7;font-size:15px}
+.rdr-flow .dn-s button.kel{flex-grow:1.7;font-size:15px}
+@media (max-width:379px){.rdr-flow .dn-s.yedi{flex-wrap:wrap}.rdr-flow .dn-s.yedi button{flex:1 1 21%}}
 .rdr-flow .dn-b{display:flex;gap:8px;justify-content:flex-end;padding:8px 10px;border:1px solid var(--rgold);border-top-color:var(--rline);border-radius:0 0 10px 10px;background:var(--rbox)}
 .rdr-flow .dn-b button{height:44px;padding:0 16px;border:1px solid var(--rline);border-radius:22px;background:transparent;color:var(--rink);font:550 14.5px/1 var(--fu);cursor:pointer;touch-action:manipulation}
 .rdr-flow .dn-b button.pri{min-width:104px;border-color:var(--rink);background:var(--rink);color:var(--rbg)}
@@ -498,6 +506,94 @@ a.pt-r:hover .pt-t{color:var(--ink)}
 .rdr-flow code{font:500 .86em/1 var(--fm);font-variant-ligatures:none;color:var(--rink);overflow-wrap:anywhere;-webkit-hyphens:manual;hyphens:manual}
 .rdr-flow strong code{font-weight:700}
 .rdr-flow em code{font-style:normal}
+/* Sesli kitap (src/ses.js): dokununca okunan söz (.en), tek başına duran cümle (.cumle), alıştırma (.is; düğmeleri .al'in içinde kurulur) */
+.rdr{--oynat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 1.2v9.6L11 6z'/%3E%3C/svg%3E")}
+.rdr-flow [lang="en"]{-webkit-hyphens:manual;hyphens:manual}
+.rdr-flow .ing,.rdr-flow .en{font-weight:600;font-style:normal;color:var(--rink)}
+.rdr-flow .en{padding:.1em .34em .14em .24em;border-radius:.36em;background:var(--rbox);cursor:pointer;touch-action:manipulation;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rdr-flow .kutu .en,.rdr-flow .cevap .en,.rdr-flow .al .en,.rdr-flow .tablo th .en{background:var(--rbg)}
+.rdr-flow h1 .en,.rdr-flow h2 .en,.rdr-flow h3 .en,.rdr-flow h4 .en{padding:0;background:none;font-weight:inherit}
+.rdr-flow .en>.f:first-child::before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:.24em;vertical-align:.02em;background:var(--rgold);-webkit-mask:var(--oynat) center/contain no-repeat;mask:var(--oynat) center/contain no-repeat}
+.rdr-flow .en.calan,.rdr-flow .en:active{background:var(--c-parla);color:#1F1D33}
+.rdr-flow .en.calan>.f::before,.rdr-flow .en:active>.f::before{background:#1F1D33}
+.rdr-flow .cumle{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 11px;margin:1.1em 0 1.2em;padding:10px;border-radius:12px;background:var(--rbox);cursor:pointer;-webkit-column-break-inside:avoid;break-inside:avoid}
+.rdr-flow .kutu .cumle,.rdr-flow .cevap .cumle,.rdr-flow .al .cumle{background:var(--rbg)}
+.rdr-flow .cumle p{margin:0;font-size:1.1em;font-weight:600;line-height:1.32;color:var(--rink);text-align:left;text-wrap:balance}
+.rdr-flow .cumle p.not{font:400 max(15px,calc(var(--rz)*.84))/1.4 var(--fu);color:var(--rmut)}
+.rdr-flow .cumle.once:not(.acik)>p:not(.not),.rdr-flow .cumle.once.acik>.not{display:none}
+.rdr-flow .cal,.rdr-flow .yavas,.rdr-flow .kart,.rdr-flow .halka,.rdr-flow .dugme{margin:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.rdr-flow .cal{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--rink);color:var(--rbg)}
+.rdr-flow .cal svg{width:19px;height:19px;margin-left:3px;fill:currentColor}
+.rdr-flow .cal.calan{background:var(--c-parla);color:#1F1D33}
+.rdr-flow .yavas{min-height:44px;padding:0 11px;border:1px solid var(--rline);border-radius:10px;background:none;color:var(--rfg);font:500 14px/1 var(--fu)}
+.rdr-flow .yavas.calan{border-color:var(--c-parla);color:var(--rink)}
+.rdr-flow .ses-not{margin:.6em 0 1em;font:400 14px/1.45 var(--fu);color:var(--rmut);text-align:left}
+.rdr-flow .cumle+.ses-not{margin-top:-.6em}
+.rdr-flow .is>:not(.al){display:none}
+.rdr-flow .al{margin:1.4em 0 1.5em;padding:13px 14px 16px;border:1px solid var(--rgold);border-radius:12px;background:var(--rbox);text-align:left;-webkit-hyphens:manual;hyphens:manual}
+.rdr-flow .kutu .al,.rdr-flow .cevap .al{margin:.9em 0;background:var(--rbox2)}
+.rdr-flow .al p{margin:0}
+.rdr-flow .al .is-ad{display:flex;justify-content:space-between;gap:12px;font:500 14px/1.4 var(--fu);color:var(--rmut);font-variant-numeric:lining-nums tabular-nums!important}
+.rdr-flow .al .is-tr{margin-top:.35em;font-size:1.1em;font-weight:600;line-height:1.32;color:var(--rfg);text-wrap:balance}
+.rdr-flow .al .is-tr:empty,.rdr-flow .al .is-soz:empty{display:none}
+.rdr-flow .al .is-soz{margin-top:12px;font:400 15px/1.5 var(--fu);color:var(--rmut)}
+.rdr-flow .al .is-soz.iyi{color:var(--c-yesil);font-weight:500}
+.rdr-flow .al .is-soz.dur{color:var(--c-kirmizi)}
+.rdr-flow .al ol,.rdr-flow .al ul{list-style:none;margin:14px 0 0;padding:0}
+.rdr-flow .al .cumle{margin:14px 0 0}
+.rdr-flow .yuva,.rdr-flow .deste{display:flex;flex-wrap:wrap;gap:8px 6px}
+.rdr-flow .yuva li{display:grid;place-items:center;min-width:44px;min-height:40px;padding:0 6px;border-bottom:2px solid var(--rline);font-size:1.1em;font-weight:600;line-height:1;color:var(--rink)}
+.rdr-flow .yuva li.siradaki{border-bottom-color:var(--c-parla)}
+.rdr-flow .yuva li.dolu{border-bottom-color:transparent;animation:kon .22s ease-out}
+.rdr-flow .deste{gap:8px;margin-top:14px}
+.rdr-flow .kart{min-width:48px;min-height:48px;padding:0 13px;border:1px solid var(--rgold);border-radius:10px;background:var(--rbg);color:var(--rink);font:600 max(17px,calc(var(--rz)*.98))/1 var(--rf)}
+.rdr-flow .kart small{margin-right:8px;font:600 1.1em/1 var(--fd);color:var(--rgl)}
+.rdr-flow .kart.bitti{visibility:hidden}
+.rdr-flow .numara .kart.bitti{visibility:visible;opacity:.35}
+.rdr-flow .kart.ipucu{border:2px solid var(--c-parla)}
+.rdr-flow .kart.yanlis{animation:salla .3s}
+.rdr-flow .sayilar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 2px}
+.rdr-flow .sayilar li{display:grid;justify-items:center;gap:6px;padding:8px 4px 6px;border-radius:10px;font-weight:600;line-height:1;color:var(--rink)}
+.rdr-flow .sayilar li b{min-width:26px;min-height:32px;border-bottom:2px solid var(--rline);font:600 28px/30px var(--fd);text-align:center;color:var(--rink)}
+.rdr-flow .sayilar li.siradaki{background:var(--rbg)}
+.rdr-flow .sayilar li.siradaki b{border-bottom-color:var(--c-parla)}
+.rdr-flow .sayilar li.dolu b{border-bottom-color:transparent;animation:kon .22s ease-out}
+.rdr-flow .halka{position:relative;display:grid;place-items:center;width:112px;height:112px;margin:16px auto 0;padding:0;border:0;border-radius:50%;background:none;color:var(--rink);font:600 16px/1.15 var(--fu)}
+.rdr-flow .halka svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:var(--rbg)}
+.rdr-flow .halka .yol{stroke:var(--rline);stroke-width:6}
+.rdr-flow .halka .dolan{fill:none;stroke:var(--c-parla);stroke-width:6;stroke-linecap:round;stroke-dasharray:302;stroke-dashoffset:302}
+.rdr-flow .halka span{position:relative}
+.rdr-flow .al .en-cevap{margin-top:14px;font-size:1.2em;font-weight:600;line-height:1.3;color:var(--rink);text-align:center;text-wrap:balance}
+.rdr-flow .soyle .is-soz,.rdr-flow .sohbet .is-soz{text-align:center}
+.rdr-flow .iki{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.rdr-flow .dugme{min-height:48px;padding:0 14px;border:1px solid var(--rgold);border-radius:10px;background:var(--rbg);color:var(--rink);font:550 15px/1.2 var(--fu)}
+.rdr-flow .dugme.ana{border-color:var(--rink);background:var(--rink);color:var(--rbg)}
+.rdr-flow .dugme.basla{display:block;width:100%;margin-top:14px}
+.rdr-flow .soylenen li{margin-top:10px;line-height:1.5}
+.rdr-flow .yz-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px}
+.rdr-flow .yz-f textarea{display:block;box-sizing:border-box;width:100%;min-height:50px;margin:0;padding:12px;border:1px solid var(--rgold);border-radius:10px;outline:0;resize:none;overflow:hidden;background:var(--rbg);color:var(--rfg);font:400 max(16px,calc(var(--rz)*.96))/1.3 var(--rf)}
+.rdr-flow .yz-f textarea:focus{border-color:var(--rink);box-shadow:0 0 0 1px var(--rink)}
+.rdr-flow .yz-f textarea::placeholder{color:var(--rmut);opacity:1}
+.rdr-flow .goster{margin-top:12px}
+.rdr-flow .siklar{display:grid;gap:8px;margin-top:12px}
+.rdr-flow .siklar .dugme{padding:10px 14px;color:var(--rfg);font:400 max(16px,calc(var(--rz)*.94))/1.35 var(--rf);text-align:left}
+.rdr-flow .siklar .dugme.dogru{border:2px solid var(--c-yesil);color:var(--c-yesil);font-weight:600}
+.rdr-flow .siklar .dugme.elendi{opacity:.45;text-decoration:line-through}
+.rdr-flow .al .konusma{display:grid;gap:10px}
+.rdr-flow .al .konusma:empty{display:none}
+.rdr-flow .konusma li{justify-self:start;max-width:88%;padding:8px 13px 10px;border-radius:14px 14px 14px 4px;background:var(--rbg);line-height:1.42}
+.rdr-flow .konusma li.sen{justify-self:end;border-radius:14px 14px 4px 14px;background:none;box-shadow:inset 0 0 0 1px var(--rgold)}
+.rdr-flow .konusma li::before{content:attr(data-ad);display:block;font:500 13px/1.4 var(--fu);color:var(--rmut)}
+.rdr-flow .konusma .en{padding:0;border-radius:4px;background:none;font-weight:400;color:var(--rfg)}
+.rdr-flow .konusma .en.calan,.rdr-flow .konusma .en:active{background:var(--c-parla);color:#1F1D33}
+.rdr-flow .konusma .yaziyor .en{position:relative;display:inline-block;width:2.6em;height:1.42em;overflow:hidden;white-space:nowrap;background:none;color:transparent;vertical-align:top}
+.rdr-flow .konusma .yaziyor .en>.f::before{background:var(--rgold)}
+.rdr-flow .konusma .yaziyor .en::after{content:"…";position:absolute;left:1em;bottom:.18em;padding:0 .4em 0 0;color:var(--rink);font-size:1.3em;line-height:1}
+.rdr-flow .sira{margin-top:14px;padding-top:12px;border-top:1px solid var(--rline)}
+.rdr-flow .al [hidden]{display:none}
+@keyframes kon{from{transform:translateY(14px);opacity:.2}}
+@keyframes salla{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@media (prefers-reduced-motion:reduce){.rdr-flow .al *{animation:none!important}}
 /* Üs, alt yazı, kök, kesir. "gz": gözle görülmeyen harf (√, /); metinde durur ki okunan ve paylaşılan yazı doğru kalsın */
 .rdr-flow sup,.rdr-flow sub{font-size:.68em;line-height:0}
 .rdr-flow sup{vertical-align:.48em}
@@ -1083,11 +1179,30 @@ body.in-reader #toast{bottom:92px}
      (bölüm × 1000 + bölümdeki sıra): başa bir bölüm girse, bir bölüm uzasa öteki bölümlerde kazanılan sayfalar yerinde kalır. */
   const YENI = [
     /* YENI-KITAPLAR-BASI */
-    {id:'insan-yonetimi',title:'İnsan Yönetimi',raf:'Herkese eğitimler',plan:6,h:12545,tanitim:'Sen bir akşam gelmezsen salon yürür mü? Beş altı kişilik bir ekibin başına geçiyorsun. Kitabı bitirince işi dağıtır, takip eder, geri bildirim verir, anlaşmazlığı çözer ve zor kararı alırsın.',pages:15,chaps:[{n:1,name:'Yeni şef',m:1}],parts:[{c:1,n:1,name:'En iyi garsonun en kötü akşamı',g:15}]},
-    {id:'ikna-sanati',title:'İkna Sanatı',raf:'Herkese eğitimler',plan:10,h:14460,tanitim:'Haklıydın, anlattın. Neden hayır dedi? Kitabı bitirince karşındakinin derdini bulur, teklifini ona göre kurarsın. Kimseyi kandırmaz, kendin de kandırılmazsın.',pages:17,chaps:[{n:1,name:'Haklıydın, neden olmadı?',m:1}],parts:[{c:1,n:1,name:'Kırk yıl, on parmak',g:17}]},
-    {id:'para-yonetimi-ve-yatirim',title:'Para Yönetimi ve Yatırım',raf:'Herkese eğitimler',plan:7,h:36702,tanitim:'Aynı maaşı alan iki kişiden biri neden rahat, öbürü neden borçlu? Kitabı bitirince bütçeni kurar, borcunu bitirir, birikimini korur, önüne gelen krediyi, sigortayı ve yatırım teklifini sorguya çekersin.',pages:40,chaps:[{n:1,name:'Paran nerede?',m:3}],parts:[{c:1,n:1,name:'Aynı maaş, iki ayrı hayat',g:14},{c:1,n:2,name:'Ay sonu neden hep sürpriz?',g:14},{c:1,n:3,name:'Ferit’in sırrı ne?',g:12}]},
-    {id:'hitabet-ve-sunum',title:'Hitabet ve Sunum',raf:'Herkese eğitimler',plan:6,h:23286,tanitim:'Sen kürsüdeyken salon ne görüyor? Kitabı bitirince istenen konuda, istenen topluluğun önünde, verilen sürede konuşmanı tek başına hazırlar, yapar ve ardından gelen soruları cevaplarsın.',pages:29,chaps:[{n:1,name:'Dizlerin titrerken',m:2}],parts:[{c:1,n:1,name:'Yanlış numara',g:15},{c:1,n:2,name:'Kronometre',g:14}]},
-    {id:'kendi-isini-kurmak',title:'Kendi İşini Kurmak',raf:'Herkese eğitimler',plan:7,h:34679,tanitim:'Kendi işini kurmak isteyen önce ne yapmalı, sonra ne yapmalı? Kitabı bitirince fikrini küçük bir denemeyle sınar, fiyatını ve başabaşını kendin hesaplar, işini resmen kurar, ilk yılın sonunda kararını sayıya bakarak verirsin.',pages:38,chaps:[{n:1,name:'İlk hafta',m:3}],parts:[{c:1,n:1,name:'Altı satır',g:14},{c:1,n:2,name:'Rakibim yok',g:11},{c:1,n:3,name:'Gemileri yakmak',g:13}]},
+    {id:'ultra-odaklanma',title:'Ultra Odaklanma',raf:'Herkese eğitimler',plan:7,h:26176,tanitim:'Dikkatin kaçmasını kimse durduramıyorsa, iyi odaklanan insan ne yapıyor? Kitabı bitirince hangi iş olursa olsun başına oturur, odak oturumunu tek başına kurar ve dikkatin dağılınca işine hemen dönersin.',pages:27,chaps:[{n:1,name:'Dikkat neden kaçar?',m:2}],parts:[{c:1,n:1,name:'Kimsenin okumadığı sayfa',g:14},{c:1,n:2,name:'Güvercin neden döner?',g:13}]},
+    {id:'zaman-yonetimi',title:'Zaman Yönetimi',raf:'Herkese eğitimler',plan:6,h:28195,tanitim:'Planı neden yapıyoruz da plana neden uymuyoruz? Kitabı bitirince haftanı yarım saatte planlar, bozulan planı aynı gün onarır ve hafta sonunda neyi düzelteceğini bilirsin.',pages:32,chaps:[{n:1,name:'Plan neden tutmaz?',m:2}],parts:[{c:1,n:1,name:'Neden hep çarşamba?',g:17},{c:1,n:2,name:'Kaç saatin yok?',g:15}]},
+    {id:'anlayarak-hizli-okuma',title:'Anlayarak Hızlı Okuma',raf:'Herkese eğitimler',plan:6,h:29892,tanitim:'Hem daha hızlı okuyup hem daha iyi anlamak mümkün mü? Kitabı bitirince hızını metne göre kendin seçer, okuduğunu bir dakikada anlatırsın.',pages:36,chaps:[{n:1,name:'Hız nereden gelir?',m:3}],parts:[{c:1,n:1,name:'Boş yere bakan göz',g:12},{c:1,n:2,name:'Bir buçuk dakikada bir kitap',g:12},{c:1,n:3,name:'Aynı okur, iki mektup',g:12}]},
+    {id:'insan-yonetimi',title:'İnsan Yönetimi',raf:'Herkese eğitimler',plan:6,h:12541,tanitim:'Sen bir akşam gelmezsen salon yürür mü? Beş altı kişilik bir ekibin başına geçiyorsun. Kitabı bitirince işi dağıtır, takip eder, geri bildirim verir, anlaşmazlığı çözer ve zor kararı alırsın.',pages:16,chaps:[{n:1,name:'Yeni şef',m:1}],parts:[{c:1,n:1,name:'En iyi garsonun en kötü akşamı',g:16}]},
+    {id:'duygusal-zeka',title:'Duygusal Zekâ',raf:'Herkese eğitimler',plan:6,h:34707,tanitim:'Bütün gece yabancıları sakinleştiren adam, sabah evde kardeşine neden iki dakikada bağırıyor? Kitabı bitirince kendi duygunu bir dakikada okur, karşındakinin duygusunu tahminle değil sorarak öğrenir, ortam gerilince doğru sözü bulursun.',pages:39,chaps:[{n:1,name:'Çağrı',m:3}],parts:[{c:1,n:1,name:'Düğme',g:14},{c:1,n:2,name:'Tamam.',g:12},{c:1,n:3,name:'Elimde değil',g:13}]},
+    {id:'ikna-sanati',title:'İkna Sanatı',raf:'Herkese eğitimler',plan:10,h:14461,tanitim:'Haklıydın, anlattın. Neden hayır dedi? Kitabı bitirince karşındakinin derdini bulur, teklifini ona göre kurarsın. Kimseyi kandırmaz, kendin de kandırılmazsın.',pages:18,chaps:[{n:1,name:'Haklıydın, neden olmadı?',m:1}],parts:[{c:1,n:1,name:'Kırk yıl, on parmak',g:18}]},
+    {id:'yapay-zekayi-kullanmak',title:'Yapay Zekâyı Kullanmak',raf:'Herkese eğitimler',plan:6,h:35590,tanitim:'Çok şey okumuş, ama ne zaman uydurduğunu söylemeyen bir yardımcıyla nasıl çalışılır? Altı odalı bir pansiyonun danışma masasına oturuyorsun. Kitabı bitirince yapay zekâya vereceğin işi seçer, doğru tarif eder ve sonucunu denetlersin.',pages:42,chaps:[{n:1,name:'Her şeyi okumuş yardımcı',m:3}],parts:[{c:1,n:1,name:'Gizli Şelale',g:15},{c:1,n:2,name:'Masanın üstü',g:13},{c:1,n:3,name:'Kolay sandığın iş',g:14}]},
+    {id:'ogrenmeyi-ogrenmek',title:'Öğrenmeyi Öğrenmek',raf:'Herkese eğitimler',plan:6,h:25336,tanitim:'Çalışıyorsun, ama aklında kalmıyor. Neden? Kitabı bitirince sınavın tarihini duyduğun gün geriye doğru plan kurar, doğru yöntemle çalışır, ne bildiğini kendin ölçer ve sınava zamanında hazır girersin.',pages:29,chaps:[{n:1,name:'Çalıştığım neden aklımda kalmıyor?',m:2}],parts:[{c:1,n:1,name:'Arka koltuk',g:15},{c:1,n:2,name:'Yakıt göstergesi',g:14}]},
+    {id:'para-yonetimi-ve-yatirim',title:'Para Yönetimi ve Yatırım',raf:'Herkese eğitimler',plan:7,h:36984,tanitim:'Aynı maaşı alan iki kişiden biri neden rahat, öbürü neden borçlu? Kitabı bitirince bütçeni kurar, borcunu bitirir, birikimini korur, önüne gelen krediyi, sigortayı ve yatırım teklifini sorguya çekersin.',pages:41,chaps:[{n:1,name:'Paran nerede?',m:3}],parts:[{c:1,n:1,name:'Aynı maaş, iki ayrı hayat',g:14},{c:1,n:2,name:'Ay sonu neden hep sürpriz?',g:14},{c:1,n:3,name:'Ferit’in sırrı ne?',g:13}]},
+    {id:'hitabet-ve-sunum',title:'Hitabet ve Sunum',raf:'Herkese eğitimler',plan:6,h:23358,tanitim:'Sen kürsüdeyken salon ne görüyor? Kitabı bitirince istenen konuda, istenen topluluğun önünde, verilen sürede konuşmanı tek başına hazırlar, yapar ve ardından gelen soruları cevaplarsın.',pages:28,chaps:[{n:1,name:'Dizlerin titrerken',m:2}],parts:[{c:1,n:1,name:'Yanlış numara',g:14},{c:1,n:2,name:'Kronometre',g:14}]},
+    {id:'elestirel-dusunme',title:'Eleştirel Düşünme ve Karar Verme',raf:'Herkese eğitimler',plan:10,h:48327,tanitim:'Doğru olup olmadığını bilmediğin bir dünyada neye inanacaksın, ne yapacaksın? Kitabı bitirince önüne gelen bir sözü kanıtıyla sınar, bir kararını gerekçesiyle tek kâğıda yazarsın.',pages:56,chaps:[{n:1,name:'Parlayan her şey',m:4}],parts:[{c:1,n:1,name:'Bu yazı seni anlatıyor',g:15},{c:1,n:2,name:'Ağaçtaki sincap',g:13},{c:1,n:3,name:'Hiç yanılmayan tahminci',g:13},{c:1,n:4,name:'2, 4, 6',g:15}]},
+    {id:'aliskanlik-kurmak',title:'Alışkanlık Kurmak',raf:'Herkese eğitimler',plan:6,h:24507,tanitim:'Ne yapacağını biliyorsun, istiyorsun da. Elin neden başka şey yapıyor? Kitabı bitirince istediğin alışkanlığı kurar, istemediğini bırakır, bozulanı onarırsın.',pages:28,chaps:[{n:1,name:'Elini kim yönetiyor?',m:2}],parts:[{c:1,n:1,name:'Boş duvara giden el',g:14},{c:1,n:2,name:'Suyu ayağıyla tutan çocuk',g:14}]},
+    {id:'muzakere-ve-satis',title:'Müzakere ve Satış',raf:'Herkese eğitimler',plan:10,h:25240,tanitim:'İki taraf da masadan kazançlı kalkabilir mi? Kitabı bitirince bir görüşmeye hazırlanır, onu yürütür, anlaşmayı bağlayıp yazıya dökersin. Maaşını, kiranı ve alışverişini de aynı yöntemle konuşursun.',pages:27,chaps:[{n:1,name:'Pazarlıkta kim kazanır?',m:2}],parts:[{c:1,n:1,name:'Dede neden gülümsedi?',g:13},{c:1,n:2,name:'Kova kimin olsun?',g:14}]},
+    {id:'kendi-isini-kurmak',title:'Kendi İşini Kurmak',raf:'Herkese eğitimler',plan:7,h:34679,tanitim:'Kendi işini kurmak isteyen önce ne yapmalı, sonra ne yapmalı? Kitabı bitirince fikrini küçük bir denemeyle sınar, fiyatını ve başabaşını kendin hesaplar, işini resmen kurar, ilk yılın sonunda kararını sayıya bakarak verirsin.',pages:40,chaps:[{n:1,name:'İlk hafta',m:3}],parts:[{c:1,n:1,name:'Altı satır',g:15},{c:1,n:2,name:'Rakibim yok',g:12},{c:1,n:3,name:'Gemileri yakmak',g:13}]},
+    {id:'proje-yonetimi',title:'Proje Yönetimi',raf:'Herkese eğitimler',plan:11,h:22398,tanitim:'İşler neden hep gecikir? Kitabı bitirince başı ve sonu belli ortak bir işi parçalara ayırır, takvimini ve bütçesini kurar, sorunları önceden görür, işi zamanında teslim edip kapatırsın.',pages:27,chaps:[{n:1,name:'Neden hep geç kalırız?',m:2}],parts:[{c:1,n:1,name:'Üç haftada biter',g:14},{c:1,n:2,name:'Yirmi dakikalık gemi',g:13}]},
+    {id:'ingilizce',title:'İngilizce',raf:'Herkese eğitimler',plan:33,h:37045,tanitim:'Kelimeleri bilen, neden konuşamıyor? Kitabı bitirince İngilizce konuşulan bir masaya tercümansız oturur, gelen yazıyı okur, konuşulanı dinler, söz alır ve toplantının özetini İngilizce yazarsın.',pages:54,chaps:[{n:1,name:'Kelimeler hazır, cümle yok',m:4}],parts:[{c:1,n:1,name:'“Ben istiyor içmek kahve”',g:16},{c:1,n:2,name:'Ters dönmeyen iki kelime',g:12},{c:1,n:3,name:'Kayıp kişi',g:12},{c:1,n:4,name:'Do ne yapıyor?',g:14}]},
+    {id:'hafiza-teknikleri',title:'Hafıza Teknikleri',raf:'Herkese eğitimler',plan:10,h:34425,tanitim:'Hafızan mı zayıf, yoksa her şeyi elinde mi taşıyorsun? Kitabı bitirince tanıştığın yirmi kişiyi adıyla uğurlar, elli maddelik bir listeyi baştan sona ve sondan başa sayar, konuşmanın planını kâğıtsız taşırsın.',pages:39,chaps:[{n:1,name:'Elindeki bavul',m:3}],parts:[{c:1,n:1,name:'Fiş makinesi bozulunca',g:14},{c:1,n:2,name:'Altıncı çanta',g:12},{c:1,n:3,name:'Sefer’in numarası',g:13}]},
+    {id:'hayir-demek-ve-sinir-koymak',title:'Hayır Demek ve Sınır Koymak',raf:'Herkese eğitimler',plan:6,h:26804,tanitim:'Hayır dersen seni yine severler mi? Kitabı bitirince kapına gelen isteğe bakar, bedelini kimin ödeyeceğini görür, kırmadan hayır der ve sözünün arkasında durursun.',pages:31,chaps:[{n:1,name:'Olur',m:3}],parts:[{c:1,n:1,name:'Dört harf, iki dakika',g:11},{c:1,n:2,name:'Dokuz hayır',g:10},{c:1,n:3,name:'Aynı dolap',g:10}]},
+    {id:'etkili-yazma',title:'Etkili Yazma',raf:'Herkese eğitimler',plan:8,h:58593,tanitim:'Konuşunca anlaşılıyorsun, yazınca neden anlaşılmıyorsun? Kitabı bitirince okurun nerede takılacağını önceden görür, neyi atacağına karar verir, kendi yazını da başkasının yazısını da açık, kısa ve okunur hâle getirirsin.',pages:64,chaps:[{n:1,name:'Yazı yalnız gider',m:2},{n:2,name:'Tek mesaj',m:3}],parts:[{c:1,n:1,name:'Kurye neden arıyor?',g:16},{c:1,n:2,name:'Kapıdaki kâğıt',g:13},{c:2,n:1,name:'Ne istiyorsun?',g:12},{c:2,n:2,name:'Tabelada dokuz kural',g:11},{c:2,n:3,name:'Herkes kim?',g:12}]},
+    {id:'sosyal-medya-ve-icerik-uretimi',title:'Sosyal Medya ve İçerik Üretimi',raf:'Herkese eğitimler',plan:9,h:39023,tanitim:'Kimsenin tanımadığı biri, bir yabancının on dakikasını nasıl kazanır? Kitabı bitirince kendi kanalını kurar, telefonunla çekip her hafta yayımlar, sayılarını okuyup neyi değiştireceğini bilirsin.',pages:40,chaps:[{n:1,name:'Söz',m:3}],parts:[{c:1,n:1,name:'Üç izlenme',g:13},{c:1,n:2,name:'Kardeş, sen usta mısın?',g:14},{c:1,n:3,name:'Yedi milyon kişi bir gecede nereye gitti?',g:13}]},
+    {id:'yaratici-dusunme-ve-problem-cozme',title:'Yaratıcı Düşünme ve Problem Çözme',raf:'Herkese eğitimler',plan:9,h:30958,tanitim:'Bir iş tıkandığında önündeki duvarın kaçını sen çizdin, öbür tarafa nasıl geçersin? Kitabı bitirince derdi dört sütunlu bir tahtaya yazar, çizili duvarı bulur ve yeni yolu küçük bir denemeyle sınarsın.',pages:40,chaps:[{n:1,name:'Dört duvar',m:3}],parts:[{c:1,n:1,name:'Yarın ekmek yok',g:16},{c:1,n:2,name:'Tam on bir litre',g:12},{c:1,n:3,name:'Lamba söndü',g:12}]},
+    {id:'excel-ve-veri',title:'Excel ve Veriyle Çalışmak',raf:'Herkese eğitimler',plan:10,h:45390,tanitim:'Saha dolu, kasa neden boş? Kitabı bitirince kendi tablonu kurar, o tabloya doğru soruyu sorar ve ondan sonuç çıkarırsın.',pages:54,chaps:[{n:1,name:'Duvardaki kâğıt',m:4}],parts:[{c:1,n:1,name:'15 maç nerede?',g:16},{c:1,n:2,name:'Doğru satır, yanlış telefon',g:13},{c:1,n:3,name:'Hücredeki mayıs',g:13},{c:1,n:4,name:'Tek harf silinmedi',g:12}]},
+    {id:'sifirdan-programlama',title:'Sıfırdan Programlama',raf:'Herkese eğitimler',plan:8,h:24024,tanitim:'Ne demek istediğini bilmeyen bir makineye iş nasıl anlatılır? Bir mahalle kütüphanesinde yeni yardımcısın. Kitabı bitirince her hafta elle yaptığın bir işi küçük bir Python programına devreder, program bozulunca nerede bozulduğunu bulursun.',pages:31,chaps:[{n:1,name:'Harfi harfine',m:2}],parts:[{c:1,n:1,name:'Romanın neden Can’da?',g:15},{c:1,n:2,name:'Birinci satırı kim susturdu?',g:16}],kutu:{kim:'Harfi',hata:'Harfi’nin mektubu',dene:'Harfi’ye yaz'}},
+    {id:'dijital-guvenlik',title:'Dijital Güvenlik',raf:'Herkese eğitimler',plan:8,h:36681,tanitim:'Kilitler bu kadar sağlamken insanlar nasıl soyuluyor? Kitabı bitirince hesaplarını kendin kilitler, bir yakınının telefonu çalınınca ya da hesabı gidince ilk bir saatte ne yapılacağını bilirsin.',pages:44,chaps:[{n:1,name:'Çizik yok',m:3}],parts:[{c:1,n:1,name:'Hikmet Bey’in kilidi',g:15},{c:1,n:2,name:'On bir lira',g:14},{c:1,n:3,name:'Dört hesap',g:15}]},
     /* YENI-KITAPLAR-SONU */
   ];
   const SON_N = 99;
@@ -1566,24 +1681,39 @@ body.in-reader #toast{bottom:92px}
       });
     }
   }
-  /* Açılmış EPUB: paketin dosyaları sitenin kendi dosyaları olarak okunur (web'de ve artifact'te).
-     Sunucular .opf/.xhtml/.ncx vermediği için bu dosyalar adlarının sonuna .xml eklenerek konur. */
-  function dirSource(base) {
-    const td = new TextDecoder('utf-8');
-    const host = (p) => base + p.split('/').map(encodeURIComponent).join('/') + (/\.(opf|xhtml|ncx)$/i.test(p) ? '.xml' : '');
-    async function read(p) {
-      const r = await fetch(host(p));
+  /* Kitabın paketi (scripts/paket.py): metinler ve kapak tek dosyadadır (metin.json), öteki resimler bölüm bölüm durur
+     (resim-b05p1.json), sesler kendi dosyalarındadır. Yollar EPUB'ın içindekilerle aynıdır. */
+  async function paket(base) {
+    const iste = (p, yeni) => fetch(base + p, yeni ? { cache: 'reload' } : undefined);
+    const json = async (ad, yeni) => { const r = await iste(ad + '.json', yeni); if (!r.ok) throw new Error('http ' + r.status); return r.json(); };
+    const k = await json('metin'), gelen = new Map();
+    if (!/rootfile/.test(k.metin['META-INF/container.xml'])) throw new Error('paket');
+    /* Bir bölümün resimleri: ilki istenince hepsi gelir. Gelmezse bir daha istenebilir */
+    function bolum(ad) {
+      if (!gelen.has(ad)) gelen.set(ad, (async () => {
+        let d = await json(ad);
+        if (Object.keys(k.paket).some((p) => k.paket[p] === ad && !d[p])) d = await json(ad, true);   /* kitap yenilenmiş, tarayıcı eski dosyayı saklamış */
+        return new Map(Object.keys(d).map((p) => [p, URL.createObjectURL(new Blob([b64ToBytes(d[p])], { type: resimTuru(p) }))]));
+      })().catch((e) => { gelen.delete(ad); throw e; }));
+      return gelen.get(ad);
+    }
+    async function read(p, yeni) {
+      if (k.resim[p]) return b64ToBytes(k.resim[p]);
+      if (k.paket[p]) return b64ToBytes((await json(k.paket[p]))[p]);
+      const r = await iste(p, yeni);
       return r.ok ? new Uint8Array(await r.arrayBuffer()) : null;
     }
-    return { read, url: host, text: async (p) => { const b = await read(p); return b ? td.decode(b) : null; } };
+    return { read, text: async (p) => k.metin[p] || null, pakette: (p) => !!k.paket[p], resim: async (p) => (await bolum(k.paket[p])).get(p) };
+  }
+  /* Şeklin resmi sayfası yaklaşınca gelir; gelmezse sayfası yeniden açılınca bir daha istenir */
+  function resimKoy(im) {
+    if (im.getAttribute('src')) return;
+    if (im.dataset.yol) Book.z.resim(im.dataset.yol).then((u) => { im.src = u; }, () => {});
+    else im.src = im.dataset.src;
   }
   async function openSource() {
     if (location.protocol !== 'file:') {
-      try {
-        const d = dirSource(BOOK.dir);
-        const t = await d.text('META-INF/container.xml');
-        if (t && /rootfile/.test(t)) return d;
-      } catch (e) { /* açılmış kopya yok: .epub dosyasının kendisi denenir */ }
+      try { return await paket(BOOK.dir); } catch (e) { /* paket yok: .epub dosyasının kendisi denenir */ }
     }
     return unzip(await getBytes(BOOK.src));
   }
@@ -1637,6 +1767,7 @@ body.in-reader #toast{bottom:92px}
     if (!body) { d = new DOMParser().parseFromString(t || '', 'text/html'); body = d.body; }
     return body;
   }
+  const resimTuru = (p) => (/\.png$/i.test(p) ? 'image/png' : /\.jpe?g$/i.test(p) ? 'image/jpeg' : /\.gif$/i.test(p) ? 'image/gif' : /\.webp$/i.test(p) ? 'image/webp' : '');
   function imgDims(b) {
     if (b.length > 24 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) {
       const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
@@ -1659,7 +1790,10 @@ body.in-reader #toast{bottom:92px}
   const CLS = new Set(['ar', 'bolum', 'kicker', 'ust', 'parca', 'kutu', 'tuzak', 'peki', 'resim', 'doruk', 'nefes', 'tablo', 'sag', 'toplam', 'soru', 'no', 'cevap', 'etiket', 'gloss', 'sekil', 'genis', 'dar', 'sik', 'liste', 'acik', 'derin', 'yz', 'sb',
     /* yeni kitapların işaretleri (scripts/kitap_md.py) */
     'cozum', 'sinav', 'kisa', 'uzun', 'dize', 'secenek', 'yan', 'cizim', 'meb', 'f', 'kok', 'kesir', 'gz', 'bos', 'yk',
-    'kod', 'ekran', 'hata', 'dene', 'cok', 'sa', 'ky', 'kp', 'kc']);
+    'kod', 'ekran', 'hata', 'dene', 'cok', 'duz', 'sa', 'ky', 'kp', 'kc', 'hu', 'gir',
+    'en', 'ing', 'cumle', 'once', 'is', 'kur', 'paket', 'numara', 'soyle', 'sohbet', 'yaz', 'dinle', 'is-tr', 'is-en', 'dn', 'dogru']);
+  /* Metnin veri öznitelikleri: sesin yeri, okurun söyleme süresi, parçanın kare sayısı, kutunun başlığı (src/ses.js, kitap_md.py) */
+  const VERI = { 'data-s': /^\d{1,7}-\d{1,6}$/, 'data-b': /^\d{1,2}(\.\d)?$/, 'data-n': /^\d{1,7}$/, 'data-ses': /^[\w./-]+\.mp3$/, 'data-ad': /^[^<>]{1,60}$/ };
   /* Metnin içindeki çizim: yalnız bilinen çizim öğeleri ve biçim öznitelikleri alınır. Rengi sınıfı verir (f-altin, s-metin …);
      böylece her zeminde okunur (head.html). Çizimin yazısı kitabın metninden sayılmaz (data-ui). */
   const SVGN = 'http://www.w3.org/2000/svg';
@@ -1713,23 +1847,26 @@ body.in-reader #toast{bottom:92px}
      kaymaz. Anahtarı programın yazısıdır (boş kutuda bir önceki paragrafın): kitaba bölüm girince okurun yazdığı kaybolmaz */
   function denemeleriKur(frag) {
     const say = new Map();
-    for (const pre of frag.querySelectorAll('pre.dene')) {
+    let gir = false;   /* kitap input()'u anlattı mı: kısa yolu ondan sonra çıkar */
+    for (const pre of frag.querySelectorAll('pre.kod')) {
+      gir = gir || /\binput\(/.test(pre.textContent);
+      if (!pre.classList.contains('dene')) continue;
       let e = pre;
       while (e.parentNode !== frag && !e.previousElementSibling) e = e.parentNode;
       const oz = kodOz(pre.textContent || 'boş ' + (e.previousElementSibling ? e.previousElementSibling.textContent : '')), n = say.get(oz) || 0;
       say.set(oz, n + 1);
-      denemeKur(pre, n ? oz + '-' + n : oz);
+      denemeKur(pre, n ? oz + '-' + n : oz, gir);
     }
   }
-  function denemeKur(pre, oz) {
+  function denemeKur(pre, oz, gir) {
     const d = mk('div', 'deneme'), ta = mk('textarea', 'dn-ta'), alan = mk('div', 'dn-a'), ayna = mk('div', 'dn-m'), dug = (r, t, c) => { const b = mk('button', c || '', t); b.type = 'button'; b.dataset.r = r; return b; };
     d.dataset.ui = ''; d.dataset.k = oz; d.dataset.ad = KUTU_AD.dene;
     for (const [k, v] of [['aria-label', KUTU_AD.dene], ['placeholder', 'Programını buraya yaz'], ['spellcheck', 'false'], ['autocapitalize', 'off'], ['autocorrect', 'off'], ['autocomplete', 'off'], ['rows', '1']]) ta.setAttribute(k, v);
     /* alanın altındaki ayna aynı yazıyı taşır: satır numaralarını o gösterir, alanın boyunu da o verir */
     ayna.setAttribute('aria-hidden', 'true'); alan.hidden = true; alan.append(ayna, ta);
     /* parmakla yazana kısa yollar; | imlecin duracağı yer */
-    const sim = mk('div', 'dn-s');
-    for (const [v, t, ad] of [['print("|")', 'print', 'print yaz'], ['"', '"', 'Tırnak'], ['(', '(', 'Parantez aç'], [')', ')', 'Parantez kapat'], ['=', '=', 'Eşittir'], [':', ':', 'İki nokta']]) { const b = dug('dnsim', t); b.dataset.v = v; b.setAttribute('aria-label', ad); sim.appendChild(b); }
+    const sim = mk('div', gir ? 'dn-s yedi' : 'dn-s');
+    for (const [v, t, ad] of [['print("|")', 'print', 'print yaz'], ...(gir ? [['input("|")', 'input', 'input yaz']] : []), ['"', '"', 'Tırnak'], ['(', '(', 'Parantez aç'], [')', ')', 'Parantez kapat'], ['=', '=', 'Eşittir'], [':', ':', 'İki nokta']]) { const b = dug('dnsim', t, t.length > 1 ? 'kel' : ''); b.dataset.v = v; b.setAttribute('aria-label', ad); sim.appendChild(b); }
     const bar = mk('div', 'dn-b'); bar.append(dug('dnyaz', 'Değiştir'), dug('dnasil', 'Baştan al'), dug('dncal', 'Çalıştır', 'pri'));
     const son = mk('div', 'dn-son'); son.setAttribute('aria-live', 'polite');
     d.append(alan, sim, bar, son);
@@ -1768,7 +1905,7 @@ body.in-reader #toast{bottom:92px}
         }
         img.decoding = 'async';
         img.draggable = false;
-        img.dataset.src = im.url;
+        if (im.yol) img.dataset.yol = im.yol; else img.dataset.src = im.url;
         dst.appendChild(img);
         continue;
       }
@@ -1781,6 +1918,8 @@ body.in-reader #toast{bottom:92px}
         const h = String(n.getAttribute('href') || '');
         if (/^https?:\/\//i.test(h)) { el.href = h; el.target = '_blank'; el.rel = 'noopener noreferrer'; }
       }
+      if (n.getAttribute('lang') === 'en') el.lang = 'en';
+      for (const a in VERI) { const v = n.getAttribute(a); if (v && VERI[a].test(v)) el.setAttribute(a, a === 'data-ses' ? resolvePath(ctx.base, v) : v); }
       if (tag === 'ol') { const v = parseInt(n.getAttribute('start'), 10); if (v > 1 && v < 1000) el.setAttribute('start', String(v)); }
       if (tag === 'td' || tag === 'th') for (const a of ['colspan', 'rowspan']) { const v = parseInt(n.getAttribute(a), 10); if (v > 1 && v < 20) el.setAttribute(a, String(v)); }
       cleanInto(n, el, ctx);
@@ -1808,11 +1947,20 @@ body.in-reader #toast{bottom:92px}
     return r;
   }
   function mk(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  /* Kitap kurulurken ekran donmasın: iş 12 ms'yi geçince sıra dokunuşa, çizime ve zamanlayıcılara bırakılır */
+  const nefesci = () => {
+    let t = performance.now();
+    return async () => {
+      if (performance.now() - t < 12) return;
+      await new Promise((r) => { const k = new MessageChannel(); k.port1.onmessage = () => { k.port1.close(); r(); }; k.port2.postMessage(0); });
+      t = performance.now();
+    };
+  };
   function loadBook() {
     if (Book.p) return Book.p;
     Book.st = 'loading';
     Book.p = (async () => {
-      const z = await openSource();
+      const z = Book.z = await openSource();
       const cont = parseXML(await z.text('META-INF/container.xml'));
       const rf = cont.getElementsByTagNameNS('*', 'rootfile')[0];
       const opfPath = rf ? rf.getAttribute('full-path') : '';
@@ -1823,9 +1971,9 @@ body.in-reader #toast{bottom:92px}
       const imgs = new Map();
       const img = async (path, wh) => {
         if (imgs.has(path)) return imgs.get(path);
-        const type = /\.png$/i.test(path) ? 'image/png' : /\.jpe?g$/i.test(path) ? 'image/jpeg' : /\.gif$/i.test(path) ? 'image/gif' : /\.webp$/i.test(path) ? 'image/webp' : '';
+        const type = resimTuru(path);
         let r = null;
-        if (type && z.url && wh && wh[0] > 0 && wh[1] > 0) r = { url: z.url(path), w: wh[0], h: wh[1] };
+        if (type && z.pakette && z.pakette(path) && wh && wh[0] > 0 && wh[1] > 0) r = { yol: path, w: wh[0], h: wh[1] };
         else {
           const b = type ? await z.read(path) : null;
           if (b) { const d = imgDims(b); r = { url: URL.createObjectURL(new Blob([b], { type })), w: d[0], h: d[1] }; }
@@ -1852,7 +2000,9 @@ body.in-reader #toast{bottom:92px}
       /* Parçaların belgeleri birlikte istenir; sırayla kurulur */
       const lin = spine.filter((s) => s.linear);
       const texts = await Promise.all(lin.map((s) => z.text(s.it.href)));
+      const nefes = nefesci();
       for (let i = 0; i < lin.length; i++) {
+        await nefes();
         const s = lin[i], body = parseXHTML(texts[i]);
         const sec = mk('section', 'ch');
         sec.id = 'c' + ci + '-';
@@ -1870,6 +2020,7 @@ body.in-reader #toast{bottom:92px}
       }
       let ck = 0;
       for (const c of frag.querySelectorAll('.cevap')) {
+        await nefes();
         c.classList.add('kapali');
         /* "Bir ipucu ister misin?" sorusunun altındaki kutu cevap değil, ipucudur */
         if (c.previousElementSibling && /[iİ]pucu ister/.test(c.previousElementSibling.textContent)) c.classList.add('ipucu');
@@ -1877,8 +2028,10 @@ body.in-reader #toast{bottom:92px}
         cevapDugme(c);
       }
       for (const k of frag.querySelectorAll('.kok')) k.insertBefore(kokIsareti(), k.firstChild);
-      for (const p of frag.querySelectorAll('pre')) { const t = ['dene', 'hata', 'ekran'].find((c) => p.classList.contains(c)); if (t) p.dataset.ad = KUTU_AD[t]; }
+      for (const p of frag.querySelectorAll('pre')) { const t = ['dene', 'hata', 'ekran'].find((c) => p.classList.contains(c)); if (t && !p.dataset.ad) p.dataset.ad = KUTU_AD[t]; }
+      await nefes();
       denemeleriKur(frag);
+      Ses.kalip(frag);
       const son = mk('section', 'son'); son.dataset.ui = '';
       const sm = mk('span', 'son-m'); sm.appendChild(logoPair('mark', 44, 51));
       const sa = mk('div', 'son-a');
@@ -1910,24 +2063,32 @@ body.in-reader #toast{bottom:92px}
         const ol = nav ? Array.from(nav.children).find((x) => String(x.localName).toLowerCase() === 'ol') : null;
         if (ol) walk(ol, 1);
       }
+      await nefes();
       const idx = indexText(frag);
       Book.total = idx.total;
       Book.full = idx.nodes.map(yaziOf).join('');
+      await nefes();
       /* Blok sınırları: başlıkla paragraf, hücreyle hücre alıntıda bitişmesin */
       const blockOf = (n) => { let e = n.parentElement; while (e && e !== frag && !BLK.test(e.tagName)) e = e.parentElement; return e; };
       Book.brk = [];
       let prevB = null;
       idx.nodes.forEach((n, i) => { const bk = blockOf(n); if (i && bk !== prevB) Book.brk.push(idx.starts[i]); prevB = bk; });
-      Book.toc = toc.filter((t) => frag.querySelector('#' + CSS.escape(t.id)));
-      Book.secs = Book.toc.map((t) => ({ id: t.id, title: t.title, lvl: t.lvl, o: firstTextOffset(frag.querySelector('#' + CSS.escape(t.id)), idx) })).filter((s) => s.o >= 0).sort((a, b) => a.o - b.o);
+      await nefes();
+      /* Başlıklar bir kez toplanır: her başlık için kitabı baştan taramak, kitap uzadıkça açılışı saniyelerce donduruyordu */
+      const yer = new Map();
+      for (const e of frag.querySelectorAll('[id]')) if (!yer.has(e.id)) yer.set(e.id, e);
+      Book.toc = toc.filter((t) => yer.has(t.id));
+      Book.secs = Book.toc.map((t) => ({ id: t.id, title: t.title, lvl: t.lvl, o: firstTextOffset(yer.get(t.id), idx) })).filter((s) => s.o >= 0).sort((a, b) => a.o - b.o);
+      const ilk = new Map();   /* belgenin (section.ch) ilk başlığı */
+      for (const s of Book.secs) { const ch = yer.get(s.id).closest('section.ch'); if (ch && !ilk.has(ch)) ilk.set(ch, s); }
+      await nefes();
       /* Bölüm ya da parça kendi belgesinin ilk başlığıysa, başlangıcı belgenin başıdır: başlıktan önceki üst yazı da o parçanın sayfasıdır */
       for (const s of Book.secs) {
         if (s.lvl > 2) continue;
-        const ch = frag.querySelector('#' + CSS.escape(s.id)).closest('section.ch');
-        if (!ch) continue;
-        const first = Book.secs.find((x) => ch.contains(frag.querySelector('#' + CSS.escape(x.id))));
+        const ch = yer.get(s.id).closest('section.ch');
+        if (!ch || ilk.get(ch) !== s) continue;
         const o0 = firstTextOffset(ch, idx);
-        if (first === s && o0 >= 0 && o0 < s.o) s.o = o0;
+        if (o0 >= 0 && o0 < s.o) s.o = o0;
       }
       /* Bölümler (1. düzey) ve parçalar (2. düzey: "Parça N / M · ad"); a–e metindeki aralıkları */
       const lv = (n) => Book.secs.filter((x) => x.lvl === n);
@@ -2390,11 +2551,370 @@ body.in-reader #toast{bottom:92px}
     }
     return { check, show, close, isOpen, seen, mark, reset: () => mark(rankAt(totalPts())) };
   })();
+  /* ---------- Sesli kitap: sesler ve alıştırmalar (İngilizce) ----------
+     Kitabı kuran betik (scripts/kitap_md.py) metne yalnız yazıyı ve sesin yerini koyar: .en dokununca okunan söz, .cumle tek
+     başına duran cümle, .is alıştırma. Düğmeleri, kartları ve halkayı bu dosya kurar. Kurdukları data-ui'dir: kitabın
+     metninden sayılmaz, okurun kaldığı yer ve renklendirdikleri kaymaz.
+     Bir parçanın bütün sesleri tek MP3'tedir. Her kare 144 bayt, 24 milisaniyedir; data-s "ilk kare-kare sayısı". İstenen
+     kareler kesilir, önüne sessizlik konur, tek bir ses öğesiyle çalınır. */
+  const Ses = (() => {
+    const KARE = 144, SN = 0.024, BAS = [255, 243, 100, 196], ON = 4;   /* ON: her sesin önündeki boş kareler */
+    const OYNAT = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6L11 6z"/></svg>';
+    const veri = new Map(), yolda = new Map();   /* parçaların ses dosyaları: gelenler, istenenler */
+    let oge = null, is = null, url = '', not = null, cevapAc = () => {}, no = 0, an = 0;
+
+    /* ----- ses dosyası ----- */
+    const paket = (el) => el.closest('[data-ses]');
+    function getir(el) {
+      const p = paket(el), yol = p.dataset.ses, boy = p.dataset.n * KARE;
+      if (veri.has(yol)) return Promise.resolve(veri.get(yol));
+      if (!yolda.has(yol)) yolda.set(yol, (async () => {
+        try {
+          let b = await Book.z.read(yol);
+          if (!b || b.length !== boy) b = await Book.z.read(yol, true);   /* kitap yenilenmiş, tarayıcı eski dosyayı saklamış */
+          if (!b || b.length !== boy) throw new Error('ses dosyası');
+          if (veri.size > 3) veri.delete(veri.keys().next().value);   /* son dört parçanınki yeter */
+          veri.set(yol, b);
+          return b;
+        } finally { yolda.delete(yol); }
+      })());
+      return yolda.get(yol);
+    }
+    function kes(b, el, once) {
+      const [i, n] = el ? el.dataset.s.split('-').map(Number) : [0, 0], bos = Math.round(once / SN) + ON;
+      const u = new Uint8Array((bos + n) * KARE);
+      for (let k = 0; k < bos; k++) u.set(BAS, k * KARE);
+      if (n) u.set(b.subarray(i * KARE, (i + n) * KARE), bos * KARE);
+      return u;
+    }
+
+    /* ----- çalma ----- */
+    function birak() { const x = is; is = null; if (x && x.dugme) x.dugme.classList.remove('calan'); return x; }
+    function kesildi() { const x = birak(); if (x && x.kesildi) x.kesildi(); }
+    function sus() { if (oge) oge.pause(); kesildi(); }
+    function oynat(u, hiz) {
+      const eski = url;
+      oge.src = url = URL.createObjectURL(new Blob([u], { type: 'audio/mpeg' }));
+      if (eski) URL.revokeObjectURL(eski);
+      oge.preservesPitch = oge.webkitPreservesPitch = true;
+      oge.defaultPlaybackRate = oge.playbackRate = hiz;
+      return oge.play();
+    }
+    function kurOge() {
+      oge = new Audio();
+      oge.preload = 'auto';
+      oge.addEventListener('ended', () => { if (is && is.asil) { const x = birak(); if (x.bitti) x.bitti(); } });
+      oge.addEventListener('timeupdate', () => { if (is && is.asil && is.zaman) is.zaman(oge.currentTime - ON * SN); });
+      /* telefon çaldı ya da kulaklık çıktı: ses yarıda kaldı */
+      oge.addEventListener('pause', () => { if (is && is.asil && oge.paused && !oge.ended && oge.currentTime < oge.duration - 0.25) kesildi(); });
+    }
+    /* el: sesin yeri (data-s). x: dugme çalarken parlayan düğme, hiz, once (saniye) sessizlik; zaman, bitti, kesildi, olmadi */
+    function cal(el, x) {
+      if (!oge) kurOge();
+      sus();
+      if (not) { not.remove(); not = null; }
+      is = x;
+      if (x.dugme) x.dugme.classList.add('calan');
+      const hata = (e) => { if (is !== x || (e && e.name === 'AbortError')) return; birak(); uyar(x.dugme || el); if (x.olmadi) x.olmadi(); };
+      const basla = (b) => { if (is === x) { x.asil = true; oynat(kes(b, el, x.once || 0), x.hiz || 1).catch(hata); } };
+      const b = veri.get(paket(el).dataset.ses);
+      if (b) { basla(b); return; }
+      /* sesler daha gelmedi. iPhone yalnız dokunuşla başlayan sesi çalar: öğe boş bir sesle bu dokunuşa bağlanır */
+      oynat(kes(null, null, 0), 1).catch(() => {});
+      getir(el).then(basla, hata);
+    }
+    const notYaz = (t) => { const p = mk('p', 'ses-not', t); p.dataset.ui = ''; return p; };
+    function uyar(el) {
+      const a = el.closest('.is'), k = a ? a.querySelector('.al') : el.closest('.cumle,p,li,td,th,h3,h4');
+      not = notYaz('Ses açılamadı. İnternetini yokla, sonra bir daha dokun.');
+      if (a || /^(LI|TD|TH)$/.test(k.tagName)) k.appendChild(not); else k.after(not);
+    }
+    /* Çalan düğmeye yeniden dokunmak sesi keser */
+    function dokun(el, x) { if (is && is.dugme === x.dugme) sus(); else cal(el, x); }
+
+    /* ----- parçalar ----- */
+    const dg = (cls, t, f) => { const b = mk('button', cls, t); b.type = 'button'; b.addEventListener('click', f); return b; };
+    const ing = (tag, cls, t) => { const x = mk(tag, cls, t); x.lang = 'en'; return x; };
+    const yazi = (k, s) => { const x = k.querySelector(s); return x ? x.textContent.trim() : ''; };
+    const salla = (d) => { d.classList.remove('yanlis'); void d.offsetWidth; d.classList.add('yanlis'); };
+    const gor = (x) => x.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    function sozKur() {
+      const p = mk('p', 'is-soz'); p.setAttribute('aria-live', 'polite');
+      return [p, (t, c) => { p.textContent = t; p.className = 'is-soz' + (c ? ' ' + c : ''); }];
+    }
+    /* Dinleme satırı: çal düğmesi, cümle, "Yavaş". gizli: cümlenin yazısı ses bitince görünür */
+    function dinle(c, el, gizli) {
+      const ac = gizli ? () => c.classList.add('acik') : null;
+      const b = [dg('cal', '', () => dokun(el, { dugme: b[0], bitti: ac, olmadi: ac })), dg('yavas', 'Yavaş', () => dokun(el, { dugme: b[1], hiz: 0.72, bitti: ac, olmadi: ac }))];
+      b[0].innerHTML = OYNAT; b[0].setAttribute('aria-label', 'Dinle');
+      for (const x of b) x.dataset.ui = '';
+      c.prepend(b[0]);
+      if (gizli) { const n = mk('p', 'not', 'Önce dinle'); n.dataset.ui = ''; b[0].after(n); }
+      c.append(b[1]);
+      return c;
+    }
+    const satir = (el, en) => { const c = mk('div', 'cumle'); c.appendChild(ing('p', '', en)); return dinle(c, el); };
+    const satirCal = (el, s) => cal(el, { dugme: s.querySelector('.cal') });
+    /* Alıştırmanın gövdesi: adı ve Türkçesi */
+    function govde(k, ad, tr) {
+      const al = mk('div', 'al'), bas = mk('p', 'is-ad'), say = mk('span', 'say');
+      al.dataset.ui = '';
+      al.addEventListener('click', () => { an = Date.now(); }, true);
+      bas.append(mk('span', '', ad), say);
+      al.appendChild(bas);
+      if (tr != null) al.appendChild(mk('p', 'is-tr', tr));
+      k.appendChild(al);
+      return { al, say, tr: al.querySelector('.is-tr') };
+    }
+    /* Kartların sırası cümleden çıkar, aynı cümle hep aynı karışır. İlk kart başa gelmez, dizi tersine dönmüş de olmaz */
+    function karistir(D) {
+      let h = parseInt(kodOz(D.join('|')), 36) || 1, s = D.slice();
+      const say = (n) => { h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909); return (h >>> 0) % n; };
+      const ters = D.slice().reverse().join('|');
+      for (let t = 0; t < 60; t++) {
+        for (let i = s.length - 1; i > 0; i--) { const j = say(i + 1); [s[i], s[j]] = [s[j], s[i]]; }
+        if (s[0] !== D[0] && (D.length < 3 || s.join('|') !== ters)) break;
+      }
+      return s;
+    }
+
+    /* KUR: karışık kartlara sırayla dokun */
+    function kur(k) {
+      const p = k.querySelector('p'), D = $$('.is-en > span', p).map((x) => x.textContent), paketMi = k.classList.contains('paket');
+      const { al } = govde(k, paketMi ? 'Paketi kur' : 'Cümleyi kur', yazi(p, '.is-tr')), yuva = mk('ol', 'yuva'), deste = mk('div', 'deste'), [sz, soz] = sozKur();
+      let n = 0, hata = 0;
+      yuva.setAttribute('aria-label', 'Kurduğun cümle');
+      const Y = D.map(() => yuva.appendChild(ing('li', '')));
+      const sira = () => Y.forEach((y, i) => y.classList.toggle('siradaki', i === n));
+      const kart = karistir(D).map((w) => {
+        const d = ing('button', 'kart', w); d.type = 'button';
+        d.addEventListener('click', () => {
+          if (d.classList.contains('bitti')) return;
+          if (w !== D[n]) {
+            salla(d); hata++;
+            soz(hata > 1 ? 'Sıradaki kart parlıyor.' : 'Bu kartın sırası daha gelmedi.');
+            if (hata > 1) kart.find((x) => !x.classList.contains('bitti') && x.textContent === D[n]).classList.add('ipucu');
+            return;
+          }
+          Y[n].textContent = w; Y[n].classList.add('dolu'); d.classList.add('bitti');
+          for (const x of kart) x.classList.remove('ipucu');
+          hata = 0; n++; sira(); soz('');
+          if (n < D.length) return;
+          const s = satir(p, yazi(p, '.is-en'));
+          yuva.remove(); deste.replaceWith(s);
+          soz(paketMi ? 'Paket tamam.' : 'Cümle tamam.', 'iyi');
+          satirCal(p, s);
+        });
+        return deste.appendChild(d);
+      });
+      al.append(yuva, deste, sz);
+      sira();
+    }
+
+    /* NUMARA: İngilizce kartın Türkçe parçasını bul, numarası kartın altına yerleşsin */
+    function numara(k) {
+      const { al } = govde(k, 'Numaraları yerleştir'), deste = mk('div', 'deste'), [sz, soz] = sozKur(), L = [];
+      const T = $$(':scope > p > .is-tr', k).map((x) => { const b = x.querySelector('b').textContent; return [b, x.textContent.slice(b.length).trim()]; });
+      let n = 0;
+      for (const t of k.querySelectorAll(':scope > table')) {
+        const o = mk('ol', 'sayilar'), [ust, alt] = $$('tr', t).map((r) => $$('td', r).map((x) => x.textContent));
+        ust.forEach((w, i) => { const l = mk('li'), b = mk('b'); l.append(ing('span', '', w), b); o.appendChild(l); L.push({ l, b, w, no: alt[i] }); });
+        al.appendChild(o);
+      }
+      const sor = () => {
+        L.forEach((x, i) => x.l.classList.toggle('siradaki', i === n));
+        if (n < L.length) soz('“' + L[n].w + '” hangi parçanın kartı?'); else soz('Numaralar yerinde. Şimdi soldan sağa oku.', 'iyi');
+      };
+      for (const [b, t] of T) {
+        const d = dg('kart', '', () => {
+          if (n >= L.length || d.classList.contains('bitti')) return;
+          if (b !== L[n].no) { salla(d); soz('“' + t + '” parçasının kartı “' + L.find((x) => x.no === b).w + '”. “' + L[n].w + '” için başka bir parça bul.'); return; }
+          L[n].b.textContent = b; L[n].l.classList.add('dolu'); d.classList.add('bitti');
+          n++; sor();
+          if (n < L.length) return;
+          /* sayılar okununca altındaki cevap kendisi açılsın */
+          let c = k.nextElementSibling;
+          while (c && c.matches('.soru')) c = c.nextElementSibling;
+          if (c && c.matches('.cevap')) setTimeout(() => { if (c.isConnected && c.classList.contains('kapali')) { cevapAc(c); if (c.closest('.bp.on')) gor(c); } }, 1100);
+        });
+        d.append(mk('small', '', b), t);
+        deste.appendChild(d);
+      }
+      al.append(sz, deste);
+      sor();
+    }
+
+    /* Halka: önce okur söyler, sonra doğru cümle duyulur. Sesin başındaki sessizlik okurun süresidir; erken bitiren bir daha dokunur */
+    function halkali(k, ilk, tamam, takildi) {
+      const h = dg('halka', '', bas), sp = mk('span'), en = ing('p', 'en-cevap', ''), [sz, soz] = sozKur(), iki = mk('div', 'iki');
+      h.innerHTML = '<svg viewBox="0 0 112 112" aria-hidden="true" focusable="false"><circle class="yol" cx="56" cy="56" r="48"/><circle class="dolan" cx="56" cy="56" r="48"/></svg>';
+      h.appendChild(sp);
+      iki.append(dg('dugme', 'Takıldım', () => takildi(x)), dg('dugme ana', 'Söyledim', () => tamam(x)));
+      k.append(h, en, sz, iki);
+      const yol = h.querySelector('.dolan');
+      let x = null, hal = '';
+      const doldur = (o) => { yol.style.strokeDashoffset = 302 * (1 - Math.min(1, Math.max(0, o))); };
+      const ac = () => { if (hal !== 'soyle') return; hal = 'dinle'; doldur(1); en.textContent = x.en; en.hidden = false; sp.textContent = 'Dinle'; soz(''); };
+      const son = () => { if (hal !== 'soyle' && hal !== 'dinle') return; ac(); hal = 'bitti'; an = Date.now(); h.hidden = true; iki.hidden = false; soz('Seninki de böyle miydi?'); };
+      function bas() {
+        if (hal === 'hazir') {
+          hal = 'soyle'; sp.textContent = 'Söyle'; soz('Erken bitirdiysen bir daha dokun.');
+          cal(x.el, { once: x.b, zaman: (t) => { doldur(t / x.b); if (t >= x.b - 0.05) ac(); }, bitti: son, kesildi: son, olmadi: son });
+        } else if (hal === 'soyle') {
+          ac();
+          if (is) is.kesildi = null;
+          cal(x.el, { bitti: son, kesildi: son, olmadi: son });
+        }
+      }
+      return {
+        soz,
+        kur(y) { x = y; hal = 'hazir'; en.hidden = true; en.textContent = ''; iki.hidden = true; h.hidden = false; sp.textContent = 'Başla'; doldur(0); soz(ilk); },
+        kapat() { hal = ''; h.hidden = en.hidden = iki.hidden = true; soz(''); }
+      };
+    }
+    const dugmeYap = (u) => { u.setAttribute('role', 'button'); u.tabIndex = 0; };
+    /* Alıştırmanın içinde dokununca okunan cümle; simgesi ilk kelimesinden ayrılmaz */
+    function konus(el, en) {
+      const u = ing('span', 'en', ''), i = (en + ' ').indexOf(' ');
+      u.append(mk('span', 'f', en.slice(0, i)), en.slice(i));
+      dugmeYap(u);
+      u.addEventListener('click', () => dokun(el, { dugme: u }));
+      return u;
+    }
+
+    /* SÖYLE: art arda cümleler; takılan cümle sona kalır */
+    function soyle(k) {
+      const L = $$(':scope > p', k).map((p) => ({ el: p, tr: yazi(p, '.is-tr'), en: yazi(p, '.is-en'), b: +p.dataset.b })), top = L.length;
+      const { al, say, tr } = govde(k, 'Sen söyle, sonra Daniel', '');
+      let S = L.slice();
+      const sor = () => { tr.textContent = S[0].tr; h.kur(S[0]); if (top > 1) say.textContent = (top - S.length + 1) + ' / ' + top; };
+      const h = halkali(al, 'Dokun ve sesli söyle. Ardından Daniel söyleyecek.', (x) => {
+        S.shift();
+        if (S.length) { sor(); return; }
+        h.kapat(); say.textContent = '';
+        if (top === 1) { tr.after(satir(x.el, x.en)); return; }
+        tr.textContent = top + ' cümleyi de söyledin.';
+        h.soz('Bir daha dinlemek istersen dokun.');
+        const u = mk('ul', 'soylenen');
+        for (const y of L) { const l = mk('li'); l.appendChild(konus(y.el, y.en)); u.appendChild(l); }
+        al.appendChild(u);
+      }, () => {
+        if (S.length > 1) { S.push(S.shift()); sor(); h.soz('Takıldığın cümle sonda yine gelecek. Şimdi bunu söyle.'); } else sor();
+      });
+      sor();
+    }
+
+    /* SOHBET: Daniel konuşur, yazısı ses bitince görünür; okur cevap verir, Daniel sürdürür */
+    function sohbet(k) {
+      const L = [];
+      for (const p of k.querySelectorAll(':scope > p')) {
+        const en = yazi(p, '.is-en');
+        if (p.classList.contains('dn')) L.push({ d: p, den: en });
+        else { const y = { el: p, tr: yazi(p, '.is-tr'), en, b: +p.dataset.b }, s = L[L.length - 1]; if (s && !s.tr) Object.assign(s, y); else L.push(y); }
+      }
+      const top = L.filter((x) => x.tr).length, { al, say } = govde(k, 'Daniel ile sohbet'), yer = mk('ol', 'konusma'), sira = mk('div', 'sira'), tr = mk('p', 'is-tr', ''), [sz, soz] = sozKur();
+      const basla = dg('dugme ana basla', 'Sohbeti başlat', () => { i = n = 0; yer.textContent = ''; basla.hidden = true; sonra(); });
+      let i = 0, n = 0;
+      sira.hidden = true; sira.appendChild(tr);
+      al.append(yer, sira, sz, basla);
+      const balon = (kim, el, en) => { const l = mk('li', kim); l.dataset.ad = kim === 'sen' ? 'Sen' : 'Daniel'; l.appendChild(konus(el, en)); yer.appendChild(l); return l; };
+      const bitir = () => { sira.hidden = true; say.textContent = ''; soz(top + ' cümle söyledin. Tercüman yoktu.', 'iyi'); basla.textContent = 'Baştan konuş'; basla.hidden = false; };
+      const senin = () => { const x = L[i]; if (!x.tr) { bitir(); return; } n++; say.textContent = n + ' / ' + top; tr.textContent = x.tr; sira.hidden = false; h.kur(x); gor(sira); };
+      const sonra = () => {
+        const x = L[i];
+        sira.hidden = true; soz('');
+        if (!x) { bitir(); return; }
+        if (!x.d) { senin(); return; }
+        const l = balon('daniel', x.d, x.den);
+        let acik = false;
+        const ac = () => { if (acik) return; acik = true; l.classList.remove('yaziyor'); senin(); };
+        l.classList.add('yaziyor'); gor(l);
+        cal(x.d, { dugme: l.querySelector('.en'), bitti: ac, kesildi: ac, olmadi: ac });
+      };
+      const h = halkali(sira, 'Dokun ve cevabını sesli söyle.', (x) => { balon('sen', x.el, x.en); i++; sonra(); }, (x) => h.kur(x));
+    }
+
+    /* YAZ: harf büyüklüğüne ve noktalamaya bakmadan karşılaştır, eksik yeri söyle */
+    const duz = (t) => t.replace(/İ/g, 'I').replace(/ı/g, 'i').toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+    function uzak(a, b) {
+      const m = [...Array(b.length + 1).keys()];
+      for (let i = 1; i <= a.length; i++) {
+        let o = m[0]; m[0] = i;
+        for (let j = 1; j <= b.length; j++) { const y = m[j]; m[j] = Math.min(m[j] + 1, m[j - 1] + 1, o + (a[i - 1] === b[j - 1] ? 0 : 1)); o = y; }
+      }
+      return m[b.length];
+    }
+    function yaz(k) {
+      const p = k.querySelector('p'), C = $$('.is-en', p).map((x) => x.textContent), D = C.map(duz), { al, tr } = govde(k, 'Yaz', '');
+      const f = mk('form', 'yz-f'), g = ing('textarea', ''), et = mk('label', '', yazi(p, '.is-tr')), b = mk('button', 'dugme ana', 'Bak'), [sz, soz] = sozKur();
+      for (const [a, v] of [['rows', '1'], ['autocapitalize', 'off'], ['autocorrect', 'off'], ['autocomplete', 'off'], ['spellcheck', 'false'], ['enterkeyhint', 'done'], ['placeholder', 'İngilizcesini yaz']]) g.setAttribute(a, v);
+      et.htmlFor = g.id = 'yz' + (++no); tr.appendChild(et);
+      b.type = 'submit'; f.append(g, b);
+      const goster = dg('yavas goster', 'Cevabı göster', () => bitir('Cevabı gördün. Bir dakika sonra bakmadan yeniden yaz.'));
+      goster.hidden = true;
+      al.append(f, sz, goster);
+      const bitir = (t, c) => { const s = satir(p, C[0]); f.replaceWith(s); goster.remove(); soz(t, c); satirCal(p, s); };
+      g.addEventListener('input', () => { g.style.height = 'auto'; g.style.height = g.scrollHeight + 2 + 'px'; });
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); bak(); } });
+      f.addEventListener('submit', (e) => { e.preventDefault(); bak(); });
+      function bak() {
+        const ham = g.value.trim(), y = duz(ham);
+        if (!y.length) { soz('Önce bir deneme yaz. Eksik olabilir.'); return; }
+        const [fark, i] = D.map((d, j) => [uzak(y, d), j]).sort((a, b2) => a[0] - b2[0])[0], d = D[i], c = C[i].match(/[A-Za-z0-9'’]+/g);
+        if (!fark) { bitir(/(^|\s)[iı](\s|$)/.test(ham) ? 'Doğru. Küçük bir not: “I” hep büyük yazılır.' : 'Doğru.', 'iyi'); return; }
+        let n = 0;
+        while (n < d.length && d[n] === y[n]) n++;
+        const bas = n ? 'Buraya kadar doğru: “' + c.slice(0, n).join(' ') + '”. ' : '';
+        const ayni = [...y].sort().join() === [...d].sort().join(), yakin = y[n] && d[n] && d[n].length > 2 && uzak(y[n], d[n]) <= Math.max(1, Math.floor(d[n].length / 3));
+        soz(bas + (ayni ? 'Kelimelerin tamam, sırası değil.' : yakin ? '“' + y[n] + '” kelimesinin yazılışına bak.' : n === y.length ? 'Devamı eksik.' : y.length < d.length ? 'Burada bir kart eksik.' : n ? 'Sonrasına bir daha bak.' : 'İlk kelimeye bir daha bak.'), 'dur');
+        goster.hidden = false;
+      }
+    }
+
+    /* DİNLE: üç anlamdan doğrusunu seç */
+    function dinleSec(k) {
+      const p = k.querySelector('p'), { al } = govde(k, 'Dinle, anlamını seç'), c = mk('div', 'cumle'), t = mk('p', 'not', 'Ne dedi?'), sik = mk('div', 'siklar'), [sz, soz] = sozKur();
+      let bitti = false;
+      c.appendChild(t); dinle(c, p);
+      const D = $$('li', k).map((l) => {
+        const d = dg('dugme', l.textContent, () => {
+          if (bitti) return;
+          if (!l.classList.contains('dogru')) { d.classList.add('elendi'); soz('Bu değil. Bir daha dinle.', 'dur'); return; }
+          bitti = true; d.classList.add('dogru');
+          for (const x of D) if (x !== d) x.hidden = true;
+          t.className = ''; t.lang = 'en'; t.textContent = yazi(p, '.is-en');
+          soz('Doğru.', 'iyi');
+        });
+        return sik.appendChild(d);
+      });
+      al.append(c, sik, sz);
+    }
+
+    const ALIS = { kur, numara, soyle, sohbet, yaz, dinle: dinleSec };
+    return {
+      /* Kitabın metni (kalıp) kurulurken: kitabın ilk cümlesinin altına not */
+      kalip(frag) { const c = frag.querySelector('.cumle'); if (c) c.after(notYaz('Ses gelmiyorsa telefonun sesini aç, sessiz tuşuna da bak.')); },
+      /* Bölüm akışa girince: düğmeler ve alıştırmalar. ac: kapalı cevabı açan işlev */
+      kur(flow, ac) {
+        cevapAc = ac;
+        for (const u of flow.querySelectorAll('.en')) dugmeYap(u);
+        for (const c of flow.querySelectorAll('.cumle')) dinle(c, c, c.classList.contains('once'));
+        for (const k of flow.querySelectorAll('.is')) for (const t in ALIS) if (k.classList.contains(t)) ALIS[t](k);
+      },
+      /* Metnin içindeki söze ya da cümleye dokunuldu */
+      dokun(el) { const c = el.closest('.cumle'); if (c) c.querySelector('.cal').click(); else dokun(el, { dugme: el }); },
+      /* Sayfası açılan parçanın sesleri önceden gelsin */
+      iste(el) { getir(el).catch(() => {}); },
+      sus,
+      /* Bir alıştırmaya son dokunulduğu ya da halkanın kapandığı an */
+      get an() { return an; }
+    };
+  })();
 
   /* ---------- Okuyucu ---------- */
   const Reader = (() => {
     let root = null, flow = null, vp = null, active = false, ready = false;
-    let L = null, view = 0, idx = null, sessionStart = 0, ro = null, rzTimer = 0, posTimer = 0, plusTimer = 0;
+    let L = null, view = 0, idx = null, sessionStart = 0, ro = null, boy = null, rzTimer = 0, posTimer = 0, plusTimer = 0;
     let tool = null, tab = 'toc', ptr = 'mouse', swiped = 0, closedAt = 0, lastWheel = 0, tx = 0, ty = 0, tt = 0, turned = false;
     let tk = 0, lastTk = 0, here = null, hinted = false, stick = null, figEl = null, WIN = null;
     /* SCR: bu penceredeki ekranlar (kapak, iç kapak, kitap sayfaları, kitabın son sayfası) */
@@ -2435,7 +2955,7 @@ body.in-reader #toast{bottom:92px}
     function setWin(w) {
       if (!w || WIN === w) return false;
       WIN = w;
-      closeFig(); hideTool();
+      closeFig(); hideTool(); Ses.sus();
       flow.textContent = '';
       const kids = Book.tpl.children;
       for (const i of w.kids) flow.appendChild(kids[i].cloneNode(true));
@@ -2443,6 +2963,7 @@ body.in-reader #toast{bottom:92px}
       /* iki sayfaya bölünen cevabın ikinci yarısı da düğmesini alır; açılmış cevap açık gelir */
       for (const c of flow.querySelectorAll('.cevap[data-k]')) { c.classList.toggle('kapali', !openAns.has(c.dataset.k)); cevapDugme(c); }
       dnKur();
+      Ses.kur(flow, toggleAnswer);
       reindex();
       wrapAll();
       layout();
@@ -2640,7 +3161,7 @@ body.in-reader #toast{bottom:92px}
     function relayout() {
       if (!ready || !root) return;
       const yazan = document.activeElement;
-      if (yazan && yazan.closest && yazan.closest('.deneme') && flow.contains(yazan) && yazan.localName !== 'button') { layout(); yazan.scrollIntoView({ block: 'nearest' }); return; }
+      if (yazan && yazan.closest && yazan.closest('.deneme,.al') && flow.contains(yazan) && /^(textarea|input)$/.test(yazan.localName)) { layout(); yazan.scrollIntoView({ block: 'nearest' }); return; }
       const a = stick || anchor();
       layout();
       if (a.end) go(L.views - 1, false, true);
@@ -2657,6 +3178,8 @@ body.in-reader #toast{bottom:92px}
       view = clamp(v | 0, 0, L.views - 1);
       const el = SCR[view].el;
       if (!el.classList.contains('on')) {
+        Ses.sus();
+        if (boy) { boy.disconnect(); boy.observe(el); }
         for (const x of SCR) if (x.el !== el) x.el.classList.remove('on');
         el.classList.toggle('still', !anim || reduce || !turnDir);
         el.style.setProperty('--bpdx', (turnDir * 18) + 'px');
@@ -2688,7 +3211,13 @@ body.in-reader #toast{bottom:92px}
     }
     function afterTurn() { if (!turned) { turned = true; if (!root.classList.contains('pin')) root.classList.remove('ui'); } closeSettings(false); }
     /* Şekiller sayfa açılınca yüklenir: bu sayfa ile iki yanındakiler */
-    function loadNear(v) { for (let i = Math.max(0, v - 1); i <= Math.min(SCR.length - 1, v + 1); i++) for (const im of SCR[i].el.querySelectorAll('img[data-src]')) if (!im.getAttribute('src')) im.src = im.dataset.src; }
+    function loadNear(v) {
+      for (let i = Math.max(0, v - 1); i <= Math.min(SCR.length - 1, v + 1); i++) {
+        for (const im of SCR[i].el.querySelectorAll('img[data-src],img[data-yol]')) resimKoy(im);
+        const s = i >= v && SCR[i].el.querySelector('[data-s]');
+        if (s) Ses.iste(s);
+      }
+    }
     /* Kaydırma çubuğu kitabın bütün sayfalarını gezer */
     function scrubTo(final) {
       if (!ready) return;
@@ -2935,7 +3464,11 @@ body.in-reader #toast{bottom:92px}
       ov.innerHTML = `<div class="fg-sc">${cz ? '<div class="fg-cz fg-im"></div>' : '<img class="fg-im" alt="" draggable="false">'}</div><div class="fg-bar"><button type="button" class="fg-b" data-r="figzoom" aria-pressed="false">Büyüt</button><span class="fg-h">Büyütmek için şekle dokun</span><button type="button" class="ib fg-x" data-r="figclose" aria-label="Şekli kapat">${ic('close', 22, { sw: 1.8 })}</button></div>`;
       const img = ov.querySelector('.fg-im');
       if (cz) { img.appendChild(im.cloneNode(true)); img.style.setProperty('--ar', im.style.getPropertyValue('--ar') || '1'); }
-      else { img.src = im.currentSrc || im.src || im.dataset.src || ''; img.alt = im.alt || ''; }
+      else {
+        img.alt = im.alt || '';
+        if (im.currentSrc || im.src) img.src = im.currentSrc || im.src;
+        else { Object.assign(img.dataset, im.dataset); resimKoy(img); }
+      }
       root.appendChild(ov);
       figEl = ov;
       ov.querySelector('.fg-x').focus({ preventScroll: true });
@@ -3123,7 +3656,7 @@ body.in-reader #toast{bottom:92px}
       const s = dnOku();
       for (const d of $$('.deneme', flow)) { const { pre, ta } = dnParca(d), k = s[d.dataset.k], asil = pre.textContent; ta.value = typeof k === 'string' ? k : asil; dnDurum(d, ta.value !== asil); }
     }
-    function dnYerlestir() { botAt = atBottom() ? Date.now() : 0; }
+    function dnYerlestir() { botAt = vp && atBottom() ? Date.now() : 0; }
     /* Yazma alanını açar; o: imlecin yeri (verilmezse yazının sonu) */
     function dnAc(d, o) {
       const { ta } = dnParca(d), n = o == null ? ta.value.length : o;
@@ -3156,11 +3689,13 @@ body.in-reader #toast{bottom:92px}
       const g = dnIs.son.querySelector('.dn-n.gec'); if (g) g.remove();
       if (t) dnIs.son.appendChild(mk('p', gecici ? 'dn-n gec' : 'dn-n', t));
     }
-    /* Çıktı ile hata yazısı ayrı kutulardır */
+    /* Çıktı ile hata yazısı ayrı kutulardır; okurun input()'a yazdığı (girdi) çıktının içinde ayrı renktedir */
     function dnYaz(tur, m) {
+      const gir = tur === 'girdi';
+      if (gir) tur = 'cikti';
       let k = dnIs.son.lastElementChild;
       if (!k || k.dataset.tur !== tur) { k = mk('pre', tur === 'hata' ? 'ekran hata dn-ek' : 'ekran dn-ek'); k.dataset.tur = tur; k.dataset.ad = KUTU_AD[tur === 'hata' ? 'hata' : 'ekran']; dnIs.son.appendChild(k); }
-      k.appendChild(document.createTextNode(m));
+      k.appendChild(gir ? mk('span', 'gir', m) : document.createTextNode(m));
       return k;
     }
     function dnBitir(t) {
@@ -3228,7 +3763,7 @@ body.in-reader #toast{bottom:92px}
       else if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); dnEkle(ta, '    '); }
     }
     /* Kutunun içinde kaydırma ya da yazı seçme sürüyor: sayfa çevrilmez */
-    const dnIcinde = (t) => t.closest('.dn-a,.dn-s,.dn-g') || ((k) => k && k.scrollHeight > k.clientHeight + 1)(t.closest('.dn-ek'));
+    const dnIcinde = (t) => t.closest('.dn-a,.dn-s,.dn-g,.yz-f') || ((k) => k && k.scrollHeight > k.clientHeight + 1)(t.closest('.dn-ek'));
     /* Kapalı cevabın içindeki bir işarete ya da kesite gidilirken cevap açılır */
     function revealAt(o) { const l = locate(clamp(o, idx.a, Math.max(idx.a, idx.e - 1))); if (l) toggleAnswer(l.node.parentElement.closest('.cevap.kapali')); }
     function exit() { location.hash = S.from && S.from !== 'okuyucu' ? RH(S.from) : 'kitaplik'; }
@@ -3264,16 +3799,20 @@ body.in-reader #toast{bottom:92px}
     }
     function onClick(e) {
       const t = e.target;
-      if (!(t instanceof Element) || !root) return;
+      if (!(t instanceof Element) || !root || !root.contains(t)) return;   /* biten alıştırmanın kartı sayfadan kalkmıştır */
       const b = t.closest('[data-r]');
       if (b && root.contains(b)) { e.preventDefault(); if (!b.disabled) act(b.dataset.r, b); return; }
       if (figEl && figEl.contains(t)) { if (t.closest('.fg-im')) figZoom(!figEl.classList.contains('zoom'), e.clientX, e.clientY); else if (!t.closest('.fg-bar')) closeFig(); return; }
-      if (t.closest('.rdr-bar,.rdr-panel,.rdr-tool,.rdr-set,.rdr-dr,.rdr-load,.deneme,a[href]')) return;
+      if (t.closest('.rdr-bar,.rdr-panel,.rdr-tool,.rdr-set,.rdr-dr,.rdr-load,.deneme,.al,a[href]') || (t.closest('button') && t.closest('.cumle'))) return;
       if (Date.now() - swiped < 450 || Date.now() - closedAt < 450 || !ready) return;
       const sel = window.getSelection();
       if (sel && !sel.isCollapsed) return;
       const mark = t.closest('mark[data-hl]');
       if (mark && flow.contains(mark)) { showTool('hl', mark.getBoundingClientRect(), { id: mark.dataset.hl }); return; }
+      const soz = t.closest('.en,.cumle');
+      if (soz && flow.contains(soz)) { Ses.dokun(soz); return; }
+      /* alıştırma az önce kısaldı: parmak onun yerine gelen yazıya düştü, sayfa çevrilmez */
+      if (Date.now() - Ses.an < 450) return;
       const dene = t.closest('pre.dene');
       if (dene && flow.contains(dene)) { dnDokun(dene, e); return; }
       const fig = t.closest('.sekil');
@@ -3349,7 +3888,7 @@ body.in-reader #toast{bottom:92px}
       }
       if (!ready || figEl || !q('#rr-dr').hidden || Share.isOpen()) return false;
       if (t && t.type === 'range') return false;
-      const onBtn = t && t.closest && t.closest('button,a');
+      const onBtn = t && t.closest && t.closest('button,a,[role="button"]');
       if (e.key === 'ArrowRight') { e.preventDefault(); next(); return true; }
       if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); return true; }
       /* boşluk ve sayfa tuşları sayfayı kaydırır; sayfanın sonunda (başında) sonraki (önceki) sayfaya geçer */
@@ -3398,10 +3937,12 @@ body.in-reader #toast{bottom:92px}
       vp.addEventListener('scroll', onScrollVp, { passive: true });
       q('#rr-tool').addEventListener('pointerdown', (e) => e.preventDefault());
       for (const n of ['input', 'beforeinput', 'keydown', 'focusin']) flow.addEventListener(n, dnTus);
+      flow.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target instanceof Element && e.target.matches('.en')) { e.preventDefault(); e.target.click(); } });
       flow.addEventListener('mousedown', (e) => { if (e.target instanceof Element && e.target.closest('.dn-s')) e.preventDefault(); });
       q('#rr-scrub').addEventListener('input', () => scrubTo(false));
       q('#rr-scrub').addEventListener('change', () => scrubTo(true));
-      if (typeof ResizeObserver === 'function') { ro = new ResizeObserver(relayoutSoon); ro.observe(root); }
+      /* boy: sayfanın içi (alıştırma, çıktı) uzayıp kısalınca sayfa sonunun saati yenilenir */
+      if (typeof ResizeObserver === 'function') { ro = new ResizeObserver(relayoutSoon); ro.observe(root); boy = new ResizeObserver(dnYerlestir); }
     }
     async function mount() {
       root = $('#rdr');
@@ -3447,10 +3988,11 @@ body.in-reader #toast{bottom:92px}
     function unmount() {
       if (!active) return;
       if (ready) flushPos();
-      dnIs = null; dnKapat();
+      dnIs = null; dnKapat(); Ses.sus();
       active = false; ready = false; tool = null; figEl = null;
       clearTimeout(rzTimer); clearTimeout(plusTimer); clearTimeout(scT); clearInterval(tk); here = null; SCR = [];
       if (ro) { ro.disconnect(); ro = null; }
+      if (boy) { boy.disconnect(); boy = null; }
       document.body.classList.remove('in-reader');
       document.documentElement.classList.remove('in-reader');
       root = flow = vp = null; L = null; idx = null; WIN = null;
