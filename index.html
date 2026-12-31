@@ -97,8 +97,9 @@ main:focus,.ry-s:focus{outline:none}
 .bg{flex:1;display:flex;flex-direction:column;width:100%;max-width:640px;min-height:calc(100dvh - var(--tab) - var(--al));margin:0 auto;padding:calc(10px + var(--us)) 24px 4px}
 .bg-ust{display:flex;align-items:center;justify-content:space-between;min-height:48px}
 .bg-bas{margin-top:clamp(12px,3.2dvh,36px)}
+.bg-nw{white-space:nowrap}
 .bg-bas .b1{margin-top:8px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:.1em}
-.bg-m{flex:1 1 200px;min-height:132px;max-height:400px;margin-top:18px;overflow:hidden;cursor:pointer;-webkit-mask:linear-gradient(#000 38%,transparent);mask:linear-gradient(#000 38%,transparent)}
+.bg-m{flex:1 1 200px;min-height:132px;max-height:400px;margin:18px -14px 0;padding:0 14px;overflow:hidden;cursor:pointer;-webkit-mask:linear-gradient(#000 38%,transparent);mask:linear-gradient(#000 38%,transparent)}
 .bg-f{width:auto!important;pointer-events:none}
 .bg .dg{margin-top:14px}
 .bg-no{margin-top:10px;min-height:21px;text-align:center}
@@ -1971,7 +1972,11 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       const lv = (n) => K.secs.filter((x) => x.lvl === n);
       K.chaps = lv(1).map((c, i, a) => {
         const m = /^(?:Bölüm\s+(\d+)|Hazırlık)\s*·\s*(.+)$/.exec(c.title);
-        return { id: c.id, title: c.title, n: m ? +(m[1] || 0) : i + 1, name: m ? m[2] : c.title, o: c.o, a: i ? c.o : 0, e: i + 1 < a.length ? a[i + 1].o : K.total, m: 0, k: 0, complete: true };
+        /* ga: bölümün kendi açılış yazısının bittiği, ilk parçanın başladığı yer (kitapçık); açılış yazısı yoksa 0 */
+        const h = yer.get(c.id), g0 = (h.closest('header') || h).nextElementSibling;
+        let g = g0;
+        while (g && !g.matches('.kicker,h2,header')) g = g.nextElementSibling;
+        return { id: c.id, title: c.title, n: m ? +(m[1] || 0) : i + 1, name: m ? m[2] : c.title, o: c.o, a: i ? c.o : 0, e: i + 1 < a.length ? a[i + 1].o : K.total, m: 0, k: 0, complete: true, ga: g && g !== g0 ? firstTextOffset(g, idx) : 0 };
       });
       const chapOf = (o) => { let r = K.chaps[0]; for (const c of K.chaps) if (c.a <= o) r = c; return r; };
       const ps = lv(2).map((x, i) => {
@@ -2110,6 +2115,10 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
   function partAt(o) { const ps = partList(); let r = ps[0]; for (const p of ps) if (p.a != null && o != null && p.a <= o) r = p; return r; }
   const partLabel = (p) => { const b = bolumAd(p ? p.c : 1); return p && p.n === SON_N ? b + ' sonu' : b + ' · Parça ' + (p ? p.n : 1); };
   const secTitle = (s) => (s && s.lvl >= 3 ? s.title : partLabel(partAt(s ? s.o : 0)));
+  /* Bölümün açılış yazısındaki yer parçanın değil, bölümündür */
+  const acilis = (o) => (Book.chaps || []).find((c) => o >= c.a && o < c.ga) || null;
+  const yerNo = (o) => { const c = acilis(o); return c ? bolumAd(c.n) : partLabel(partAt(o)).replace(' · ', ', '); };
+  const yerAd = (o) => (acilis(o) || partAt(o)).name;
   /* Kitap metninden s–e arası, blok sınırlarında boşlukla */
   function textOf(s, e) {
     let out = '', p = s;
@@ -3154,7 +3163,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       turned = true;
       const i = SCR.findIndex((x) => x.p === p);
       if (i >= 0) { if (i !== view) go(i, false); return; }
-      if (!final) { q('#rr-pg2').textContent = 'Sayfa ' + n + ' / ' + totalPages(); q('#rr-left2').textContent = partAt(p.o).name; return; }
+      if (!final) { q('#rr-pg2').textContent = 'Sayfa ' + n + ' / ' + totalPages(); q('#rr-left2').textContent = yerAd(p.o); return; }
       setWin(winAt(p.o));
       go(Math.max(0, SCR.findIndex((x) => x.p === p)), false);
       afterTurn();
@@ -3167,7 +3176,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       /* kaldığın yer: sayfanın içinde kaydırdığın yer korunur; başka sayfaya geçince sayfanın başı */
       P.pos = s < 0 ? -1 : (P.pos >= s && P.pos < e) ? P.pos : Math.min(s, idx.total);
       P.pt = Date.now();
-      P.at = s < 0 ? '' : x.kind === 'end' ? endLabel() : (sec && sec.lvl >= 3 ? sec.title : partAt(s).name);
+      P.at = s < 0 ? '' : x.kind === 'end' ? endLabel() : (sec && sec.lvl >= 3 ? sec.title : yerAd(s));
       touch();
       /* Puan sayacı (tick) bu ekrandaki kitap sayfasına bakar; kapak ve kitabın son sayfası sayılmaz */
       const was = here;
@@ -3179,12 +3188,12 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       /* kalan süre: bu bölümün sonuna kadar */
       const rest = Math.max(0, idx.e - Math.max(e, idx.a)), mins = Math.ceil(rest / CPM);
       kalan = s < 0 || rest <= 0 ? 0 : mins;
-      q('#rr-cap').textContent = s < 0 ? '' : partLabel(partAt(s)).replace(' · ', ', ');
+      q('#rr-cap').textContent = s < 0 ? '' : yerNo(s);
       q('#rr-pg').textContent = x.p ? String(x.p.no) : '';
       q('#rr-pg2').textContent = pg;
       q('#rr-left2').textContent = s < 0 ? sureYaz(NP) : rest <= 0 ? '' : (multi ? 'Bölümün sonuna ' : 'Sonuna ') + sureDk(mins);
       showPts();
-      q('#rr-title').textContent = s < 0 ? BOOK.title : x.kind === 'end' ? endLabel() : (sec && sec.lvl >= 3 ? sec.title : partAt(s).name);
+      q('#rr-title').textContent = s < 0 ? BOOK.title : x.kind === 'end' ? endLabel() : (sec && sec.lvl >= 3 ? sec.title : yerAd(s));
       const sc = q('#rr-scrub'); sc.value = String(x.p ? x.p.no : x.kind === 'end' ? NP : 1); sc.setAttribute('aria-valuetext', pg);
       const on = s >= 0 && s < idx.total && P.bm.some((b) => b.o >= s && b.o < Math.max(e, s + 1));
       q('#rr-rib').hidden = !on;
@@ -3218,7 +3227,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
         return k.innerHTML;
       };
       const sonra = SCR[view + 1];
-      Sayfa.yaz({ b: BOOK.id, n: x.p.n, no: x.p.no, tp: totalPages(), y: partLabel(partAt(P.pos)).replace(' · ', ', '), t: yerAdi(P.pos >= 0 ? P.pos : startOfView(view)), dk: kalan, s: Math.round(vp.scrollTop), h: al(x.el, b === x.el ? null : b), h2: sonra && sonra.kind === 'page' ? al(sonra.el) : '' });
+      Sayfa.yaz({ b: BOOK.id, n: x.p.n, no: x.p.no, tp: totalPages(), y: yerNo(P.pos), t: yerAdi(P.pos >= 0 ? P.pos : startOfView(view)), dk: kalan, s: Math.round(vp.scrollTop), h: al(x.el, b === x.el ? null : b), h2: sonra && sonra.kind === 'page' ? al(sonra.el) : '' });
     }
     function showPts() { const el = q('#rr-pts'), n = Math.max(0, P.pts - sessionStart); if (el) el.textContent = n ? '+' + fmtN(n) + ' puan' : ''; }
     function endText() {
@@ -4296,14 +4305,14 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
   /* ---------- Bugün ---------- */
   /* Kaldığın kitap: en son okunan ve bitmemiş olan */
   /* Birçok parçada aynı adla geçen başlık (Özü, Kendin dene) yer söylemez: onun yerine parçanın adı yazılır */
-  function yerAdi(o) { const s = secAt(o); return s && s.lvl >= 3 && Book.secs.filter((x) => x.title === s.title).length < 3 ? s.title : partAt(o).name; }
+  function yerAdi(o) { const s = secAt(o); return s && s.lvl >= 3 && Book.secs.filter((x) => x.title === s.title).length < 3 ? s.title : yerAd(o); }
   function siradaki() { const l = okunanlar(); return l.find((b) => !stateOf(b).done) || l[0] || null; }
   R.bugun = () => {
     const B = siradaki();
     if (!B) return ilkAcilis();
     const st = stateOf(B), sy = Sayfa.oku(B), hz = B === BOOK && Book.st === 'ready', o = P.pos;
     const pg = hz && o >= 0 ? pageAt(o) : null;
-    const y = sy ? sy.y : hz && o >= 0 ? partLabel(partAt(o)).replace(' · ', ', ') : '';
+    const y = sy ? sy.y : hz && o >= 0 ? yerNo(o) : '';
     const t = sy ? sy.t : hz && o >= 0 ? yerAdi(o) : recOf(B).at || B.title;
     const no = sy ? sy.no : pg ? pg.no : 0;
     const bitti = st.done;
@@ -4315,7 +4324,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
     const m = totalPts();
     return `<div class="bg${bitti ? ' bg-son' : ''}">
       <header class="bg-ust"><span class="bg-logo">${logo('word', 74, 20)}</span><a class="puan" href="#hazinem" aria-label="Hazinem: ${esc(RANKS[rankAt(m)].ad)}, ${fmtN(m)} puan">${fmtN(m)}${rankImg(rankAt(m), 30)}</a></header>
-      <div class="bg-bas"><p class="et">${t === B.title ? '' : esc(B.title)}${y && !bitti ? ' · ' + esc(y) : ''}</p><h1 class="b1">${bitti ? (B === BOOK && tamam() || B.fixed ? 'Bitti.' : 'Buraya kadar.') : esc(t)}</h1></div>
+      <div class="bg-bas"><p class="et">${t === B.title ? '' : esc(B.title)}${y && !bitti ? ' · <span class="bg-nw">' + esc(y) + '</span>' : ''}</p><h1 class="b1">${bitti ? (B === BOOK && tamam() || B.fixed ? 'Bitti.' : 'Buraya kadar.') : esc(t)}</h1></div>
       ${bitti ? `<p class="met bg-bit">${B.fixed ? 'Kitapçığın ' + fmtN(B.pages) + ' sayfasının hepsini okudun.' : 'Yazılan ' + fmtN(st.tp) + ' sayfanın hepsini okudun. Yeni bölümü hazır olunca kitap buradan sürer.'}</p>
         <a class="dg pri" href="#kitaplik">Yeni bir kitap seç</a>`
       : `<div class="bg-m" data-act="oku" aria-hidden="true"><div class="rdr-flow bg-f" id="bg-f" inert></div></div>
@@ -4336,7 +4345,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
     if (!f) return;
     const B = siradaki(), st = f.style, rf = RF[PR.f];
     st.setProperty('--rf', rf[1]); st.setProperty('--rz', RS[PR.s] + 'px'); st.setProperty('--rs', (RS[PR.s] * rf[2]).toFixed(2) + 'px');
-    st.setProperty('--rl', String(LH[PR.lh])); st.setProperty('--ra', AL[PR.al]); st.setProperty('--rh', PR.al ? 'auto' : 'manual'); st.setProperty('--ph', '420px'); st.setProperty('--tas', '0px'); st.setProperty('--cw', f.clientWidth + 'px');
+    st.setProperty('--rl', String(LH[PR.lh])); st.setProperty('--ra', AL[PR.al]); st.setProperty('--rh', PR.al ? 'auto' : 'manual'); st.setProperty('--ph', '420px'); st.setProperty('--tas', '14px'); st.setProperty('--cw', f.clientWidth + 'px');
     const sy = Sayfa.oku(B);
     if (!sy) {
       if (B !== BOOK) return;
@@ -4345,12 +4354,22 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
     }
     const k = Sayfa.kur(sy.h), ilk = k.querySelector('[data-ilk]');
     if (ilk) { for (let e = ilk; e && e !== k; e = e.parentNode) while (e.previousSibling) e.previousSibling.remove(); }
-    /* başlık ekranın üstünde zaten yazılı */
-    for (const h of k.querySelectorAll('h1,h2,h3,h4,.kicker,span.sb')) { if (h.localName === 'span') continue; if (h.textContent.trim() === sy.t || h.matches('h1,h2,.kicker')) h.remove(); else break; }
+    /* Başlık ekranın üstünde zaten yazılı: metinden önce gelen başlıklar, boş kalan kaplarıyla birlikte kalkar */
+    for (;;) {
+      const w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT);
+      let n = w.nextNode();
+      while (n && !n.data.trim()) n = w.nextNode();
+      const h = n && n.parentElement && n.parentElement.closest('h1,h2,h3,h4,.kicker');
+      if (!h || !(h.matches('h1,h2,.kicker') || h.textContent.trim() === sy.t)) break;
+      let u = h.parentNode;
+      h.remove();
+      while (u && u !== k && !u.textContent.trim() && !u.querySelector('img,svg')) { const v = u.parentNode; u.remove(); u = v; }
+    }
     f.replaceChildren(k);
     if (sy.h2) f.appendChild(Sayfa.kur(sy.h2));
     for (const im of f.querySelectorAll('img')) { const s = im.closest('figure') || im; s.remove(); }
     for (const c of f.querySelectorAll('.cevap')) c.classList.add('kapali');
+    for (let e = f.firstElementChild; e; e = e.firstElementChild) e.style.marginTop = '0';
   }
   /* Kopyası olmayan kayıt (başka cihazda okunmuş ya da eski sürümden kalmış): kalınan sayfa kitabın kendisinden çıkarılır */
   function kopyaCikar() {
@@ -4363,7 +4382,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
     const d = document.createElement('div'); d.appendChild(r.cloneContents());
     for (const e of d.querySelectorAll('.son,.kapak-s')) e.remove();
     const ch = Book.chaps.find((c) => P.pos >= c.a && P.pos < c.e);
-    Sayfa.yaz({ b: BOOK.id, n: p.n, no: p.no, tp: totalPages(), y: partLabel(partAt(P.pos)).replace(' · ', ', '), t: yerAdi(P.pos), dk: ch ? Math.ceil(Math.max(0, ch.e - p.e) / CPM) : 0, s: 0, h: d.innerHTML, h2: '', c: 1 });
+    Sayfa.yaz({ b: BOOK.id, n: p.n, no: p.no, tp: totalPages(), y: yerNo(P.pos), t: yerAdi(P.pos), dk: ch ? Math.ceil(Math.max(0, ch.e - p.e) / CPM) : 0, s: 0, h: d.innerHTML, h2: '', c: 1 });
   }
   const ILK = ['ogrenmeyi-ogrenmek', 'muhasebe', 'sinav-kaygisi-ve-stres', 'ikna-sanati'];
   const ilkAcilis = () => `<div class="ilk">
@@ -4453,7 +4472,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       <div class="ht-d">${e.acik ? '<button type="button" class="dg" data-act="htNot" data-v="0">Bilemedim</button><button type="button" class="dg pri" data-act="htNot" data-v="1">Bildim</button>' : '<button type="button" class="dg pri" data-act="htAc">Cevabı göster</button>'}</div>`;
     const rf = RF[PR.f], koy = (id, h) => {
       const f = $(id); if (!f) return;
-      const st = f.style; st.setProperty('--rf', rf[1]); st.setProperty('--rz', RS[PR.s] + 'px'); st.setProperty('--rs', (RS[PR.s] * rf[2]).toFixed(2) + 'px'); st.setProperty('--rl', String(LH[PR.lh])); st.setProperty('--ra', 'left'); st.setProperty('--ph', '420px'); st.setProperty('--tas', '0px'); st.setProperty('--cw', f.clientWidth + 'px');
+      const st = f.style; st.setProperty('--rf', rf[1]); st.setProperty('--rz', RS[PR.s] + 'px'); st.setProperty('--rs', (RS[PR.s] * rf[2]).toFixed(2) + 'px'); st.setProperty('--rl', String(LH[PR.lh])); st.setProperty('--ra', 'left'); st.setProperty('--ph', '420px'); st.setProperty('--tas', '14px'); st.setProperty('--cw', f.clientWidth + 'px');
       try { cleanInto(parseXHTML('<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title></title></head><body>' + h + '</body></html>'), f, { ci: 0, base: '', pre: new Map() }); } catch (er) { f.textContent = 'Bu soru açılamadı.'; }
       for (const t of f.querySelectorAll('table')) { const tw = t.offsetWidth, cw = f.clientWidth; if (tw > cw) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * (cw - 2) / tw).toFixed(2) + 'px'; }
     };
