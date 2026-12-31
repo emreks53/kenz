@@ -2,8 +2,8 @@
 
 Site: https://emreks53.github.io/kenz/
 
-KENZ'in tarayıcıda açılan sürümü: kitaplıkta Muhasebe kitabı ve Sınav hazırlığı: Muhasebe kitapçığı (sayfa sayfa okunan EPUB), puan ve rank. Telefonda Safari ya da Chrome'da açılır; Paylaş › Ana Ekrana Ekle ile uygulama gibi kullanılır. Okuma kaydı (kaldığın yer, puan, işaretler, renklendirmeler) o cihazın tarayıcısında tutulur.
+KENZ'in tarayıcıda açılan sürümü: basılı kitap gibi sayfa sayfa okunan kitaplar, kitapların içinde arama, okuduğunu günü gelince soran sorular, sınav planı, puan ve rank. Telefonda Safari ya da Chrome'da açılır; Paylaş › Ana Ekrana Ekle ile uygulama gibi kullanılır. Bir kez açılan kitap internetsiz de okunur. Okuma kaydı (kaldığın yer, puan, işaretler, renklendirmeler) o cihazın tarayıcısında tutulur.
 
 Bu sürümde Bölüm 1–21 var (58 parça); sonraki bölümler yazıldıkça eklenir.
 
-Bu depo yalnız sitenin kendisidir. Muhasebe'nin yeni parçaları geldikçe güncellenir.
+Bu depo yalnız sitenin kendisidir. Kitapların yeni bölümleri geldikçe güncellenir.
