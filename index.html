@@ -355,7 +355,7 @@ main:focus,.ry-s:focus{outline:none}
 .rdr-flow h1,.rdr-flow .kicker.ust+h2{font:430 calc(var(--rz)*1.9)/1.13 var(--fd);color:var(--ink);margin:0 0 .7em;text-align:left;text-wrap:balance;-webkit-hyphens:manual;hyphens:manual}
 .rdr-flow h2{font:460 calc(var(--rz)*1.36)/1.2 var(--fd);color:var(--ink);margin:0 0 1em;text-align:left;text-wrap:balance;-webkit-hyphens:manual;hyphens:manual}
 .rdr-flow .ac-n{display:block;margin:0 0 .45em;font:440 calc(var(--rz)*.95)/1.3 var(--fd);color:var(--mut)}
-.rdr-flow h3{font:500 calc(var(--rz)*1.2)/1.22 var(--fd);color:var(--ink);margin:1.7em 0 .55em;text-align:left;-webkit-hyphens:manual;hyphens:manual}
+.rdr-flow h3{font:500 calc(var(--rz)*1.2)/1.22 var(--fd);color:var(--ink);margin:1.7em 0 .55em;text-align:left;text-wrap:balance;-webkit-hyphens:manual;hyphens:manual}
 .rdr-flow .gloss{font-size:.84em;color:var(--mut)}
 .rdr-flow strong .gloss{font-weight:400}
 .rdr-flow .kutu{margin:1.2em calc(var(--tas,0px)*-1);padding:.95em var(--tas,14px);background:var(--box);border-radius:3px}
@@ -378,6 +378,10 @@ main:focus,.ry-s:focus{outline:none}
 .rdr-flow .tablo th{font-weight:550;color:var(--ink);border-bottom:1.5px solid var(--ink);vertical-align:bottom}
 .rdr-flow .tablo .sag{text-align:right;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums!important}
 .rdr-flow .tablo tr.toplam td{font-weight:550;border-bottom:0;border-top:1.5px solid var(--ink)}
+/* toplam çizgisi: önceki satırın ince çizgisi kalkar, yoksa iki çizgiden o kazanır. Arada kalan toplamın çizgisi daha ince */
+.rdr-flow .tablo tr:has(+ tr.toplam) td{border-bottom:0}
+.rdr-flow .tablo tr.toplam strong{font-weight:inherit}
+.rdr-flow .tablo tr.toplam:not(:last-child):not(:has(+ .acik)) td{border-top:1px solid var(--mut);border-bottom:1px solid var(--line)}
 .rdr-flow .tablo .gloss{font-size:.9em}
 .rdr-flow .tablo.genis{font-size:min(calc(var(--rz)*.72),calc(var(--cw,400px)/31))}
 .rdr-flow .tablo.genis th,.rdr-flow .tablo.genis td{padding:.45em .28em}
@@ -1784,6 +1788,78 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
     kay.appendChild(t); k.append(b, kay);
     return k;
   }
+  /* ---------- Satır sonları ----------
+     Birlikte okunan yazı satır sonunda ayrılmaz: "90 − 66 = 24", "yüzde 15", "10.000 lira", "31 Aralık", "570 Geçmiş", "Bölüm 5".
+     Ekrandaki yazıda aradaki boşluk bölünmez boşluk (U+00A0) olur: harf sayısı aynı kalır, kitabın metnine (Book.full) dokunulmaz.
+     Uzun işlem yalnız = işaretinin önünde ya da öbür işaretlerin ardında bölünür: satır − ile başlarsa sayı eksi sanılır.
+     EN: en iri yazıda en dar telefona da sığan parça. Tablo, kod, alıştırma ve İngilizce olduğu gibi kalır. */
+  const bagla = (() => {
+    const NB = '\u00a0', EN = 18, HARF = 'A-Za-zÇĞİÖŞÜçğıöşüâîûÂÎÛ', S = '[(]?[−+]?\\d[\\d.,]*%?[)]?';
+    const PARA = 'lira|kuruş|TL(?![A-Za-z])|dolar|euro|avro', BIN = '(?:bin|milyon|milyar|trilyon)(?![' + HARF + '])', AY = 'ay(?:da|dan|ı|ın|a|lık|lığı)?(?![' + HARF + '])';
+    const rx = (r) => new RegExp(r, 'g'), bit = (s) => s.replace(/ /g, NB);
+    const islem = (m) => (m.length <= EN ? bit(m) : m.split(/ (?=[=≈<>≤≥] )/).map((y) => (y.length <= EN ? bit(y)
+      : y.replace(/^([=≈<>≤≥]) /, '$1' + NB).replace(/ (?=[+−×÷·/] )/g, NB))).join(' '));
+    const ISLEMLI = [
+      [rx(S + '(?: [+−×÷·/=≈<>≤≥] ' + S + ')+'), islem],
+      [/ (?=[+−×÷] \S)/g, (m, i, s) => (/[^\s.,;:!?(]/.test(s[i - 1] || ' ') ? NB : m)],
+      [/(^|\s)([=≈]) (?=\S)/g, '$1$2' + NB]
+    ], SAYILI = [
+      [/(^|[\s(“‘])([Yy]üzde|[Bb]inde|Bölüm|Kısım|Parça|Sayfa|Soru|Şekil|Tablo|Madde|Sınıf|Ders|Ünite|Adım|Örnek|No|[Ss]aat|sayfa|madde) (?=\d)/g, '$1$2' + NB],
+      [rx('([\\d½¼¾]) (?=' + BIN + '|' + PARA + '|gün|hafta|yıl|saat|dakika|saniye|kişi|adet|tane|kez|derece|' + AY + ')'), '$1' + NB],
+      [rx('(^|[^\\d.,/])(\\d{1,2}) (?=(?:Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)(?![' + HARF + ']))'), '$1$2' + NB],
+      [/(^|[^\d.,/])([1-9]\d\d) (?=[A-ZÇĞİÖŞÜ][a-zçğıöşü])/g, '$1$2' + NB],
+      [rx('(^|[^\\d.,/])(\\d{1,2}\\.) (?=sınıf|bölüm|parça|madde|sayfa|satır|soru|adım|gün|hafta|yıl|yüzyıl|' + AY + ')'), '$1$2' + NB]
+    ], HEP = [
+      [rx('(^|\\s)(bin|milyon|milyar|trilyon) (?=' + PARA + ')'), '$1$2' + NB],
+      [/Ltd\. (?=Şti)/g, 'Ltd.' + NB],
+      /* ayrı yazılan ek önündeki sözcükle okunur: "demek ki", "Arda da", "var mı" */
+      [rx(' (?=(?:da|de|ki|m[ıiuü](?:s[ıiuü]n(?:[ıiuü]z)?|y[ıiuü][mz]|yd[ıiuü][a-zçğıöşü]*|ym[ıiuü]ş[a-zçğıöşü]*)?|mıdır|midir|mudur)(?![' + HARF + '’]))'),
+        (m, i, s) => { let j = i; while (j && !/\s/.test(s[j - 1])) j--; return i > j && i - j <= 14 && !/[.,;:!?)”]/.test(s[i - 1]) ? NB : m; }]
+    ];
+    const ATLA = 'pre,code,td,th,svg,textarea,button,.deneme,.al,[data-ui],[lang="en"]', BLOK = 'p,li,h1,h2,h3,h4,h5,figcaption,blockquote,dt,dd,div';
+    /* "e-posta", "22-30" ve "1991–2020" çizgisinden bölünmez */
+    const TIRE = new RegExp('(^|[\\s(“‘])((?:[' + HARF + ']{1,2}|\\d{1,4})[-–][\\d' + HARF + '][^ ]{0,16})');
+    const tireli = (n) => {
+      if (n.parentElement.closest('.f')) return;
+      for (let m = TIRE.exec(n.data); m; m = TIRE.exec(n.data)) {
+        const y = n.splitText(m.index + m[1].length), k = mk('span', 'f');
+        n = y.splitText(m[2].length); y.replaceWith(k); k.appendChild(y);
+      }
+    };
+    const ORTALI = 'h1,h2,h3,h4,h5,figcaption,.doruk,.kicker,.cumle';   // satırlarını zaten tarayıcı dengeler
+    const bitir = (b, d) => {
+      const t = d.map((x) => x[1]).join('');
+      let u = t, a = 0;
+      if (/[+−×÷·/=≈<>≤≥]/.test(t)) for (const [r, y] of ISLEMLI) u = u.replace(r, y);
+      if (/\d/.test(t)) for (const [r, y] of SAYILI) u = u.replace(r, y);
+      for (const [r, y] of HEP) u = u.replace(r, y);
+      /* paragrafın son satırında kısacık tek sözcük kalmaz: önündekiyle iner */
+      if (b && !b.closest(ORTALI)) u = u.replace(/([^ ]+) ([^ ]{1,8})$/, (m) => (m.length <= EN ? bit(m) : m));
+      /* yalnız boşluktan oluşan yazıya dokunulmaz: yan yana dizilen şıklarda (flex) bölünmez boşluk ayrı bir kutu sayılır */
+      if (u !== t && u.length === t.length) for (const [n, s] of d) { const v = u.slice(a, a += s.length); if (n && v !== s && s.trim()) n.data = v; }
+      for (const [n] of d) if (n && /[-–]/.test(n.data)) tireli(n);
+    };
+    return (kok) => {
+      const w = document.createTreeWalker(kok, NodeFilter.SHOW_TEXT);
+      let b = null, d = [];
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        const e = n.parentElement, x = e && e.closest(BLOK);
+        if (x !== b) { bitir(b, d); d = []; b = x; }
+        d.push(e && e.closest(ATLA) ? [null, '\ufffc'.repeat(n.data.length)] : [n, n.data]);
+      }
+      bitir(b, d);
+    };
+  })();
+  /* Toplam satırının üstüne çizgi çekilir (muhasebenin toplam çizgisi). Gelir tablosunda ve bilançoda kalın yazılan ara sonuçlar da toplamdır */
+  const TOPLAM = /^(?:Genel |Ara )?[Tt]oplam(?![a-zçğıöşü])/, SONUC = /^(?:.* toplamı|Net satışlar|Brüt satış kârı|Faaliyet kârı|Olağan kâr|Dönem (?:net )?kârı)$/;
+  function duzen(kok) {
+    bagla(kok);
+    const kalin = (h) => { const t = h.textContent.trim(), b = h.querySelector('strong'); return !t || (b && b.textContent.trim() === t); };
+    for (const r of kok.querySelectorAll('.tablo tbody tr:not(.toplam):not(:first-child)')) {
+      const h = Array.from(r.cells), a = h.length > 1 ? h[0].textContent.trim() : '';
+      if (TOPLAM.test(a) || (SONUC.test(a) && h.every(kalin))) r.classList.add('toplam');
+    }
+  }
   function indexText(root) {
     const nodes = [], starts = [];
     let total = 0;
@@ -2892,6 +2968,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       flow.textContent = '';
       const kids = Book.tpl.children;
       for (const i of w.kids) flow.appendChild(kids[i].cloneNode(true));
+      duzen(flow);
       SCR = paginate();
       /* iki sayfaya bölünen cevabın ikinci yarısı da düğmesini alır; açılmış cevap açık gelir */
       for (const c of flow.querySelectorAll('.cevap[data-k]')) { c.classList.toggle('kapali', !openAns.has(c.dataset.k)); cevapDugme(c); }
@@ -4360,7 +4437,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       let n = w.nextNode();
       while (n && !n.data.trim()) n = w.nextNode();
       const h = n && n.parentElement && n.parentElement.closest('h1,h2,h3,h4,.kicker');
-      if (!h || !(h.matches('h1,h2,.kicker') || h.textContent.trim() === sy.t)) break;
+      if (!h || !(h.matches('h1,h2,.kicker') || h.textContent.replace(/\s+/g, ' ').trim() === sy.t)) break;
       let u = h.parentNode;
       h.remove();
       while (u && u !== k && !u.textContent.trim() && !u.querySelector('img,svg')) { const v = u.parentNode; u.remove(); u = v; }
@@ -4474,6 +4551,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       const f = $(id); if (!f) return;
       const st = f.style; st.setProperty('--rf', rf[1]); st.setProperty('--rz', RS[PR.s] + 'px'); st.setProperty('--rs', (RS[PR.s] * rf[2]).toFixed(2) + 'px'); st.setProperty('--rl', String(LH[PR.lh])); st.setProperty('--ra', 'left'); st.setProperty('--ph', '420px'); st.setProperty('--tas', '14px'); st.setProperty('--cw', f.clientWidth + 'px');
       try { cleanInto(parseXHTML('<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title></title></head><body>' + h + '</body></html>'), f, { ci: 0, base: '', pre: new Map() }); } catch (er) { f.textContent = 'Bu soru açılamadı.'; }
+      duzen(f);
       for (const t of f.querySelectorAll('table')) { const tw = t.offsetWidth, cw = f.clientWidth; if (tw > cw) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * (cw - 2) / tw).toFixed(2) + 'px'; }
     };
     koy('#ht-s', q.q.s); koy('#ht-c', q.q.c);
