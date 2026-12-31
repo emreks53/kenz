@@ -388,7 +388,9 @@ main:focus,.ry-s:focus{outline:none}
 /* madde tablosunda her hesap kendi satırında, tutarı defterdeki gibi sağda: ad uzunsa devamı içeriden sürer */
 .rdr-flow .tablo .hsp{display:flow-root;padding-left:.7em;text-indent:-.7em}
 .rdr-flow .tablo .hsp+.hsp{margin-top:.35em}
-.rdr-flow .tablo .hst{float:right;margin-left:.45em;text-indent:0;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.rdr-flow .tablo .hst{float:right;margin-left:.35em;text-indent:0;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+/* borç ile alacağın arasında T hesabının dikey çizgisi: soldaki tutar sağdaki hesaba okunmasın */
+.rdr-flow .tablo td.alc{border-left:1px solid var(--cizgi)}
 .rdr-flow .tablo.genis{font-size:min(calc(var(--rz)*.72),calc(var(--cw,400px)/31))}
 .rdr-flow .tablo.genis th,.rdr-flow .tablo.genis td{padding:.45em .28em}
 .rdr-flow .tablo th.sag,.rdr-flow .tablo.genis .sag,.rdr-flow .tablo .sag.yz{white-space:normal}
@@ -1894,6 +1896,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       const hs = b.map((ad, i) => (/^(?:Borçlu|Alacaklı)\shesaplar$/.test(ad) ? i : -1)).filter((i) => i >= 0);
       if (hs.length) for (const r of t.tBodies[0].rows) if (r.cells.length === b.length) {
         for (const i of hs) if (r.cells[i].textContent.trim()) hesaplar(r.cells[i]);
+        if (hs.length > 1) r.cells[hs[1]].classList.add('alc');   // borç ile alacağın arasındaki dikey çizgi (T hesabı)
         const g = !hs.includes(0) && r.cells[0].firstChild;   // "4 Ağustos" bölünmez
         if (g && g.nodeType === 3) g.data = g.data.replace(GUNAY, '$1\u00a0');
       }
