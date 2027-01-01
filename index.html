@@ -1921,17 +1921,21 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
     const kume = (s) => new Set(s.split(' ')), NB = '\u00a0';
     /* ardındaki sözcükle okunanlar; önündekiyle okunanlar; sorunun başladığı sözcükler */
     const ONE = kume('ne bir bu şu o her hangi kaç en iki üç dört beş altı yedi sekiz dokuz on yirmi otuz kırk elli altmış yetmiş seksen doksan yüz bin ilk birinci ikinci üçüncü dördüncü beşinci altıncı yedinci sekizinci dokuzuncu onuncu son aynı başka daha biraz bazı hiçbir birkaç birçok tüm bütün öbür öteki diğer kimin neyin ama çünkü');
-    const GERI = kume('için gibi kadar ile diye göre beri boyunca yerine'), SORU = kume('neden nasıl niye niçin nerede nereye nereden ne hangi kaç kim kime kimin neyin');
+    const GERI = kume('için gibi kadar ile diye göre beri boyunca yerine'), SORU = kume('neden nasıl niye niçin nerede nereye nereden ne neye neyi neyle hangi kaç kim kimi kime kimde kimden kimin neyin');
     const ZAMAN = kume('saniye dakika saat gün hafta ay yıl parça bölüm sayfa'), DEGIL = kume('borsa arsa kimse derse kursa insan noksan aksan seksen doksan eksen kapsam erken diken yelken kulüp sahip garip tip grup galip ekip takip rakip mektup tüp küp dip düşünce maden gerek merak tarak');
     const CIFT = /^(?:büyük defter|çift taraf|taraflı kayı|hesap (?:plan|yap)|gelir tablo|(?:maddi )?duran varl|maddi (?:duran|olma)|özel maliyet|nakit akış|yapay zek)/;
     /* yan cümlenin bittiği sözcükler: çalınırsa, satsak, satınca, giderken, silip, göstermeden, bakarak, okudukça */
     const YAN = /(?:[bcçdfgğhklmnprştvyz]s[ae](?:[mnk]|n[ıi]z|l[ae]r)?|.s[ae](?:[mk]|yd[ıi](?:[mnk]|n[ıi]z|l[ae]r)?)|[ıiuü]nc[ae]|ken|[ıiuü]p|m[ae]d[ae]n|[ae]r[ae]k|[dt][ıiuü]kç[ae])$/;
+    const IYE = /[ıiuü](?:n(?:[ae]|[dt][ae]n?|[ıiuü]|l[ae]))?$/;                   /* iyelik eki: "sonu", "gününe", "maddesi" */
     const sade = (s) => s.toLocaleLowerCase('tr').replace(/^[^a-zçğıöşüâîû\d]+|[^a-zçğıöşüâîû\d]+$/g, '');
     const cumleSonu = (a, b) => (/[?!…]["”’)]*$/.test(a) || /[a-zçğıöşüâîû]{3}\.["”’)]*$/i.test(a)) && /^["“‘(]?[A-ZÇĞİÖŞÜ\d]/.test(b);
-    /* Satırın a ile b sözcükleri arasında bitmesinin bedeli; w: a'dan önceki sözcük */
-    const bedel = (w, a, b) => {
+    /* "satılan / bisikletin", "eksik çıkan / para" ayrılmasın; -an, -en ile biten öteki sözcükler sayılmaz */
+    const OLAN = /[bcçdfgğhklmnprsştvyz][ae]n$/, OLMAYAN = kume('zaman insan nisan plan alan erken hemen neden ben sen yeniden birden tamamen aynen zaten iken derken yaman duman liman orman roman düşman uzman kurban ayran ekran bayan yalan yaban kaptan vatan divan tavan hayvan desen beden maden eleman kazan');
+    /* Satırın a ile b sözcükleri arasında bitmesinin bedeli; w: a'dan önceki, z: b'den sonraki sözcük */
+    const bedel = (w, a, b, z) => {
       const x = sade(a.t.split(NB).pop()), y = sade(b.t.split(NB)[0]), dan = /[dt][ae]n$/;
       if (cumleSonu(a.t, b.t)) return -0.3;
+      if (/·$/.test(a.t)) return -0.2;                                            /* "Herkese eğitimler · / Uyku, Enerji" */
       /* "güçlü mü, zayıf mı?" bir arada kalabilir; "kaybetti, / alacaklı olarak" ayrılır */
       if (/[,:;]$/.test(a.t)) return /m[ıiuü],$/.test(a.t) ? -0.04 : !SORU.has(y) && /(?:[dt][ıiuü]|m[ıiuü]ş|yor|[ae]c[ae]k)(?:[mnk]|l[ae]r)?[,;]$/.test(a.t) ? -0.22 : -0.15;
       if (/^\(/.test(b.t)) return -0.06;
@@ -1946,8 +1950,11 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       if (x === 've' || x === 'veya') c += 0.08;
       if (/k[iü]$/.test(x) && x !== 'belki' && x !== 'sanki') c += 0.12;          /* "bugünkü / maddeyi" */
       if (y === 've' || y === 'veya' || SORU.has(y)) return c - 0.05;
-      if (ONE.has(y)) return c - 0.02;
-      if (/[ıiuü]n$/.test(x) && /[ıiuü](?:n(?:[ae]|[dt][ae]n?|[ıiuü]|l[ae]))?$/.test(y)) c += 0.08;   /* "paranın / gününe" */
+      /* "paranın / gününe", "ocağın / son maddesi" */
+      const iy = !/[ıiuü]n$/.test(x) || /^(?:için|(?:bu)?gün|dün|yarın)$/.test(x) ? 0 : IYE.test(y) ? 0.08 : IYE.test(z = sade(z)) && !/(?:^m|[dt])[ıiuü]$/.test(z) ? 0.06 : 0;
+      if (ONE.has(y)) return c + iy - 0.02;
+      if (iy) c += iy;
+      else if (OLAN.test(x) && !dan.test(x) && !OLMAYAN.has(x) && /^[a-zçğıöşüâîû]/i.test(b.t)) c += 0.06;
       else if (y.length > 3 && /[ıiuü]$/.test(y)) c += 0.03;                      /* "hesap / planı" */
       return c;
     };
@@ -1960,7 +1967,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
         for (let j = s; j <= N - k + s; j++) for (let i = s - 1; i < j; i++) {
           const g = u[j - 1].r - u[i].l;
           if (D[i] == null || (g > en && j - i > 1)) continue;
-          const c = D[i] + ((g - T) / en) ** 2 + (j < N ? bedel(j > 1 ? u[j - 2].t : '', u[j - 1], u[j]) : i < N - 1 ? 0 : g < en * 0.22 ? 0.05 : 0.03);
+          const c = D[i] + ((g - T) / en) ** 2 + (j < N ? bedel(j > 1 ? u[j - 2].t : '', u[j - 1], u[j], j + 1 < N ? u[j + 1].t : '') : i < N - 1 ? 0 : g < en * 0.22 ? 0.05 : 0.03);
           if (E[j] == null || c < E[j]) { E[j] = c; K[s][j] = i; }
         }
         D = E;
@@ -2026,7 +2033,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
         for (let j = 1; j < u.length; j++) if (u[j].r - u[b].l > en) { k++; b = j; }
         if (k < 2 || k > 7) continue;
         let s = bol(u, en, k);
-        if (k < u.length && h.matches('.doruk p') && u.some((x, i) => i && bedel('', u[i - 1], x) < -0.2)) { const c = bol(u, en, k + 1); if (c && (!s || c[0] + 0.17 < s[0])) s = c; }
+        if (k < u.length && h.matches('.doruk p') && u.some((x, i) => i && bedel('', u[i - 1], x, '') < -0.2)) { const c = bol(u, en, k + 1); if (c && (!s || c[0] + 0.17 < s[0])) s = c; }
         if (!s) continue;
         for (const e of s[1]) if (e.son) { const [n, i] = e.son, o = ilk.get(n), t = n.data.includes('\n') && o ? o[0] : n.data; n.data = n.data.slice(0, i) + '\n' + n.data.slice(i + 1); ilk.set(n, [t, n.data]); }
         h.classList.add('sd');
@@ -2343,7 +2350,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
         const lc = lastChap(), set = (c, t) => { const el = frag.querySelector('.son .' + c); if (el) el.textContent = t; };
         if (B.fixed) { set('son-t', 'Kitapçık bitti'); set('son-n', 'Ders kitabından okuyacağın konular her bölümün başında yazıyor.'); }
         else if (tamam()) set('son-t', B.title + ' bitti');
-        else { set('son-t', 'Buraya kadar'); set('son-n', (lc.complete ? 'Bölüm ' + (lc.n + 1) : 'Parça ' + (lc.k + 1)) + ' yazılıyor. Hazır olunca kitap buradan sürer.'); }
+        else { set('son-t', 'Buraya kadar'); set('son-n', (lc.complete ? 'Bölüm ' + (lc.n + 1) : 'Parça ' + (lc.k + 1)) + ' hazır olunca kitap buradan sürer.'); }
       }
       /* Okuyucu kitabı bölüm bölüm dizer: her bölüm bir pencere. İlk pencerede kapak, sonuncusunda kitabın son sayfası */
       {
@@ -3435,7 +3442,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       /* görünmeyen sayfa ölçülemez: açıldığında ölçülür */
       if (!el || (!force && el.dataset.fit === String(fitKey)) || !el.offsetWidth) return;
       el.dataset.fit = String(fitKey);
-      satirla(el.querySelectorAll('h1,h2,h3,h4,.doruk p'));
+      satirla(el.querySelectorAll('h1,h2,h3,h4,.kicker,.doruk p'));
       const ts = el.querySelectorAll('table'), fs = el.querySelectorAll('.f');
       if (!ts.length && !fs.length) return;
       for (const t of ts) t.style.fontSize = '';
@@ -3644,7 +3651,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       const a = att.get(p.n) || 0;
       if (a > 2 && a < p.t) {
         hinted = true;
-        toast('Bir sayfa ' + Math.round(p.t) + ' saniye okununca puan getirir. Bu sayfada ' + Math.floor(a) + ' saniye kaldın.');
+        toast('Bir sayfa ' + PG_SEC + ' saniye okununca puan getirir. Geçtiğin sayfada ' + Math.floor(a) + ' saniye kaldın.');
       }
     }
     function plus(n) {
