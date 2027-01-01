@@ -73,6 +73,9 @@ main:focus,.ry-s:focus{outline:none}
 .sat-a{min-width:0;font:470 17px/1.35 var(--fd);color:var(--ink)}
 /* iki satıra inen başlığın son satırında tek sözcük kalmaz */
 .sat-a,.ic-t,.ic-p>span:first-child,.dr-i[data-id] .dr-tx,.dr-tx b{text-wrap:balance}
+/* satırları okunuşa göre bölünen başlık (app1.js satirla); so yalnız ölçülürken */
+.sd{white-space:pre-line}
+.so{white-space:nowrap!important}
 .sat-b{flex:none;max-width:58%;font:420 15.5px/1.4 var(--fd);color:var(--mut);text-align:right}
 @media (hover:hover){.dg.pri:hover{opacity:.9}.dg:not(.pri):hover,.ib:hover{background:var(--hov)}a.sat:hover .sat-a,button.sat:hover .sat-a,.bag:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
 
@@ -402,6 +405,7 @@ main:focus,.ry-s:focus{outline:none}
 /* çalışma sayfası (sütunları A, B, C…): ızgara ince, harfler ve satır numaraları geride */
 .rdr-flow .tablo.izgara th,.rdr-flow .tablo.izgara td{border:1px solid var(--cizgi);padding-left:.5em;padding-right:.5em}
 .rdr-flow .tablo.genis.izgara th,.rdr-flow .tablo.genis.izgara td{padding-left:.3em;padding-right:.3em}
+@media (max-width:359px){.rdr-flow .tablo.genis.izgara th,.rdr-flow .tablo.genis.izgara td{padding-left:.2em;padding-right:.2em}}
 .rdr-flow .tablo.izgara th,.rdr-flow .tablo.izgara td:first-child{font-weight:420;color:var(--mut);text-align:center;border-color:var(--line)}
 .rdr-flow .tablo.izgara .ort{text-align:center}
 .rdr-flow .tablo tr.acik td{font-style:italic;color:var(--mut);border-bottom:0;padding-top:.35em;white-space:normal}
@@ -1909,6 +1913,126 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
   })();
   /* Listelerdeki başlıklar da kitaptaki gibi bölünür: "kâr payı mı", "31 Mart", "25.200 lira" ayrılmaz */
   const basYaz = (s) => esc(bagla.hucre(String(s), 18));
+  /* ---------- Başlıkların satırları ----------
+     Birden çok satıra bölünen başlıkta satır sonu okunuşa göre seçilir: "Defterdeki sayı / ne zaman küçülür, / ne zaman büyür?".
+     Satırlar olabildiğince eşit uzunlukta kalır, satır sayısı artmaz; yalnız kitabın ortadaki büyük cümlesi bir satır uzayabilir.
+     Seçilen boşluğun yerine satır sonu (\n) konur (.sd: pre-line). Harf sayısı değişmez: okurun yeri ve kesitleri kaymaz. */
+  const satirla = (() => {
+    const kume = (s) => new Set(s.split(' ')), NB = '\u00a0';
+    /* ardındaki sözcükle okunanlar; önündekiyle okunanlar; sorunun başladığı sözcükler */
+    const ONE = kume('ne bir bu şu o her hangi kaç en iki üç dört beş altı yedi sekiz dokuz on yirmi otuz kırk elli altmış yetmiş seksen doksan yüz bin ilk birinci ikinci üçüncü dördüncü beşinci altıncı yedinci sekizinci dokuzuncu onuncu son aynı başka daha biraz bazı hiçbir birkaç birçok tüm bütün öbür öteki diğer kimin neyin ama çünkü');
+    const GERI = kume('için gibi kadar ile diye göre beri boyunca yerine'), SORU = kume('neden nasıl niye niçin nerede nereye nereden ne hangi kaç kim kime kimin neyin');
+    const ZAMAN = kume('saniye dakika saat gün hafta ay yıl parça bölüm sayfa'), DEGIL = kume('borsa arsa kimse derse kursa insan noksan aksan seksen doksan eksen kapsam erken diken yelken kulüp sahip garip tip grup galip ekip takip rakip mektup tüp küp dip düşünce maden gerek merak tarak');
+    const CIFT = /^(?:büyük defter|çift taraf|taraflı kayı|hesap (?:plan|yap)|gelir tablo|(?:maddi )?duran varl|maddi (?:duran|olma)|özel maliyet|nakit akış|yapay zek)/;
+    /* yan cümlenin bittiği sözcükler: çalınırsa, satsak, satınca, giderken, silip, göstermeden, bakarak, okudukça */
+    const YAN = /(?:[bcçdfgğhklmnprştvyz]s[ae](?:[mnk]|n[ıi]z|l[ae]r)?|.s[ae](?:[mk]|yd[ıi](?:[mnk]|n[ıi]z|l[ae]r)?)|[ıiuü]nc[ae]|ken|[ıiuü]p|m[ae]d[ae]n|[ae]r[ae]k|[dt][ıiuü]kç[ae])$/;
+    const sade = (s) => s.toLocaleLowerCase('tr').replace(/^[^a-zçğıöşüâîû\d]+|[^a-zçğıöşüâîû\d]+$/g, '');
+    const cumleSonu = (a, b) => (/[?!…]["”’)]*$/.test(a) || /[a-zçğıöşüâîû]{3}\.["”’)]*$/i.test(a)) && /^["“‘(]?[A-ZÇĞİÖŞÜ\d]/.test(b);
+    /* Satırın a ile b sözcükleri arasında bitmesinin bedeli; w: a'dan önceki sözcük */
+    const bedel = (w, a, b) => {
+      const x = sade(a.t.split(NB).pop()), y = sade(b.t.split(NB)[0]), dan = /[dt][ae]n$/;
+      if (cumleSonu(a.t, b.t)) return -0.3;
+      /* "güçlü mü, zayıf mı?" bir arada kalabilir; "kaybetti, / alacaklı olarak" ayrılır */
+      if (/[,:;]$/.test(a.t)) return /m[ıiuü],$/.test(a.t) ? -0.04 : !SORU.has(y) && /(?:[dt][ıiuü]|m[ıiuü]ş|yor|[ae]c[ae]k)(?:[mnk]|l[ae]r)?[,;]$/.test(a.t) ? -0.22 : -0.15;
+      if (/^\(/.test(b.t)) return -0.06;
+      let c = a.ic || 0;                                                          /* tırnağın içi */
+      if (ONE.has(x) && !(x === 'daha' && sade(w) === 'bir') || CIFT.test(x + ' ' + y) || /^\(?s\.$/.test(a.t)) c += 0.3;
+      if (/[”"]$/.test(a.t) && /^d[ei]/.test(y)) c += 0.1;                        /* "“Resmi olmaz,” / demişti" */
+      if (/^(?:ne|kaç|hangi)$/.test(sade(w))) c += 0.02;                          /* "ne zaman / büyür" */
+      if (GERI.has(y) || (y === 'karşı' || y === 'rağmen') && /[ae]$/.test(x) || (y === 'önce' || y === 'sonra') && (ZAMAN.has(x) || dan.test(x))) c += 0.3;
+      else if ((x === 'önce' || x === 'sonra') && dan.test(sade(w)) || YAN.test(x) && !DEGIL.has(x)) c -= 0.13;
+      if (/^(?:et(?:me|ti|mi|se)|ed[ei])/.test(y)) c += 0.15;                     /* "merak / etmek" */
+      if (x === 'neden' || x === 'nasıl' || x === 'niye') c += 0.04;
+      if (x === 've' || x === 'veya') c += 0.08;
+      if (/k[iü]$/.test(x) && x !== 'belki' && x !== 'sanki') c += 0.12;          /* "bugünkü / maddeyi" */
+      if (y === 've' || y === 'veya' || SORU.has(y)) return c - 0.05;
+      if (ONE.has(y)) return c - 0.02;
+      if (/[ıiuü]n$/.test(x) && /[ıiuü](?:n(?:[ae]|[dt][ae]n?|[ıiuü]|l[ae]))?$/.test(y)) c += 0.08;   /* "paranın / gününe" */
+      else if (y.length > 3 && /[ıiuü]$/.test(y)) c += 0.03;                      /* "hesap / planı" */
+      return c;
+    };
+    /* u: yan yana duran parçalar ({ t: yazı, l, r: yeri }), k satıra bölünür; [bedel, satır sonu olan parçalar] */
+    const bol = (u, en, k) => {
+      const N = u.length, T = (u[N - 1].r - u[0].l) / k, K = [];
+      let D = [0];
+      for (let s = 1; s <= k; s++) {
+        const E = []; K[s] = [];
+        for (let j = s; j <= N - k + s; j++) for (let i = s - 1; i < j; i++) {
+          const g = u[j - 1].r - u[i].l;
+          if (D[i] == null || (g > en && j - i > 1)) continue;
+          const c = D[i] + ((g - T) / en) ** 2 + (j < N ? bedel(j > 1 ? u[j - 2].t : '', u[j - 1], u[j]) : i < N - 1 ? 0 : g < en * 0.22 ? 0.05 : 0.03);
+          if (E[j] == null || c < E[j]) { E[j] = c; K[s][j] = i; }
+        }
+        D = E;
+      }
+      if (D[N] == null) return null;
+      const son = [];
+      for (let s = k, j = N; s > 1; s--) son.push(u[(j = K[s][j]) - 1]);
+      return [D[N], son];
+    };
+    const yazilar = (h) => { const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), l = []; for (let n = w.nextNode(); n; n = w.nextNode()) if (!n.parentElement.closest('.ac-n,.gz')) l.push(n); return l; };
+    const ilk = new WeakMap(), g = document.createRange();
+    const yer = (x) => { g.setStart(...x.a); g.setEnd(...x.z); const r = g.getBoundingClientRect(); x.l = r.left; x.r = r.right; return x; };
+    /* Önce hepsi yazılır, sonra hepsi ölçülür: uzun listede de sayfa yalnız birkaç kez dizilir */
+    return (hs) => {
+      const l = [];
+      for (const h of hs) if (h.classList.contains('sk')) { h.classList.remove('sk'); h.style.fontSize = ''; }
+      for (const h of hs) if (h.classList.contains('sd')) {
+        h.classList.remove('sd');
+        for (const n of yazilar(h)) if (n.data.includes('\n')) { const o = ilk.get(n); n.data = o && o[1] === n.data ? o[0] : n.data.replace(/\n/g, ' '); }
+      }
+      for (const h of hs) {
+        if (!h.clientWidth || h.querySelector('br')) continue;
+        g.selectNodeContents(h);
+        const r = Array.from(g.getClientRects()).filter((x) => x.width > 1);
+        if (!r.some((x) => Math.abs(x.top + x.bottom - r[0].top - r[0].bottom) > r[0].height)) continue;
+        const c = getComputedStyle(h);
+        l.push({ h, en: h.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) - 0.5, f: parseFloat(c.fontSize), kat: 1 });
+      }
+      for (const { h } of l) { h.classList.add('so'); for (const n of yazilar(h)) if (/[\n\t]/.test(n.data)) n.data = n.data.replace(/[\n\t]/g, ' '); }
+      for (const x of l) {
+        const u = []; let p = null;
+        for (const n of yazilar(x.h)) for (let i = 0; i < n.data.length; i++) {
+          if (n.data[i] === ' ') { if (p) { p.son = [n, i]; p = null; } continue; }
+          if (!p) u.push(p = { a: [n, i], t: '', nb: [] });
+          if (n.data[i] === NB) p.nb.push([n, i, p.t.length]);
+          p.t += n.data[i]; p.z = [n, i + 1];
+        }
+        /* satıra tek başına sığmayan bağlı sözcükler ayrılır */
+        x.u = [];
+        for (const e of u) {
+          yer(e);
+          if (e.r - e.l <= x.en || !e.nb.length) { x.u.push(e); continue; }
+          let a = e.a, t = 0;
+          for (const [n, i, o] of e.nb) { x.u.push(yer({ a, z: [n, i], t: e.t.slice(t, o), son: [n, i] })); a = [n, i + 1]; t = o + 1; }
+          x.u.push(yer({ a, z: e.z, t: e.t.slice(t), son: e.son }));
+        }
+        /* en uzun sözcük satıra sığmıyorsa başlığın yazısı sığacağı kadar küçülür (dar telefonda en iri yazı) */
+        const uz = Math.max(...x.u.map((e) => e.r - e.l));
+        if (uz > x.en) { x.kat = x.en / uz; for (const e of x.u) { e.l *= x.kat; e.r *= x.kat; } }
+        /* tırnak içindeki söz bölünmemeye çalışılır; kısaysa hiç bölünmez */
+        for (let i = 0, a = -1, b = 0; i < x.u.length; i++) {
+          const t = x.u[i].t;
+          if (a < 0 && t.includes('“')) { a = i; b = 0; }
+          if (a < 0) continue;
+          b += t.length + 1;
+          if (t.includes('”') || i === x.u.length - 1) { for (let j = a; j < i; j++) x.u[j].ic = b < 22 ? 0.3 : 0.08; a = -1; }
+        }
+      }
+      for (const { h, en, u, f, kat } of l) {
+        h.classList.remove('so');
+        if (kat < 1) { h.classList.add('sk'); h.style.fontSize = (f * kat - 0.05).toFixed(2) + 'px'; }
+        let k = 1, b = 0;
+        for (let j = 1; j < u.length; j++) if (u[j].r - u[b].l > en) { k++; b = j; }
+        if (k < 2 || k > 7) continue;
+        let s = bol(u, en, k);
+        if (k < u.length && h.matches('.doruk p') && u.some((x, i) => i && bedel('', u[i - 1], x) < -0.2)) { const c = bol(u, en, k + 1); if (c && (!s || c[0] + 0.17 < s[0])) s = c; }
+        if (!s) continue;
+        for (const e of s[1]) if (e.son) { const [n, i] = e.son, o = ilk.get(n), t = n.data.includes('\n') && o ? o[0] : n.data; n.data = n.data.slice(0, i) + '\n' + n.data.slice(i + 1); ilk.set(n, [t, n.data]); }
+        h.classList.add('sd');
+      }
+    };
+  })();
   /* Madde tablosunda her hesap kendi satırında, tutarı sağında durur: satır kırılınca tutar yanlış hesaba okunmasın.
      Aradaki "; " görünmez olur ama metinde kalır, harf sırası değişmez */
   function hesaplar(td) {
@@ -3311,6 +3435,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       /* görünmeyen sayfa ölçülemez: açıldığında ölçülür */
       if (!el || (!force && el.dataset.fit === String(fitKey)) || !el.offsetWidth) return;
       el.dataset.fit = String(fitKey);
+      satirla(el.querySelectorAll('h1,h2,h3,h4,.doruk p'));
       const ts = el.querySelectorAll('table'), fs = el.querySelectorAll('.f');
       if (!ts.length && !fs.length) return;
       for (const t of ts) t.style.fontSize = '';
@@ -3772,6 +3897,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
           : bos('Bir cümleyi seçip rengine dokununca burada toplanır. Her kesit, arkadaşına gönderebileceğin bir görsel olur.');
       }
       q('.dr-list').innerHTML = html;
+      satirla(root.querySelectorAll('.dr-i[data-id] .dr-tx,.dr-tx b'));
     }
     function openDrawer() {
       if (!ready) return;
@@ -4865,6 +4991,12 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
     const yk = RankUp.check(500, n);
     if (n && (yk || route !== 'okuyucu')) { store.set(ESKI_KEY, '1'); if (!yk) setTimeout(() => toast(n), 600); }
   }
+  /* Ekranlardaki uzun başlıkların satırları da okuyucudaki gibi bölünür: ekran çizilince, bölüm açılınca, yazı tipi gelince, en değişince */
+  const BASLIK = '.b1,.b2,.ilk-q,.sat-a,.ic-t,.ic-p>span:first-child,#bg-f h1,#bg-f h2,#bg-f h3,#bg-f h4,#bg-f .doruk p';
+  const satirlar = (k) => { if (route && route !== 'okuyucu') satirla((k || view).querySelectorAll(BASLIK)); };
+  new MutationObserver(() => satirlar()).observe(view, { childList: true, subtree: true });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => satirlar());
+  let ekranEn = window.innerWidth;
   /* Rank yolunda ortada duran cevher */
   function ryOrta(s) { const x = s.scrollLeft + s.clientWidth / 2; for (const c of s.children) c.classList.toggle('orta', Math.abs(c.offsetLeft + c.offsetWidth / 2 - x) < c.offsetWidth / 2); }
   const typing = () => { const a = document.activeElement; return !!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') && view.contains(a)); };
@@ -4988,7 +5120,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
     const b = t.closest('[data-act]');
     if (b && A[b.dataset.act]) { if (b.localName === 'a' && !b.dataset.v) return; e.preventDefault(); if (!b.disabled) A[b.dataset.act](b.dataset.v || ''); }
   });
-  document.addEventListener('toggle', (e) => { const d = e.target; if (d instanceof Element && d.matches('.kb-b') && S.sn) { if (d.open) S.sn.ac.add(d.dataset.id); else S.sn.ac.delete(d.dataset.id); } }, true);
+  document.addEventListener('toggle', (e) => { const d = e.target; if (d instanceof Element && d.open) satirlar(d); if (d instanceof Element && d.matches('.kb-b') && S.sn) { if (d.open) S.sn.ac.add(d.dataset.id); else S.sn.ac.delete(d.dataset.id); } }, true);
   document.addEventListener('input', (e) => {
     const t = e.target;
     if (t.id === 'ara') { S.ara = t.value; clearTimeout(araT); araT = setTimeout(araCiz, 90); }
@@ -5012,7 +5144,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') Reader.flush(); else if (route === 'bugun') softRender(); });
   window.addEventListener('pagehide', () => Reader.flush());
   window.addEventListener('hashchange', () => onRoute(false));
-  window.addEventListener('resize', () => { if (route === 'rank') { const s = $('#ry'); S.ryX = null; if (s) render(true); } });
+  window.addEventListener('resize', () => { if (window.innerWidth !== ekranEn) { ekranEn = window.innerWidth; satirlar(); } if (route === 'rank') { const s = $('#ry'); S.ryX = null; if (s) render(true); } });
   /* Hesabı olan okurun bu cihazda kaydı yoksa kaydı hesabından gelene kadar kısa bir süre beklenir; yoksa ilk açılış */
   const basla = () => { ilkBekle = null; if (!route) onRoute(true); };
   if (IN_ART && !okunanlar().length) {
