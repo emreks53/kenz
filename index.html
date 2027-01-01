@@ -427,6 +427,14 @@ main:focus,.ry-s:focus{outline:none}
 .rdr-flow .sekil.ar img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
 /* resmi henüz gelmemiş şekil: yeri bellidir, boş durur */
 .rdr-flow .sekil img:not([src]){background:var(--box2);color:transparent}
+/* Beyaz kâğıda çizilmiş şekil sayfanın zeminine oturur: gündüz beyazı zemine karışır, gece açığı koyuya döner, renkleri aynı kalır */
+.rdr-flow .sekil.kgt,.rdr-fig .fg-kg{isolation:isolate;background:var(--bg)}
+.rdr-flow .kutu .sekil.kgt{background:var(--box)}
+.rdr-flow .kutu.derin .sekil.kgt{background:var(--box2)}
+/* telefonda yazının eninde durur: içindeki küçük yazılar okunaklı kalsın */
+@media (max-width:520px){.rdr-flow .sekil.ar.dar.kgt{width:min(100%,calc((var(--ph) - 2.5em)*var(--ar)))}}
+.kgt img[src],.fg-kg img[src]{mix-blend-mode:multiply}
+.dark .rdr-flow .sekil.kgt img[src],.dark .fg-kg img[src]{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen;opacity:1}
 .rdr-fig .fg-sc img:not([src]){background:transparent;color:transparent}
 
 /* Çizim: telefon eninde çizilmiş şekil (svg), renklerini zeminden alır; yazısı okunur boydadır, büyüt düğmesi yoktur */
@@ -462,12 +470,15 @@ main:focus,.ry-s:focus{outline:none}
 .rdr-fig .fg-sc img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:3px;background:#fff;cursor:zoom-in;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .rdr-fig .fg-cz{box-sizing:border-box;width:min(100%,calc((100dvh - 110px)*var(--ar)),900px);padding:18px 14px;border-radius:3px;background:var(--bg);cursor:zoom-in}
 .rdr-fig .fg-cz .cz{width:100%}
+.rdr-fig .fg-kg{padding:0}
+.rdr-fig .fg-kg img{width:100%;height:auto;max-width:none;max-height:none;cursor:inherit}
 /* büyüyen şekil sığdığı yönde ortalanır, sığmadığı yönde kayar */
 .rdr-fig.zoom .fg-sc{align-items:flex-start;justify-content:flex-start}
-.rdr-fig.zoom .fg-cz,.rdr-fig.zoom .fg-sc img{flex:none;width:var(--fz);max-width:none;max-height:none;margin:auto;cursor:zoom-out}
+.rdr-fig.zoom .fg-cz,.rdr-fig.zoom .fg-sc>img{flex:none;width:var(--fz);max-width:none;max-height:none;margin:auto;cursor:zoom-out}
 .rdr-fig .fg-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px calc(10px + env(safe-area-inset-bottom)) 24px}
 .rdr-fig .fg-b{height:44px;padding:0;border:0;background:none;color:#F7F0E1;font:500 17px/1 var(--fd);cursor:pointer}
 .rdr-fig .fg-x{flex:none;color:#fff}
+.rdr-fig :focus-visible{outline-color:#F7F0E1}
 .dark .rdr-flow .sekil img,.dark .rdr-flow .kapak-s img{opacity:.9}
 .rdr-flow .soru{margin:1.1em 0 .5em}
 .rdr-flow .soru .no{font-weight:600;color:var(--ink)}
@@ -1776,7 +1787,12 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
         img.alt = String(n.getAttribute('alt') || '').slice(0, 600);
         if (im.w && im.h) {
           img.width = im.w; img.height = im.h;
-          if (dst.localName === 'figure' && dst.classList.contains('sekil')) { dst.style.setProperty('--ar', (im.w / im.h).toFixed(4)); dst.classList.add('ar'); }
+          if (dst.localName === 'figure' && dst.classList.contains('sekil')) {
+            dst.style.setProperty('--ar', (im.w / im.h).toFixed(4));
+            dst.classList.add('ar');
+            /* .png beyaz kâğıda çizilmiş şekildir, sayfanın zeminine oturur (head.html, .kgt); .jpg fotoğraftır, olduğu gibi kalır */
+            if (/\.png$/i.test(n.getAttribute('src') || '')) dst.classList.add('kgt');
+          }
         }
         img.decoding = 'async';
         img.draggable = false;
@@ -3619,16 +3635,18 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
     }
     function hideTool() { tool = null; const el = q('#rr-tool'); if (el) el.hidden = true; }
 
-    /* Şekil: dokununca tam ekran açılır; ikinci dokunuş büyütür, kaydırarak gezilir. Çizim (svg) kopyasıyla, zemininin rengiyle açılır */
+    /* Şekil: dokununca tam ekran açılır; ikinci dokunuş büyütür, kaydırarak gezilir. Çizim (svg) kopyasıyla, zemininin rengiyle açılır;
+       kâğıda çizilmiş şekil (.kgt) de sayfadaki gibi zeminin rengindedir */
     function openFig(im) {
       if (!im || !root) return;
       closeFig(); hideTool();
-      const cz = im.localName === 'svg';
+      const cz = im.localName === 'svg', kg = cz ? null : im.closest('.kgt');
       const ov = document.createElement('div');
       ov.className = 'rdr-fig';
       ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Şekil');
-      ov.innerHTML = `<div class="fg-sc">${cz ? '<div class="fg-cz fg-im"></div>' : '<img class="fg-im" alt="" draggable="false">'}</div><div class="fg-bar"><button type="button" class="fg-b" data-r="figzoom" aria-pressed="false">Büyüt</button><button type="button" class="ib fg-x" data-r="figclose" aria-label="Şekli kapat">${ic('close', 24)}</button></div>`;
-      const img = ov.querySelector('.fg-im');
+      ov.innerHTML = `<div class="fg-sc">${cz ? '<div class="fg-cz fg-im"></div>' : kg ? '<div class="fg-cz fg-kg fg-im"><img alt="" draggable="false"></div>' : '<img class="fg-im" alt="" draggable="false">'}</div><div class="fg-bar"><button type="button" class="fg-b" data-r="figzoom" aria-pressed="false">Büyüt</button><button type="button" class="ib fg-x" data-r="figclose" aria-label="Şekli kapat">${ic('close', 24)}</button></div>`;
+      const img = ov.querySelector(kg ? '.fg-im img' : '.fg-im');
+      if (kg) img.parentNode.style.setProperty('--ar', kg.style.getPropertyValue('--ar') || '1');
       if (cz) { img.appendChild(im.cloneNode(true)); img.style.setProperty('--ar', im.style.getPropertyValue('--ar') || '1'); }
       else {
         img.alt = im.alt || '';
@@ -3645,7 +3663,8 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       if (!figEl) return;
       const sc = figEl.querySelector('.fg-sc'), im = sc.querySelector('.fg-im'), r = im.getBoundingClientRect();
       const fx = cx != null && r.width ? clamp((cx - r.left) / r.width, 0, 1) : 0.5, fy = cy != null && r.height ? clamp((cy - r.top) / r.height, 0, 1) : 0.5;
-      const w = Math.round(Math.min(sc.clientWidth * 2.2, im.localName === 'img' ? (im.naturalWidth || 1080) * 1.6 : 1600));
+      const res = im.localName === 'img' ? im : im.querySelector('img');
+      const w = Math.round(Math.min(sc.clientWidth * 2.2, res ? (res.naturalWidth || 1080) * 1.6 : 1600));
       figEl.style.setProperty('--fz', w + 'px');
       figEl.classList.toggle('zoom', on);
       const b = figEl.querySelector('.fg-b'); b.textContent = on ? 'Sığdır' : 'Büyüt'; b.setAttribute('aria-pressed', String(on));
