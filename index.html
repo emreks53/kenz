@@ -377,6 +377,7 @@ main:focus,.ry-s:focus{outline:none}
 .rdr-flow .tablo th,.rdr-flow .tablo td{padding:.45em .4em;border-bottom:1px solid var(--line);vertical-align:top}
 .rdr-flow .tablo th{font-weight:550;color:var(--ink);border-bottom:1.5px solid var(--ink);vertical-align:bottom}
 .rdr-flow .tablo .sag{text-align:right;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums!important}
+.rdr-flow .tablo .par{display:inline-block;width:0}
 .rdr-flow .tablo tr.toplam td{font-weight:550;border-bottom:0;border-top:1.5px solid var(--ink)}
 /* toplam çizgisi: önceki satırın ince çizgisi kalkar, yoksa iki çizgiden o kazanır. Arada kalan toplamın çizgisi daha ince */
 .rdr-flow .tablo tr:has(+ tr.toplam) td{border-bottom:0}
@@ -394,6 +395,13 @@ main:focus,.ry-s:focus{outline:none}
 .rdr-flow .tablo.genis{font-size:min(calc(var(--rz)*.72),calc(var(--cw,400px)/31))}
 .rdr-flow .tablo.genis th,.rdr-flow .tablo.genis td{padding:.45em .28em}
 .rdr-flow .tablo th.sag,.rdr-flow .tablo.genis .sag,.rdr-flow .tablo .sag.yz{white-space:normal}
+/* sağa yaslı sayının hemen sağındaki metin sütunu sayıya yapışmasın */
+.rdr-flow .tablo:not(.izgara) .sag+:not(.sag){padding-left:.9em}
+/* çalışma sayfası (sütunları A, B, C…): ızgara ince, harfler ve satır numaraları geride */
+.rdr-flow .tablo.izgara th,.rdr-flow .tablo.izgara td{border:1px solid var(--cizgi);padding-left:.5em;padding-right:.5em}
+.rdr-flow .tablo.genis.izgara th,.rdr-flow .tablo.genis.izgara td{padding-left:.3em;padding-right:.3em}
+.rdr-flow .tablo.izgara th,.rdr-flow .tablo.izgara td:first-child{font-weight:420;color:var(--mut);text-align:center;border-color:var(--line)}
+.rdr-flow .tablo.izgara .ort{text-align:center}
 .rdr-flow .tablo tr.acik td{font-style:italic;color:var(--mut);border-bottom:0;padding-top:.35em;white-space:normal}
 /* Alınıp kullanılan uzun liste: küçülmez, yana kayar */
 .rdr-flow .liste-k{margin:.9em 0 1.2em}
@@ -1804,6 +1812,8 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
   const bagla = (() => {
     const NB = '\u00a0', EN = 18, HARF = 'A-Za-zÇĞİÖŞÜçğıöşüâîûÂÎÛ', S = '[(]?[−+]?\\d[\\d.,]*%?[)]?';
     const PARA = 'lira|kuruş|TL(?![A-Za-z])|dolar|euro|avro', BIN = '(?:bin|milyon|milyar|trilyon)(?![' + HARF + '])', AY = 'ay(?:da|dan|ı|ın|a|lık|lığı)?(?![' + HARF + '])';
+    const ADET = 'borçlu|alacaklı|taksit|indirim|bisiklet|kask|pompa|paket|koli|kutu|puan|soru|sayfa|satır|madde|adım|basamak|kat|harf|kelime|sözcük|rakam|yaş|öğrenci|çalışan|müşteri|ortak|arkadaş|'
+      + '(?:kilo|santi|mili)?metre|santim|(?:kilo|mili)?gram|kilo|(?:mili)?litre';
     const rx = (r) => new RegExp(r, 'g'), bit = (s) => s.replace(/ /g, NB);
     const islem = (m) => (m.length <= EN ? bit(m) : m.split(/ (?=[=≈<>≤≥] )/).map((y) => (y.length <= EN ? bit(y)
       : y.replace(/^([=≈<>≤≥]) /, '$1' + NB).replace(/ (?=[+−×÷·/] )/g, NB))).join(' '));
@@ -1813,7 +1823,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       [/(^|\s)([=≈]) (?=\S)/g, '$1$2' + NB]
     ], SAYILI = [
       [/(^|[\s(“‘])([Yy]üzde|[Bb]inde|Bölüm|Kısım|Parça|Sayfa|Soru|Şekil|Tablo|Madde|Sınıf|Ders|Ünite|Adım|Örnek|No|[Ss]aat|sayfa|madde) (?=\d)/g, '$1$2' + NB],
-      [rx('([\\d½¼¾]) (?=' + BIN + '|' + PARA + '|gün|hafta|yıl|saat|dakika|saniye|kişi|adet|tane|kez|derece|' + AY + ')'), '$1' + NB],
+      [rx('([\\d½¼¾]) (?=' + BIN + '|' + PARA + '|gün|hafta|yıl|saat|dakika|saniye|kişi|adet|tane|kez|derece|' + ADET + '|' + AY + ')'), '$1' + NB],
       [rx('(^|[^\\d.,/])(\\d{1,2}) (?=(?:Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)(?![' + HARF + ']))'), '$1$2' + NB],
       [/(^|[^\d.,/])([1-9]\d\d) (?=[A-ZÇĞİÖŞÜ][a-zçğıöşü])/g, '$1$2' + NB],
       [rx('(^|[^\\d.,/])(\\d{1,2}\\.) (?=sınıf|bölüm|parça|madde|sayfa|satır|soru|adım|gün|hafta|yıl|yüzyıl|' + AY + ')'), '$1$2' + NB]
@@ -1897,6 +1907,54 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
   /* Toplam satırının üstüne çizgi çekilir (muhasebenin toplam çizgisi). Gelir tablosunda ve bilançoda kalın yazılan ara sonuçlar da toplamdır */
   const TOPLAM = /^(?:Genel |Ara )?[Tt]oplam(?![a-zçğıöşü])/, SONUC = /^(?:.* toplamı|Net satışlar|Brüt satış kârı|Faaliyet kârı|Olağan kâr|Dönem (?:net )?kârı)$/;
   const GUNAY = new RegExp('^(\\d{1,2}) (?=(?:' + AY.join('|') + ')(?![a-zçğıöşü]))');
+  /* Son satırı üstündekilerin toplamı olan tablo da toplam çizgisini alır ("Ödenecek tutar", "Vergiden önceki kâr"). Adında (−) olan satır
+     eksi sayılır; bütün sayı sütunları tutmalı, sonuç en az 100 olmalı: 1 + 2 = 3 gibi rastlantılar toplam sayılmaz */
+  const tutar = (h) => {
+    const t = h ? h.textContent.trim() : '?', m = /^\(?(−?)(\d{1,3}(?:\.\d{3})*|\d+)(,\d+)?\)?(?:\s(?:lira|TL|dakika|saat|saniye|gün|hafta|ay|yıl|puan|adet|soru|sayfa|gram|litre|(?:kilo)?metre|kilo|k[gm]|cm))?$/.exec(t);
+    return !t ? 0 : m ? (m[1] || t[0] === '(' ? -1 : 1) * parseFloat(m[2].replace(/\./g, '') + (m[3] || '').replace(',', '.')) : NaN;
+  };
+  /* Toplanan tutarlar ve parantezle yazılan eksi tutarlar sağa yaslanır; "(3.600)"ün kapanan parantezi dışarı taşar, rakamlar alt alta gelir */
+  const PARANTEZ = /^\((?:\d{1,3}(?:\.\d{3})+|\d{3,})(?:,\d+)?\)$/;
+  function sagaYasla(t, i, n) {
+    for (const r of t.rows) if (r.cells.length === n) {
+      const h = r.cells[i], z = h.lastChild;
+      h.classList.add('sag');
+      if (z && z.nodeType === 3 && PARANTEZ.test(h.textContent.trim()) && /\)\s*$/.test(z.data)) { const y = z.splitText(z.data.lastIndexOf(')')), k = mk('span', 'par'); y.replaceWith(k); k.appendChild(y); }
+    }
+  }
+  function toplamaBak(t) {
+    const R = Array.from(t.tBodies[0] ? t.tBodies[0].rows : []).filter((r) => !r.classList.contains('acik')), son = R.pop(), S = [];
+    if (!son) return;
+    const n = son.cells.length;
+    const sayilar = (kosul) => {
+      for (let i = 1; i < n; i++) {
+        const h = R.concat(son).filter((r) => r.cells.length === n).map((r) => r.cells[i]);
+        if (h.some((x) => kosul.test(x.textContent.trim())) && h.every((x) => !Number.isNaN(tutar(x)))) sagaYasla(t, i, n);
+      }
+    };
+    sayilar(PARANTEZ);
+    if (R.length > 1 && !son.classList.contains('toplam')) {
+      const eksi = R.map((r) => r.cells[0].textContent.includes('(−)'));
+      for (let i = 1; i < n; i++) {
+        const v = tutar(son.cells[i]);
+        if (v) S.push([v, R.map((r, j) => { const x = r.cells.length === n ? tutar(r.cells[i]) : NaN; return eksi[j] ? -Math.abs(x) : x; })]);
+      }
+      if (!S.length || S.some(([v]) => Math.abs(v) < 100)) return;
+      for (let a = 0; a < R.length - 1; a++) if (S.every(([v, u]) => { const w = u.slice(a); return w.filter(Boolean).length > 1 && Math.abs(w.reduce((x, y) => x + y, 0) - v) < .005; })) { son.classList.add('toplam'); break; }
+    }
+    if (son.classList.contains('toplam')) sayilar(/\d/);
+  }
+  /* Sütunları A, B, C… diye giden tablo bir çalışma sayfasıdır: hücreleri ızgarada, harfleri ve satır numaraları geride durur.
+     Excel'deki gibi sayı ve saat sağa, metin sola, hata ortaya yaslanır; kitap bu işareti öğretiyor */
+  const SAYFA = (b) => b.length > 1 && !b[0] && b.slice(1).every((x, i) => x === String.fromCharCode(65 + i));
+  function calismaSayfasi(t) {
+    t.classList.add('izgara');
+    for (const r of t.tBodies[0].rows) for (const h of Array.from(r.cells).slice(1)) {
+      const x = h.textContent.trim();
+      h.classList.toggle('sag', /^(?:−?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?|%\d+(?:,\d+)?|\d{1,2}:\d{2})$/.test(x));
+      h.classList.toggle('ort', /^(?:#.+|…)$/.test(x));
+    }
+  }
   function duzen(kok) {
     bagla(kok);
     const kalin = (h) => { const t = h.textContent.trim(), b = h.querySelector('strong'); return !t || (b && b.textContent.trim() === t); };
@@ -1907,6 +1965,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
         for (const x of h) for (const y of x.textContent.split(/\s+/)) en[x.cellIndex] = Math.max(en[x.cellIndex] || 0, y.length);
         for (const x of h) { const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) if (/\S \S/.test(n.data)) n.data = bagla.hucre(n.data, en[x.cellIndex] + 4); }
       }
+      if (SAYFA(b)) { calismaSayfasi(t); continue; }
       const hs = b.map((ad, i) => (/^(?:Borçlu|Alacaklı)\shesaplar$/.test(ad) ? i : -1)).filter((i) => i >= 0);
       if (hs.length) for (const r of t.tBodies[0].rows) if (r.cells.length === b.length) {
         for (const i of hs) if (r.cells[i].textContent.trim()) hesaplar(r.cells[i]);
@@ -1919,6 +1978,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       const h = Array.from(r.cells), a = h.length > 1 ? h[0].textContent.trim() : '';
       if (TOPLAM.test(a) || (SONUC.test(a) && h.every(kalin))) r.classList.add('toplam');
     }
+    for (const t of kok.querySelectorAll('.tablo')) if (!t.classList.contains('izgara')) toplamaBak(t);
   }
   function indexText(root) {
     const nodes = [], starts = [];
@@ -3208,6 +3268,15 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       sc.min = '1'; sc.max = String(Math.max(1, totalPages()));
       if (SCR[view]) fitPage(SCR[view].el);
     }
+    /* Dört ve daha çok sütunlu tablo küçük yazıyla dizilir. Ekranda yer varsa yazısı öteki tabloların boyuna doğru büyür:
+       sığdığı ve satırları bölünüp uzamadığı en iri boyda kalır */
+    function buyut(t, cw) {
+      const f0 = parseFloat(getComputedStyle(t).fontSize), f1 = RS[PR.s] * .8, oran = (f) => { t.style.fontSize = f + 'px'; return t.offsetWidth > cw + .5 ? 1e9 : t.offsetHeight / f; };
+      if (!t.offsetWidth || !(f1 > f0 + .4)) return;
+      const o0 = oran(f0);
+      for (let f = f1; f > f0 + .4; f -= .5) if (oran(f) < o0 + .7) return;
+      t.style.fontSize = '';
+    }
     /* Sütuna (kutudaysa kutuya) sığmayan tablonun yazısı küçülür, sığmayan işlem satır sonunda bölünür; sayfa ekrandayken ölçülür */
     function fitPage(el, force) {
       /* görünmeyen sayfa ölçülemez: açıldığında ölçülür */
@@ -3219,6 +3288,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       for (const f of fs) f.classList.remove('kir');
       void el.offsetWidth;
       const en = (x) => { const c = getComputedStyle(x); return x.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight); };
+      for (const t of ts) if (t.classList.contains('genis') && !t.closest('.kay')) buyut(t, en(t.parentElement));
       for (const t of ts) { if (t.closest('.kay')) continue; const tw = t.offsetWidth, cw = en(t.parentElement); if (tw && tw > cw + 0.5) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * (cw - 2) / tw).toFixed(2) + 'px'; }
       for (const f of fs) { const fw = f.getBoundingClientRect().width; let b = f.parentElement; while (b !== el && getComputedStyle(b).display.startsWith('inline')) b = b.parentElement; if (fw && fw > en(b) + 0.5) f.classList.add('kir'); }
     }
