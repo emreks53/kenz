@@ -1853,7 +1853,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       if (u !== t && u.length === t.length) for (const [n, s] of d) { const v = u.slice(a, a += s.length); if (n && v !== s && s.trim()) n.data = v; }
       for (const [n] of d) if (n) { if (/[-–]/.test(n.data)) sar(n, TIRE); if (/\u00a0[+−×÷·/] /.test(n.data)) sar(n, YAN); }
     };
-    return (kok) => {
+    const metin = (kok) => {
       const w = document.createTreeWalker(kok, NodeFilter.SHOW_TEXT);
       let b = null, d = [];
       for (let n = w.nextNode(); n; n = w.nextNode()) {
@@ -1863,6 +1863,14 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       }
       bitir(b, d);
     };
+    /* tablo hücresinde bağlanan parça sütunun en uzun sözcüğünü (en) geçmez: sütun genişlemez */
+    metin.hucre = (s, en) => {
+      let u = s;
+      if (/\d/.test(s)) for (const [r, y] of SAYILI) u = u.replace(r, y);
+      for (const [r, y] of HEP) u = u.replace(r, y);
+      return u.length !== s.length ? s : u.replace(/[^ ]*\u00a0[^ ]*/g, (m, i) => (m.length > en ? s.slice(i, i + m.length) : m));
+    };
+    return metin;
   })();
   /* Madde tablosunda her hesap kendi satırında, tutarı sağında durur: satır kırılınca tutar yanlış hesaba okunmasın.
      Aradaki "; " görünmez olur ama metinde kalır, harf sırası değişmez */
@@ -1877,12 +1885,13 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       s.appendChild(n);
     }
     for (const h of td.children) {
-      /* tutar sağa yaslanır; numara, adın ilk sözcüğünden ayrılmaz */
+      /* tutar sağa yaslanır; "760 ya da 770", "320, 303": sondaki sayı tutar değil, hesaptır */
       const g = h.lastChild && h.lastChild.className === 'gz' ? h.lastChild : null, z = g ? g.previousSibling : h.lastChild;
-      const m = z && z.nodeType === 3 && !/ ya da [\d.]+\s*$/.test(z.data) && /\s(−?\d{1,3}(?:\.\d{3})*(?:,\d+)?)\s*$/.exec(z.data);   // "760 ya da 770": sondaki sayı tutar değil, hesap
+      const m = z && z.nodeType === 3 && !/(?:,|\s(?:ya\sda|veya|ve|ile))\s\d{3}(?:\.\d\d)?\s*$/.test(z.data) && /\s(−?\d{1,3}(?:\.\d{3})*(?:,\d+)?)\s*$/.exec(z.data);
       if (m) { const y = z.splitText(m.index + 1), k = mk('span', 'hst'); y.replaceWith(k); k.appendChild(y); }
-      const n = h.firstChild;
-      if (n && n.nodeType === 3) n.data = n.data.replace(/^(\d{2,3}(?:\.\d\d)?) (?=\S{1,9}(?:\s|$))/, '$1\u00a0').replace(/ (?=\(−\)(?:\s|$))/, '\u00a0');
+      /* numara adın ilk sözcüğünden, "(−)" işareti adından ayrılmaz */
+      for (const n of h.childNodes) if (n.nodeType === 3) n.data = n.data.replace(/ya da(?= )/g, 'ya\u00a0da').replace(/^(\d{2,3}(?:\.\d\d)?) (?=(?!ya\u00a0da)\S{1,10}[:,]?(?:\s|$))/, '$1\u00a0')
+        .replace(/([\s(]\d{3}(?:\.\d\d)?) (?=[A-ZÇĞİÖŞÜ]\S{0,9}[:,]?(?:\s|$))/g, '$1\u00a0').replace(/ (?=\(−\)(?:[\s:;,.]|$))/g, '\u00a0');
     }
   }
   /* Toplam satırının üstüne çizgi çekilir (muhasebenin toplam çizgisi). Gelir tablosunda ve bilançoda kalın yazılan ara sonuçlar da toplamdır */
@@ -1893,6 +1902,11 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
     const kalin = (h) => { const t = h.textContent.trim(), b = h.querySelector('strong'); return !t || (b && b.textContent.trim() === t); };
     for (const t of kok.querySelectorAll('.tablo')) {
       const b = t.tHead && t.tHead.rows[0] ? Array.from(t.tHead.rows[0].cells, (h) => h.textContent.trim()) : [];
+      if (!t.classList.contains('veri')) {
+        const h = Array.from(t.rows, (r) => Array.from(r.cells)).flat().filter((x) => x.colSpan < 2), en = [];
+        for (const x of h) for (const y of x.textContent.split(/\s+/)) en[x.cellIndex] = Math.max(en[x.cellIndex] || 0, y.length);
+        for (const x of h) { const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) if (/\S \S/.test(n.data)) n.data = bagla.hucre(n.data, en[x.cellIndex] + 4); }
+      }
       const hs = b.map((ad, i) => (/^(?:Borçlu|Alacaklı)\shesaplar$/.test(ad) ? i : -1)).filter((i) => i >= 0);
       if (hs.length) for (const r of t.tBodies[0].rows) if (r.cells.length === b.length) {
         for (const i of hs) if (r.cells[i].textContent.trim()) hesaplar(r.cells[i]);
