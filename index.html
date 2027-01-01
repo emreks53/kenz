@@ -71,6 +71,8 @@ main:focus,.ry-s:focus{outline:none}
 /* Satır: solda ad, sağda durum; aralarında ince çizgi */
 .sat{display:flex;align-items:baseline;justify-content:space-between;gap:18px;width:100%;padding:15px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left}
 .sat-a{min-width:0;font:470 17px/1.35 var(--fd);color:var(--ink)}
+/* iki satıra inen başlığın son satırında tek sözcük kalmaz */
+.sat-a,.ic-t,.ic-p>span:first-child,.dr-i[data-id] .dr-tx,.dr-tx b{text-wrap:balance}
 .sat-b{flex:none;max-width:58%;font:420 15.5px/1.4 var(--fd);color:var(--mut);text-align:right}
 @media (hover:hover){.dg.pri:hover{opacity:.9}.dg:not(.pri):hover,.ib:hover{background:var(--hov)}a.sat:hover .sat-a,button.sat:hover .sat-a,.bag:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
 
@@ -707,6 +709,9 @@ main:focus,.ry-s:focus{outline:none}
 .rdr-meta{display:flex;justify-content:space-between;gap:14px;margin-top:2px;font:430 14.5px/1.4 var(--fd);color:var(--mut);font-variant-numeric:lining-nums tabular-nums!important}
 .rdr-meta #rr-pts{color:var(--gl)}
 .rdr-meta #rr-pts:empty{display:none}
+/* telefonda ilk satırda sayfa ile kazanılan puan, altında kalan süre durur; hiçbiri ikiye bölünmez */
+.rdr-meta span{white-space:nowrap}
+@media (max-width:520px){.rdr-meta{flex-wrap:wrap;gap:0 14px}.rdr-meta #rr-left2{order:1;flex:0 0 100%}}
 .rdr-tool{position:absolute;z-index:13;display:flex;align-items:center;gap:0;padding:4px 6px;border-radius:3px;background:#14134A;color:#FEFAF2;box-shadow:0 12px 30px -8px rgba(4,4,40,.6);-webkit-user-select:none;user-select:none}
 .rdr-tool .sw{display:flex;align-items:center;justify-content:center;width:42px;height:44px;padding:0;border:0;background:none}
 .rdr-tool .sw i{display:block;width:24px;height:24px;border-radius:50%}
@@ -1884,6 +1889,8 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
     };
     return metin;
   })();
+  /* Listelerdeki başlıklar da kitaptaki gibi bölünür: "kâr payı mı", "31 Mart", "25.200 lira" ayrılmaz */
+  const basYaz = (s) => esc(bagla.hucre(String(s), 18));
   /* Madde tablosunda her hesap kendi satırında, tutarı sağında durur: satır kırılınca tutar yanlış hesaba okunmasın.
      Aradaki "; " görünmez olur ama metinde kalır, harf sırası değişmez */
   function hesaplar(td) {
@@ -3732,9 +3739,9 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
         /* basılı kitabın içindekileri gibi: başlık solda, sayfa numarası sağda */
         const no = (id) => { const o = yer.get(id), p = o == null ? null : pageAt(o); return p ? p.no : ''; };
         const kh = (t) => { if (BOOK.kisims.length < 2 || t.lvl !== 1) return ''; const n = +((t.title.match(/^Bölüm (\d+)/) || [])[1] || 0), k = kisimOf(n); return k && k.a === n ? `<div class="dr-k">Kısım ${k.n}: ${esc(k.name)}</div>` : ''; };
-        html = Book.toc.map((t) => kh(t) + `<button type="button" class="dr-i lv${Math.min(3, t.lvl)}" data-r="jump" data-id="${esc(t.id)}"${cur && cur.id === t.id ? ' aria-current="true"' : ''}><span class="dr-tx">${esc(t.title)}</span><span class="dr-no">${no(t.id)}</span></button>`).join('');
+        html = Book.toc.map((t) => kh(t) + `<button type="button" class="dr-i lv${Math.min(3, t.lvl)}" data-r="jump" data-id="${esc(t.id)}"${cur && cur.id === t.id ? ' aria-current="true"' : ''}><span class="dr-tx">${basYaz(t.title)}</span><span class="dr-no">${no(t.id)}</span></button>`).join('');
       } else if (tab === 'bm') {
-        html = P.bm.length ? P.bm.map((b) => `<div class="dr-row"><button type="button" class="dr-i" data-r="jump" data-o="${b.o}"><span class="dr-tx"><b>${esc(b.s || partLabel(partAt(b.o)))}</b><small>${esc(b.t)}</small></span><span class="dr-no">${(pageAt(b.o) || { no: '' }).no}</span></button><button type="button" class="ib" data-r="delbm" data-id="${b.id}" aria-label="İşareti sil">${ic('close', 18)}</button></div>`).join('')
+        html = P.bm.length ? P.bm.map((b) => `<div class="dr-row"><button type="button" class="dr-i" data-r="jump" data-o="${b.o}"><span class="dr-tx"><b>${basYaz(b.s || partLabel(partAt(b.o)))}</b><small>${esc(b.t)}</small></span><span class="dr-no">${(pageAt(b.o) || { no: '' }).no}</span></button><button type="button" class="ib" data-r="delbm" data-id="${b.id}" aria-label="İşareti sil">${ic('close', 18)}</button></div>`).join('')
           : bos('Üstteki kurdeleye dokununca sayfa işaretlenir, burada durur.');
       } else {
         html = P.hl.length ? P.hl.map((h) => `<div class="dr-row"><button type="button" class="dr-i" data-r="jump" data-o="${h.s}" data-hl="${h.id}"><span class="dr-tx"><span class="dr-q"><mark class="hl-${h.c}">${esc(h.t)}</mark></span></span><span class="dr-no">${(pageAt(h.s) || { no: '' }).no}</span></button><button type="button" class="ib" data-r="cardhl" data-id="${h.id}" aria-label="Kesiti paylaş">${ic('share', 19)}</button><button type="button" class="ib" data-r="delhl" data-id="${h.id}" aria-label="Kesiti sil">${ic('close', 18)}</button></div>`).join('')
@@ -4621,7 +4628,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
     if (s.length < 2) { k.textContent = ''; return; }
     const kt = Ara.kitap(s).slice(0, 6), l = Ara.bul(s);
     k.innerHTML = (kt.length ? `<div class="kpl ara-k">${kt.map((b) => rafKapak(b, true)).join('')}</div>` : '')
-      + (l.length ? `<div class="ara-l">${l.map((e, i) => `<button type="button" class="sat ara-e" data-act="araGit" data-v="${i}"><span class="sat-a">${esc(e.ad)}</span><span class="sat-b">${esc(e.B.title)}, ${e.no}</span></button>`).join('')}</div>` : '')
+      + (l.length ? `<div class="ara-l">${l.map((e, i) => `<button type="button" class="sat ara-e" data-act="araGit" data-v="${i}"><span class="sat-a">${basYaz(e.ad)}</span><span class="sat-b">${esc(e.B.title)},&nbsp;${e.no}</span></button>`).join('')}</div>` : '')
       + (!kt.length && !l.length ? `<p class="met ara-y">${Ara.l ? '“' + esc(s) + '” kitaplarda geçmiyor.' : 'Kitaplara bakılıyor…'}</p>` : '');
     S.araL = l;
   }
@@ -4634,12 +4641,12 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
     return B.chaps.map((c) => {
       const l = ps.filter((p) => p.c === c.n), tp = l.reduce((a, p) => a + p.g, 0), ok = l.reduce((a, p) => a + p.oku, 0), buB = bu && bu.c === c.n;
       const k = ks.get(c.n), kh = k ? `<h3 class="ic-k">Kısım ${k.n}: ${esc(k.name)}</h3>` : '';
-      const pl = l.map((p) => `<li><button type="button" class="ic-p${p.oku >= p.g ? ' ok' : ''}${p === bu ? ' bu' : ''}" data-act="parca" data-v="${p.c}.${p.n}"><span>${esc(p.name)}</span><span class="ic-no">${p.no}${p.oku >= p.g ? '<span class="sr">, okundu</span>' : ''}</span></button></li>`).join('');
-      const bas = `<span class="ic-n">${c.n || ''}</span><span class="ic-t">${esc(c.n ? c.name : 'Hazırlık: ' + c.name)}</span>`;
+      const pl = l.map((p) => `<li><button type="button" class="ic-p${p.oku >= p.g ? ' ok' : ''}${p === bu ? ' bu' : ''}" data-act="parca" data-v="${p.c}.${p.n}"><span>${basYaz(p.name)}</span><span class="ic-no">${p.no}${p.oku >= p.g ? '<span class="sr">, okundu</span>' : ''}</span></button></li>`).join('');
+      const bas = `<span class="ic-n">${c.n || ''}</span><span class="ic-t">${basYaz(c.n ? c.name : 'Hazırlık: ' + c.name)}</span>`;
       return kh + (uzun ? `<details class="ic-b${ok >= tp ? ' ok' : ''}"${buB || (!bu && c === B.chaps[0]) ? ' open' : ''}><summary>${bas}<span class="ic-no">${l[0] ? l[0].no : ''}</span></summary><ol>${pl}</ol></details>` : `<section class="ic-b"><h3 class="ic-h">${bas}</h3><ol>${pl}</ol></section>`);
     }).join('');
   }
-  const kitapYer = (B) => { const x = stateOf(B), no = x.started && !x.done ? kalinan(B) : 0; return no ? 'Sayfa ' + no + ' / ' + fmtN(x.tp) : fmtN(x.tp) + ' sayfa, yaklaşık ' + sureYaz(x.tp); };
+  const kitapYer = (B) => { const x = stateOf(B), no = x.started && !x.done ? kalinan(B) : 0; return no ? 'Sayfa ' + no + ' / ' + x.tp : fmtN(x.tp) + ' sayfa, yaklaşık ' + sureYaz(x.tp); };
   function kitapTazele() { const e = $('.kt-o'), y = kitapYer(BOOK); if (e && e.textContent !== y) render(true); }
   R.kitap = () => {
     const B = BOOK, x = stateOf(B), [soru, yazi] = tanit(B), yazilan = B.chaps.filter((c) => c.n), yarim = yazilan.find((c) => B.parts.filter((p) => p.c === c.n && p.n !== SON_N).length < c.m), hazir = yazilan.length - (yarim ? 1 : 0);
@@ -4654,7 +4661,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
         <p class="kucuk kt-o">${kitapYer(B)}</p>
       </div>
       <section class="ic" aria-label="İçindekiler">${icindekiler(B)}
-        ${B.plan && hazir < B.plan ? `<p class="kucuk ic-son">Kitap yazılıyor: ${B.plan} bölümün ${iyelik(hazir)} hazır${yarim ? ', ' + yarim.n + '. bölüm sürüyor' : ''}.</p>` : ''}</section>
+        ${B.plan && hazir < B.plan ? `<p class="kucuk ic-son">Kitap yazılıyor: ${B.plan} bölümün ${iyelik(hazir)} hazır${yarim ? ', ' + yarim.n + '.\u00a0bölüm sürüyor' : ''}.</p>` : ''}</section>
     </div>`;
   };
 
@@ -4765,7 +4772,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       <section class="hz-b"><h2 class="b3">Kesitler</h2>
         ${kes.length ? kes.slice(0, S.kesit).map((h) => `<article class="ks"><button type="button" class="ks-t" data-act="kesit" data-v="${h.B.id} ${h.id}" style="--kc:${HLC[h.c]}">${esc(h.t)}</button><div class="ks-a"><span class="kucuk">${esc(h.B.title)}${h.sec ? ' · ' + esc(h.sec) : ''}</span><button type="button" class="ib" data-act="ksPay" data-v="${h.B.id} ${h.id}" aria-label="Kesiti paylaş">${ic('share', 21)}</button></div></article>`).join('') + (kes.length > S.kesit ? `<button type="button" class="dg" data-act="ksDaha">Hepsini göster (${kes.length})</button>` : '')
       : '<p class="met">Okurken bir cümleyi seç, rengine dokun. Burada toplanır; her biri arkadaşına gönderebileceğin bir görsel olur.</p>'}</section>
-      ${isr.length ? `<section class="hz-b"><h2 class="b3">İşaretler</h2>${isr.slice(0, 40).map((m) => `<button type="button" class="sat" data-act="isaret" data-v="${m.B.id} ${m.id}"><span class="sat-a">${esc(m.s || m.t)}</span><span class="sat-b">${esc(m.B.kisa || m.B.title)}</span></button>`).join('')}</section>` : ''}
+      ${isr.length ? `<section class="hz-b"><h2 class="b3">İşaretler</h2>${isr.slice(0, 40).map((m) => `<button type="button" class="sat" data-act="isaret" data-v="${m.B.id} ${m.id}"><span class="sat-a">${basYaz(m.s || m.t)}</span><span class="sat-b">${esc(m.B.kisa || m.B.title)}</span></button>`).join('')}</section>` : ''}
     </div>`;
   };
 
