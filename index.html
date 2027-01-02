@@ -332,15 +332,15 @@ main:focus,.ry-s:focus{outline:none}
 .rdr-flow .kapak-s,.rdr-flow .son{min-height:var(--ph);-webkit-user-select:none;user-select:none}
 .rdr-flow .kapak-s{display:flex;align-items:center;justify-content:center;padding:28px 0 12px}
 .rdr-flow .kapak-s img{max-width:100%;max-height:calc(var(--ph) - 40px);width:auto;height:auto;border-radius:2px;box-shadow:0 1px 3px rgba(8,8,40,.3),0 24px 40px -18px rgba(8,8,40,.55)}
-/* Her ekranda bir kitap sayfası; uzun sayfa aşağı kayar, sonunda sonraki sayfaya geçilir */
+/* Her ekranda bir kitap sayfası; uzun sayfa aşağı kayar. Sonundaki düğme sağ yandadır: ortadaki yarı paneli açar */
 .rdr-flow>.bp{display:none;padding:calc(30px + var(--us)) 0 0}
 .rdr-flow>.bp.on{display:block;animation:bpin .24s cubic-bezier(.2,.7,.2,1)}
 .rdr-flow>.bp.on.still{animation:none}
 .rdr-flow>.bp.fx{padding:0}
 .pin .rdr-flow>.bp{padding-top:14px}
 @keyframes bpin{from{opacity:.15;transform:translateX(var(--bpdx,0))}to{opacity:1;transform:none}}
-.rdr-flow .bp-f{margin:1.6em 0 0;padding:0 0 30px;-webkit-user-select:none;user-select:none}
-.rdr-flow .bp-next{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:54px;padding:0;border:0;background:none;color:var(--ink);font:480 16.5px/1 var(--fd)}
+.rdr-flow .bp-f{display:flex;justify-content:flex-end;margin:1.6em 0 0;padding:0 0 30px;-webkit-user-select:none;user-select:none}
+.rdr-flow .bp-next{display:flex;align-items:center;gap:7px;min-height:54px;padding:0 0 0 24px;border:0;background:none;color:var(--ink);font:480 16.5px/1 var(--fd)}
 .rdr-flow{width:var(--sw);margin:0 auto;font-family:var(--rf);font-size:var(--rs);line-height:var(--rl);text-align:var(--ra);-webkit-hyphens:var(--rh);hyphens:var(--rh);overflow-wrap:break-word;orphans:2;widows:2;-webkit-user-select:text;user-select:text}
 .rdr-flow ::selection{background:var(--sel)}
 .rdr-flow p{margin:0 0 .8em}
@@ -464,10 +464,11 @@ main:focus,.ry-s:focus{outline:none}
 .rdr-flow figcaption{margin:.7em auto 0;max-width:34em;font:400 calc(var(--rz)*.78)/1.45 var(--fd);color:var(--mut);text-align:center;text-wrap:balance}
 
 /* Şekil: dokununca tam ekran açılır; altında küçük bir büyüteç durur */
-.rdr-flow .sekil{position:relative;cursor:zoom-in}
-.rdr-flow .sekil::after{content:"";position:absolute;right:0;top:calc(100% + 7px);width:17px;height:17px;background:var(--mut);opacity:.8;-webkit-mask:var(--buyut) center/contain no-repeat;mask:var(--buyut) center/contain no-repeat;pointer-events:none}
+.rdr-flow .sekil{position:relative}
+.rdr-vp .sekil{cursor:zoom-in}
+.rdr-flow .sekil-ac{position:absolute;right:-8px;top:calc(100% - 6px);width:48px;height:44px;padding:0;border:0;background:none}
+.rdr-flow .sekil-ac::after{content:"";position:absolute;right:8px;top:13px;width:17px;height:17px;background:var(--ink);-webkit-mask:var(--buyut) center/contain no-repeat;mask:var(--buyut) center/contain no-repeat}
 .rdr-flow .sekil.cizim{margin:1.3em 0 1.4em}
-.rdr-flow .sekil.cizim::after{content:none}
 .rdr-flow .cevap .sekil,.rdr-flow .kutu .sekil{margin-top:.6em}
 .rdr-fig{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;background:#05052F}
 .rdr-fig .fg-sc{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:14px;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
@@ -1804,6 +1805,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
         img.draggable = false;
         if (im.yol) img.dataset.yol = im.yol; else img.dataset.src = im.url;
         dst.appendChild(img);
+        if (dst.localName === 'figure' && dst.classList.contains('sekil')) { const b = mk('button', 'sekil-ac'); b.type = 'button'; b.dataset.ui = ''; b.dataset.r = 'sekil'; b.setAttribute('aria-label', 'Şekli büyüt'); dst.appendChild(b); }
         continue;
       }
       const el = document.createElement(tag);
@@ -3212,11 +3214,13 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
   /* ---------- Okuyucu ---------- */
   const Reader = (() => {
     let root = null, flow = null, vp = null, active = false, ready = false;
-    let L = null, view = 0, idx = null, sessionStart = 0, ro = null, boy = null, rzTimer = 0, posTimer = 0, plusTimer = 0;
+    let L = null, view = 0, idx = null, sessionStart = 0, ro = null, rzTimer = 0, posTimer = 0, plusTimer = 0;
     let tool = null, tab = 'toc', ptr = 'mouse', swiped = 0, closedAt = 0, lastWheel = 0, tx = 0, ty = 0, tt = 0, turned = false;
     let tk = 0, lastTk = 0, here = null, hinted = false, kalan = 0, stick = null, figEl = null, WIN = null;
     /* SCR: bu penceredeki ekranlar (kapak, kitap sayfaları, kitabın son sayfası) */
-    let SCR = [], fitKey = 0, turnDir = 0, botAt = 0, topAt = 0, pullB = false, pullT = false, scT = 0, wheelAt = 0;
+    let SCR = [], fitKey = 0, turnDir = 0, scT = 0;
+    /* dokununca sayfa çeviren yan şeritlerin eni (ekranın payı); aradaki yarı paneli açar */
+    const KENAR = 0.25;
     /* kopya: ekranda henüz kitabın kendisi değil, son sayfanın kopyası var; bekle: o sırada istenen sayfa çevirme */
     let kopya = null, bekle = 0;
     const openAns = new Set();
@@ -3292,12 +3296,12 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       }
       return frag;
     }
-    /* Sayfanın sonu: sıradaki sayfa. Yeni bir parça ya da bölüm başlıyorsa onun adı */
+    /* Sayfanın sonu: sıradaki sayfa, sağ yanda. Yeni bir parça ya da bölüm başlıyorsa onun adı */
     function pageFoot(p) {
       const f = mk('div', 'bp-f'); f.dataset.ui = '';
       const c = p && Book.chaps.find((x) => x.pa === p.n + 1), k = p && Book.parts.find((x) => x.pa === p.n + 1);
       const b = mk('button', 'bp-next'); b.type = 'button'; b.dataset.r = 'next'; b.setAttribute('aria-label', 'Sonraki sayfa');
-      b.innerHTML = '<span>' + (c ? bolumAd(c.n) : k && k.n !== SON_N ? 'Parça ' + k.n : p && p.no < totalPages() ? 'Sayfa ' + (p.no + 1) : 'Devam') + '</span>' + ic('fwd', 17);
+      b.innerHTML = '<span>' + (c ? bolumAd(c.n) : k && k.n !== SON_N ? 'Parça ' + k.n : p && p.no < totalPages() ? 'Sayfa ' + (p.no + 1) : 'Devam') + '</span>' + ic('fwd', 17).replace('width="17"', 'width="12"').replace('0 0 24 24', '0 0 17 24');   /* okun ucu yazının sağ kenarıyla hizalı */
       f.appendChild(b);
       return f;
     }
@@ -3482,7 +3486,6 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       const el = SCR[view].el;
       if (!el.classList.contains('on')) {
         Ses.sus();
-        if (boy) { boy.disconnect(); boy.observe(el); }
         for (const x of SCR) if (x.el !== el) x.el.classList.remove('on');
         el.classList.toggle('still', !anim || reduce || !turnDir);
         el.style.setProperty('--bpdx', (turnDir * 18) + 'px');
@@ -3493,8 +3496,6 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       vp.scrollTop = 0;
       if (at === 'end') vp.scrollTop = vp.scrollHeight;
       else if (typeof at === 'number' && at >= 0) { scrollToOffset(at, dy); P.pos = Math.min(at, idx.total); }
-      const now = Date.now();
-      botAt = atBottom() ? now : 0; topAt = atTop() ? now : 0;
       hideTool();
       update();
     }
@@ -3772,7 +3773,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
     }
     function hideTool() { tool = null; const el = q('#rr-tool'); if (el) el.hidden = true; }
 
-    /* Şekil: dokununca tam ekran açılır; ikinci dokunuş büyütür, kaydırarak gezilir. Çizim (svg) kopyasıyla, zemininin rengiyle açılır;
+    /* Şekil tam ekran açılır; orada bir dokunuş büyütür, kaydırarak gezilir. Çizim (svg) kopyasıyla, zemininin rengiyle açılır;
        kâğıda çizilmiş şekil (.kgt) de sayfadaki gibi zeminin rengindedir */
     function openFig(im) {
       if (!im || !root) return;
@@ -3948,7 +3949,6 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       if (ac) openAns.add(k); else openAns.delete(k);
       for (const x of $$('.cevap[data-k="' + k + '"]', flow)) { x.classList.toggle('kapali', !ac); cevapDugme(x); }
       if (SCR[view]) fitPage(SCR[view].el, true);
-      botAt = atBottom() ? Date.now() : 0;
     }
     /* Deneme kutusu ("Sen dene"; kitap ona kendi adını verebilir). Okurun yazdığı program bu cihazda durur; onu python/isci.js
        gerçek Python'da çalıştırır. İşçi yazmaya başlayınca açılır, okuyucudan çıkınca kapanır. Bitmeyen ya da ekranı dolduran
@@ -3980,11 +3980,10 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       const s = dnOku();
       for (const d of $$('.deneme', flow)) { const { pre, ta } = dnParca(d), k = s[d.dataset.k], asil = pre.textContent; ta.value = typeof k === 'string' ? k : asil; dnDurum(d, ta.value !== asil); }
     }
-    function dnYerlestir() { botAt = vp && atBottom() ? Date.now() : 0; }
     /* Yazma alanını açar; o: imlecin yeri (verilmezse yazının sonu) */
     function dnAc(d, o) {
       const { ta } = dnParca(d), n = o == null ? ta.value.length : o;
-      dnDurum(d, true); ta.focus({ preventScroll: true }); ta.setSelectionRange(n, n); dnYerlestir();
+      dnDurum(d, true); ta.focus({ preventScroll: true }); ta.setSelectionRange(n, n);
     }
     /* Programa dokunan, dokunduğu harften yazmaya başlar */
     function dnDokun(pre, e) {
@@ -4044,7 +4043,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       const { d, son } = dnIs, b = dnDugme(d, 'dncal'); b.textContent = 'Çalıştır'; b.classList.remove('dur');
       if (d.dataset.kivrik) { delete d.dataset.kivrik; dnSoz('Telefonun tırnağı kıvırmıştı, bu kutu düzeltti. Başka programlar düzeltmez.'); }
       son.style.minHeight = '';
-      dnIs = null; dnYerlestir();
+      dnIs = null;
     }
     function dnGeldi(m) {
       if (m.t === 'hazir') { dnHazir = true; return; }
@@ -4069,7 +4068,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       b.type = 'submit'; f.append(g, b);
       f.addEventListener('submit', (e) => { e.preventDefault(); dnCalistir(d, cevap.concat(g.value)); });
       dnSoz(''); dnYaz('cikti', '').appendChild(f); dnBitir('');
-      g.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); dnYerlestir();
+      g.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' });
     }
     function dnCalistir(d, cevap = []) {
       const { pre, alan, ta, son } = dnParca(d), eski = dnIs;
@@ -4084,7 +4083,6 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       dnSoz(dnHazir ? 'Çalışıyor…' : DN_KIM + ' uyanıyor. İlk seferde biraz bekletir.', true);
       try { dnUyandir(); dnW.postMessage({ no: dnIs.no, kod, cevap }); } catch (e) { dnKapat(); dnBitir('Bu tarayıcıda program çalışmıyor. Bilgisayardaki Python\'da dene.'); }
       son.scrollIntoView({ block: 'nearest' });
-      dnYerlestir();
     }
     function dnTus(e) {
       const ta = e.target;
@@ -4139,8 +4137,9 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
         case 'bm': toggleBm(); break;
         case 'cevap': toggleAnswer(el.closest('.cevap')); break;
         case 'liste': listeAl(el); break;
+        case 'sekil': openFig(el.closest('.sekil').querySelector('img,svg')); break;
         case 'dnyaz': dnAc(el.closest('.deneme')); break;
-        case 'dnasil': { const d = el.closest('.deneme'), { pre, ta, son } = dnParca(d); if (dnIs && dnIs.d === d) { dnKapat(); dnBitir(''); } ta.value = pre.textContent; dnSakla(d.dataset.k, null); delete d.dataset.kivrik; dnDurum(d, false); son.textContent = ''; dnYerlestir(); break; }
+        case 'dnasil': { const d = el.closest('.deneme'), { pre, ta, son } = dnParca(d); if (dnIs && dnIs.d === d) { dnKapat(); dnBitir(''); } ta.value = pre.textContent; dnSakla(d.dataset.k, null); delete d.dataset.kivrik; dnDurum(d, false); son.textContent = ''; break; }
         case 'dngir': dnKaydir(dnParca(el.closest('.deneme')).ta, +el.dataset.v); break;
         case 'dnsim': dnEkle(dnParca(el.closest('.deneme')).ta, el.dataset.v); break;
         case 'dncal': dnCalistir(el.closest('.deneme')); break;
@@ -4177,15 +4176,17 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       if (Date.now() - Ses.an < 450) return;
       const dene = t.closest('pre.dene');
       if (dene && flow.contains(dene)) { dnDokun(dene, e); return; }
+      /* Parmak: ortadaki yarı, sayfanın tepesinden dibine kadar ve şeklin üstünde de, paneli açar. Şekil altındaki düğmeyle
+         ya da yanlarına dokununca büyür; fareyle neresine tıklanırsa */
+      const x = e.clientX, W = root.clientWidth, orta = ptr !== 'mouse' && x >= W * KENAR && x <= W * (1 - KENAR);
       const fig = t.closest('.sekil');
-      if (fig && flow.contains(fig)) { openFig(fig.querySelector('img,svg')); return; }
-      const x = e.clientX, W = root.clientWidth;
+      if (fig && !orta && flow.contains(fig)) { openFig(fig.querySelector('img,svg')); return; }
       if (ptr === 'mouse') {
         const fr = flow.getBoundingClientRect();
         if (x < fr.left - 8) prev(); else if (x > fr.right + 8) next(); else toggleUI();
         return;
       }
-      if (x < W * 0.3) prev(); else if (x > W * 0.7) next(); else toggleUI();
+      if (orta) toggleUI(); else if (x < W / 2) prev(); else next();
     }
     function onDown(e) {
       ptr = e.pointerType || 'mouse';
@@ -4195,7 +4196,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       const p = q('#rr-set');
       if (p && !p.hidden && !t.closest('.rdr-set') && !t.closest('[data-r="set"]')) { closeSettings(false); closedAt = Date.now(); }
     }
-    function onTouchStart(e) { if (e.touches.length !== 1) return; tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); pullB = atBottom(); pullT = atTop(); }
+    function onTouchStart(e) { if (e.touches.length !== 1) return; tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); }
     function onTouchEnd(e) {
       if (!tt || !ready) return;
       const c = e.changedTouches[0], dx = c.clientX - tx, dy = c.clientY - ty, dtm = Date.now() - tt;
@@ -4205,38 +4206,23 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       if (sel && !sel.isCollapsed) return;
       /* yana kaydırmak sayfa çevirir; yana kayan listede ise listeyi kaydırır */
       if (Math.abs(dx) > Math.abs(dy) && kayar(e.target)) return;
-      if (dtm < 650 && Math.abs(dx) >= 50 && Math.abs(dx) >= Math.abs(dy) * 1.4) { swiped = Date.now(); if (dx < 0) next(); else prev(); return; }
-      /* sayfanın sonundayken yukarı çekmek sonraki sayfayı, başındayken aşağı çekmek önceki sayfanın sonunu açar */
-      if (dtm < 1500 && Math.abs(dy) >= 70 && Math.abs(dy) >= Math.abs(dx) * 1.4) {
-        if (dy < 0 && pullB && atBottom()) { swiped = Date.now(); next(); }
-        else if (dy > 0 && pullT && atTop() && (view > 0 || (WIN && WIN.k > 0))) { swiped = Date.now(); prev('end'); }
-      }
+      if (dtm < 650 && Math.abs(dx) >= 50 && Math.abs(dx) >= Math.abs(dy) * 1.4) { swiped = Date.now(); if (dx < 0) next(); else prev(); }
     }
-    /* Tekerlek: dikeyde sayfa kendi kayar. Sonuna varmışken (bir duraksamadan sonra) bir kez daha aşağı
-       kaydırmak sonraki sayfayı açar; yana kaydırma sayfa çevirir. Kaymanın sürüklenmesi sayfa çevirmez. */
+    /* Aşağı yukarı kaydırmak yalnız sayfanın içinde gezdirir: sonuna (başına) varınca sayfa olduğu yerde durur, başka sayfaya geçmez.
+       Tekerlekte ve izleme dörtgeninde yana kaydırmak sayfa çevirir; kaymanın sürüklenmesi bir daha çevirmez. */
     function onWheel(e) {
       if (!ready || figEl || (e.target instanceof Element && (e.target.closest('.rdr-set,.rdr-dr') || dnIcinde(e.target)))) return;
-      const now = Date.now(), gap = now - wheelAt, dx = e.deltaX, dy = e.deltaY;
-      wheelAt = now;
-      if (Math.abs(dx) > Math.abs(dy) * 1.5 && Math.abs(dx) >= 6) {
-        if (kayar(e.target)) return;
-        e.preventDefault();
-        if (now - lastWheel < 600) return;
-        lastWheel = now;
-        if (dx > 0) next(); else prev();
-        return;
-      }
-      if (gap < 220 || now - lastWheel < 700) return;
-      if (dy > 0 && atBottom() && botAt && now - botAt > 350) { e.preventDefault(); lastWheel = now; next(); }
-      else if (dy < 0 && atTop() && topAt && now - topAt > 350 && (view > 0 || (WIN && WIN.k > 0))) { e.preventDefault(); lastWheel = now; prev('end'); }
+      const now = Date.now(), dx = e.deltaX;
+      if (Math.abs(dx) <= Math.abs(e.deltaY) * 1.5 || Math.abs(dx) < 6 || kayar(e.target)) return;
+      e.preventDefault();
+      if (now - lastWheel < 600) return;
+      lastWheel = now;
+      if (dx > 0) next(); else prev();
     }
     function onScrollVp() {
       if (tool) hideTool();
       /* okur kaydırdı: tutulan yer artık orası değil */
       if (stick && Math.abs(vp.scrollTop - stick.t) > 2) stick = null;
-      const now = Date.now();
-      botAt = atBottom() ? botAt || now : 0;
-      topAt = atTop() ? topAt || now : 0;
       if (!ready) return;
       clearTimeout(scT);
       scT = setTimeout(() => { if (!ready || !L) return; const s = topSpot(); if (s.o >= 0) { P.pos = Math.min(s.o, idx.total); P.pd = [P.pos, s.d]; P.pt = Date.now(); touch(); flushPos(); } }, 400);
@@ -4308,8 +4294,7 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       flow.addEventListener('mousedown', (e) => { if (e.target instanceof Element && e.target.closest('.dn-s')) e.preventDefault(); });
       q('#rr-scrub').addEventListener('input', () => scrubTo(false));
       q('#rr-scrub').addEventListener('change', () => scrubTo(true));
-      /* boy: sayfanın içi (alıştırma, çıktı) uzayıp kısalınca sayfa sonunun saati yenilenir */
-      if (typeof ResizeObserver === 'function') { ro = new ResizeObserver(relayoutSoon); ro.observe(root); boy = new ResizeObserver(dnYerlestir); }
+      if (typeof ResizeObserver === 'function') { ro = new ResizeObserver(relayoutSoon); ro.observe(root); }
     }
     async function mount() {
       root = $('#rdr');
@@ -4391,7 +4376,6 @@ try { const x = JSON.parse(localStorage.getItem('kenz-okuma-ayar-v1') || '{}'), 
       active = false; ready = false; tool = null; figEl = null;
       clearTimeout(rzTimer); clearTimeout(plusTimer); clearTimeout(scT); clearInterval(tk); here = null; SCR = [];
       if (ro) { ro.disconnect(); ro = null; }
-      if (boy) { boy.disconnect(); boy = null; }
       document.body.classList.remove('in-reader');
       document.documentElement.classList.remove('in-reader');
       root = flow = vp = null; L = null; idx = null; WIN = null; kopya = null;
